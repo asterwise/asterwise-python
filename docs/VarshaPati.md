@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **planet_id** | **str** |  | [optional] 
 **planet_label** | **str** |  | [optional] 
 **role** | **str** |  | 
+**role_label** | **str** |  | [optional] 
 **pancha_vargeeya_bala** | **float** |  | 
 **kshetra_bala** | **float** |  | 
 **uchcha_bala** | **float** |  | 

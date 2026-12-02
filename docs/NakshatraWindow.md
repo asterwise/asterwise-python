@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **start_utc** | **str** |  | [optional] 
 **end_utc** | **str** |  | [optional] 
 **nature** | **str** |  | [optional] 
+**nature_label** | **str** |  | [optional] 
 **nakshatra** | **str** |  | 
 **nakshatra_id** | **str** |  | [optional] 
 **nakshatra_label** | **str** |  | [optional] 

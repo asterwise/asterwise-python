@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **card** | [**TarotCardSchema**](TarotCardSchema.md) |  | 
 **is_reversed** | **bool** | True if the card was drawn in reversed orientation | 
 **position** | **str** |  | [optional] 
+**position_label** | **str** |  | [optional] 
 **position_meaning** | **str** |  | [optional] 
 **active_meaning** | **str** | The meaning to apply — upright_meaning when is_reversed&#x3D;False, reversed_meaning when True | 
 **active_keywords** | **List[str]** | Active keywords for this orientation | 

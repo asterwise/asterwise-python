@@ -8,7 +8,9 @@ Name | Type | Description | Notes
 **card** | [**TarotCardSchema**](TarotCardSchema.md) |  | 
 **is_reversed** | **bool** |  | 
 **answer** | **str** | &#39;yes&#39;, &#39;no&#39;, or &#39;maybe&#39; | 
+**answer_label** | **str** |  | [optional] 
 **confidence** | **str** | &#39;strong&#39; &#x3D; card directly says yes/no. &#39;leaning&#39; &#x3D; reversed card. &#39;unclear&#39; &#x3D; maybe card. | 
+**confidence_label** | **str** |  | [optional] 
 **question** | **str** |  | [optional] 
 **active_meaning** | **str** |  | 
 

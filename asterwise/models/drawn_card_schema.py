@@ -32,10 +32,11 @@ class DrawnCardSchema(BaseModel):
     card: TarotCardSchema
     is_reversed: StrictBool = Field(description="True if the card was drawn in reversed orientation")
     position: Optional[StrictStr] = None
+    position_label: Optional[StrictStr] = None
     position_meaning: Optional[StrictStr] = None
     active_meaning: StrictStr = Field(description="The meaning to apply — upright_meaning when is_reversed=False, reversed_meaning when True")
     active_keywords: List[StrictStr] = Field(description="Active keywords for this orientation")
-    __properties: ClassVar[List[str]] = ["card", "is_reversed", "position", "position_meaning", "active_meaning", "active_keywords"]
+    __properties: ClassVar[List[str]] = ["card", "is_reversed", "position", "position_label", "position_meaning", "active_meaning", "active_keywords"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +85,11 @@ class DrawnCardSchema(BaseModel):
         if self.position is None and "position" in self.model_fields_set:
             _dict['position'] = None
 
+        # set to None if position_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.position_label is None and "position_label" in self.model_fields_set:
+            _dict['position_label'] = None
+
         # set to None if position_meaning (nullable) is None
         # and model_fields_set contains the field
         if self.position_meaning is None and "position_meaning" in self.model_fields_set:
@@ -104,6 +110,7 @@ class DrawnCardSchema(BaseModel):
             "card": TarotCardSchema.from_dict(obj["card"]) if obj.get("card") is not None else None,
             "is_reversed": obj.get("is_reversed"),
             "position": obj.get("position"),
+            "position_label": obj.get("position_label"),
             "position_meaning": obj.get("position_meaning"),
             "active_meaning": obj.get("active_meaning"),
             "active_keywords": obj.get("active_keywords")

@@ -38,9 +38,10 @@ class CompositePlanetSchema(BaseModel):
     sign_index: StrictInt
     degree_in_sign: Union[StrictFloat, StrictInt]
     dignity: StrictStr
+    dignity_label: Optional[StrictStr] = None
     dignity_score: StrictInt = Field(description="Weight of the primary sign-level dignity only: domicile=5, exaltation=4, detriment=-5, fall=-4, peregrine=0. Triplicity, term and face are not scored, and the weights are not summed (e.g. Mercury in Virgo scores 5 for domicile, not 5+4). This is a simple sign score, kept for compatibility; William Lilly's full tally is essential_dignities.total (natal, return and horary charts).")
     dignity_disputed: StrictBool = Field(description="True for outer planet (Uranus/Neptune/Pluto) exaltation/fall — no established consensus.")
-    __properties: ClassVar[List[str]] = ["name", "id", "label", "longitude", "sign", "sign_id", "sign_label", "sign_index", "degree_in_sign", "dignity", "dignity_score", "dignity_disputed"]
+    __properties: ClassVar[List[str]] = ["name", "id", "label", "longitude", "sign", "sign_id", "sign_label", "sign_index", "degree_in_sign", "dignity", "dignity_label", "dignity_score", "dignity_disputed"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +102,11 @@ class CompositePlanetSchema(BaseModel):
         if self.sign_label is None and "sign_label" in self.model_fields_set:
             _dict['sign_label'] = None
 
+        # set to None if dignity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.dignity_label is None and "dignity_label" in self.model_fields_set:
+            _dict['dignity_label'] = None
+
         return _dict
 
     @classmethod
@@ -123,6 +129,7 @@ class CompositePlanetSchema(BaseModel):
             "sign_index": obj.get("sign_index"),
             "degree_in_sign": obj.get("degree_in_sign"),
             "dignity": obj.get("dignity"),
+            "dignity_label": obj.get("dignity_label"),
             "dignity_score": obj.get("dignity_score"),
             "dignity_disputed": obj.get("dignity_disputed")
         })

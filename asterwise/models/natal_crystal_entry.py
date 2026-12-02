@@ -46,6 +46,7 @@ class NatalCrystalEntry(BaseModel):
     vedic_planet_id: Optional[StrictStr] = None
     vedic_planet_label: Optional[StrictStr] = None
     vedic_correspondence: StrictStr
+    vedic_correspondence_label: Optional[StrictStr] = None
     western_planet: Optional[StrictStr]
     western_planet_id: Optional[StrictStr] = None
     western_planet_label: Optional[StrictStr] = None
@@ -60,7 +61,7 @@ class NatalCrystalEntry(BaseModel):
     match_score: StrictInt = Field(description="Gemstone match score based on house lordship.")
     match_reasons: List[StrictStr] = Field(description="Classical factors — which house lordship triggered this recommendation.")
     warnings: Optional[List[StrictStr]] = Field(default=None, description="Classical cautions for this specific chart context.")
-    __properties: ClassVar[List[str]] = ["label", "slug", "name", "colors", "hardness_mohs", "chakras", "chakra_ids", "chakra_labels", "element", "element_id", "element_label", "zodiac_signs", "zodiac_sign_ids", "zodiac_sign_labels", "vedic_planet", "vedic_planet_id", "vedic_planet_label", "vedic_correspondence", "western_planet", "western_planet_id", "western_planet_label", "keywords", "healing_physical", "healing_emotional", "healing_spiritual", "description", "origins", "affirmation", "caution", "match_score", "match_reasons", "warnings"]
+    __properties: ClassVar[List[str]] = ["label", "slug", "name", "colors", "hardness_mohs", "chakras", "chakra_ids", "chakra_labels", "element", "element_id", "element_label", "zodiac_signs", "zodiac_sign_ids", "zodiac_sign_labels", "vedic_planet", "vedic_planet_id", "vedic_planet_label", "vedic_correspondence", "vedic_correspondence_label", "western_planet", "western_planet_id", "western_planet_label", "keywords", "healing_physical", "healing_emotional", "healing_spiritual", "description", "origins", "affirmation", "caution", "match_score", "match_reasons", "warnings"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -151,6 +152,11 @@ class NatalCrystalEntry(BaseModel):
         if self.vedic_planet_label is None and "vedic_planet_label" in self.model_fields_set:
             _dict['vedic_planet_label'] = None
 
+        # set to None if vedic_correspondence_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.vedic_correspondence_label is None and "vedic_correspondence_label" in self.model_fields_set:
+            _dict['vedic_correspondence_label'] = None
+
         # set to None if western_planet (nullable) is None
         # and model_fields_set contains the field
         if self.western_planet is None and "western_planet" in self.model_fields_set:
@@ -201,6 +207,7 @@ class NatalCrystalEntry(BaseModel):
             "vedic_planet_id": obj.get("vedic_planet_id"),
             "vedic_planet_label": obj.get("vedic_planet_label"),
             "vedic_correspondence": obj.get("vedic_correspondence"),
+            "vedic_correspondence_label": obj.get("vedic_correspondence_label"),
             "western_planet": obj.get("western_planet"),
             "western_planet_id": obj.get("western_planet_id"),
             "western_planet_label": obj.get("western_planet_label"),

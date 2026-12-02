@@ -45,8 +45,9 @@ class IngressEvent(BaseModel):
     is_sankranti: StrictBool = Field(description="True for solar ingress (Sankranti); false for all other planets.")
     retrograde_ingress: StrictBool = Field(description="True when the planet is retrograde (speed < 0) at the ingress moment.")
     zodiac: Optional[StrictStr] = None
+    zodiac_label: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "from_sign", "to_sign", "from_sign_name", "from_sign_name_id", "from_sign_name_label", "to_sign_name", "to_sign_name_id", "to_sign_name_label", "jd", "date_iso", "datetime_utc", "is_sankranti", "retrograde_ingress", "zodiac", "ayanamsa"]
+    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "from_sign", "to_sign", "from_sign_name", "from_sign_name_id", "from_sign_name_label", "to_sign_name", "to_sign_name_id", "to_sign_name_label", "jd", "date_iso", "datetime_utc", "is_sankranti", "retrograde_ingress", "zodiac", "zodiac_label", "ayanamsa"]
 
     @field_validator('zodiac')
     def zodiac_validate_enum(cls, value):
@@ -147,6 +148,11 @@ class IngressEvent(BaseModel):
         if self.zodiac is None and "zodiac" in self.model_fields_set:
             _dict['zodiac'] = None
 
+        # set to None if zodiac_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.zodiac_label is None and "zodiac_label" in self.model_fields_set:
+            _dict['zodiac_label'] = None
+
         # set to None if ayanamsa (nullable) is None
         # and model_fields_set contains the field
         if self.ayanamsa is None and "ayanamsa" in self.model_fields_set:
@@ -181,6 +187,7 @@ class IngressEvent(BaseModel):
             "is_sankranti": obj.get("is_sankranti"),
             "retrograde_ingress": obj.get("retrograde_ingress"),
             "zodiac": obj.get("zodiac"),
+            "zodiac_label": obj.get("zodiac_label"),
             "ayanamsa": obj.get("ayanamsa")
         })
         return _obj

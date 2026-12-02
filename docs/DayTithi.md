@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **start_utc** | **str** |  | [optional] 
 **end_utc** | **str** |  | [optional] 
 **nature** | **str** |  | [optional] 
+**nature_label** | **str** |  | [optional] 
 **number** | **int** | 1 to 30 (1-15 Shukla, 16-30 Krishna). | 
 **name** | **str** |  | 
 **id** | **str** |  | [optional] 

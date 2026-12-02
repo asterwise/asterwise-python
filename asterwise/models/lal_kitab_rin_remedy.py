@@ -30,6 +30,7 @@ class LalKitabRinRemedy(BaseModel):
     LalKitabRinRemedy
     """ # noqa: E501
     rin: StrictStr
+    rin_label: Optional[StrictStr] = None
     name: StrictStr
     planet: StrictStr = Field(description="The planet the debt belongs to.")
     planet_id: Optional[StrictStr] = None
@@ -38,7 +39,7 @@ class LalKitabRinRemedy(BaseModel):
     found: List[LalKitabRinFound] = Field(description="Enemy planets found in those houses.")
     remedy: StrictStr
     source: StrictStr
-    __properties: ClassVar[List[str]] = ["rin", "name", "planet", "planet_id", "planet_label", "houses", "found", "remedy", "source"]
+    __properties: ClassVar[List[str]] = ["rin", "rin_label", "name", "planet", "planet_id", "planet_label", "houses", "found", "remedy", "source"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +87,11 @@ class LalKitabRinRemedy(BaseModel):
                 if _item_found:
                     _items.append(_item_found.to_dict())
             _dict['found'] = _items
+        # set to None if rin_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.rin_label is None and "rin_label" in self.model_fields_set:
+            _dict['rin_label'] = None
+
         # set to None if planet_id (nullable) is None
         # and model_fields_set contains the field
         if self.planet_id is None and "planet_id" in self.model_fields_set:
@@ -109,6 +115,7 @@ class LalKitabRinRemedy(BaseModel):
 
         _obj = cls.model_validate({
             "rin": obj.get("rin"),
+            "rin_label": obj.get("rin_label"),
             "name": obj.get("name"),
             "planet": obj.get("planet"),
             "planet_id": obj.get("planet_id"),

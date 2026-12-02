@@ -10,14 +10,17 @@ Name | Type | Description | Notes
 **name** | **str** | Full card name e.g. &#39;The Fool&#39; | 
 **arcana_type** | **str** | &#39;major&#39; or &#39;minor&#39; | 
 **suit** | **str** |  | [optional] 
+**suit_label** | **str** |  | [optional] 
 **number** | **int** | Card number. Major arcana: 0-21. Minor arcana: 1&#x3D;Ace, 11&#x3D;Page, 12&#x3D;Knight, 13&#x3D;Queen, 14&#x3D;King. | 
 **element** | **str** | Elemental correspondence: fire, water, air, earth, spirit | 
+**element_label** | **str** |  | [optional] 
 **astrology_correspondence** | **str** | Astrological planet or sign correspondence | 
 **keywords_upright** | **List[str]** | Upright keywords | 
 **keywords_reversed** | **List[str]** | Reversed keywords | 
 **upright_meaning** | **str** | Full upright interpretation | 
 **reversed_meaning** | **str** | Full reversed interpretation | 
 **yes_no** | **str** | Yes/No polarity: &#39;yes&#39;, &#39;no&#39;, or &#39;maybe&#39; | 
+**yes_no_label** | **str** |  | [optional] 
 **description** | **str** | Visual description of the card imagery | 
 
 ## Example

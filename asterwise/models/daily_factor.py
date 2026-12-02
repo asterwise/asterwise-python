@@ -39,12 +39,13 @@ class DailyFactor(BaseModel):
     value: Dict[str, Any] = Field(description="The raw numbers and flags of this factor.")
     ranges: Dict[str, Any] = Field(description="The documented range of each numeric value, e.g. bindus [0, 8].")
     verdict: Optional[StrictStr] = None
+    verdict_label: Optional[StrictStr] = None
     verdict_rule: Optional[StrictStr] = None
     rule_source: Optional[StrictStr] = None
     significations: List[StrictStr] = Field(description="Ids from /v1/astro/significations touched by this factor.")
     time: FactorTime
     depends_on_birth_time: StrictBool = Field(description="True when an unknown birth time can change this factor.")
-    __properties: ClassVar[List[str]] = ["id", "group", "name", "planet", "planet_id", "planet_label", "frame", "value", "ranges", "verdict", "verdict_rule", "rule_source", "significations", "time", "depends_on_birth_time"]
+    __properties: ClassVar[List[str]] = ["id", "group", "name", "planet", "planet_id", "planet_label", "frame", "value", "ranges", "verdict", "verdict_label", "verdict_rule", "rule_source", "significations", "time", "depends_on_birth_time"]
 
     @field_validator('frame')
     def frame_validate_enum(cls, value):
@@ -125,6 +126,11 @@ class DailyFactor(BaseModel):
         if self.verdict is None and "verdict" in self.model_fields_set:
             _dict['verdict'] = None
 
+        # set to None if verdict_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.verdict_label is None and "verdict_label" in self.model_fields_set:
+            _dict['verdict_label'] = None
+
         # set to None if verdict_rule (nullable) is None
         # and model_fields_set contains the field
         if self.verdict_rule is None and "verdict_rule" in self.model_fields_set:
@@ -157,6 +163,7 @@ class DailyFactor(BaseModel):
             "value": obj.get("value"),
             "ranges": obj.get("ranges"),
             "verdict": obj.get("verdict"),
+            "verdict_label": obj.get("verdict_label"),
             "verdict_rule": obj.get("verdict_rule"),
             "rule_source": obj.get("rule_source"),
             "significations": obj.get("significations"),

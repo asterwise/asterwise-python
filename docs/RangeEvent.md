@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **time_precision** | **str** | second, or day for events known only to the day (Vedic dasha changes, Western profection years). | 
 **detail** | **Dict[str, object]** |  | 
 **verdict** | **str** |  | [optional] 
+**verdict_label** | **str** |  | [optional] 
 **verdict_rule** | **str** |  | [optional] 
 **rule_source** | **str** |  | [optional] 
 **significations** | **List[str]** |  | 

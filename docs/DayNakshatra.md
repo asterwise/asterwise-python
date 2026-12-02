@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **start_utc** | **str** |  | [optional] 
 **end_utc** | **str** |  | [optional] 
 **nature** | **str** |  | [optional] 
+**nature_label** | **str** |  | [optional] 
 **index** | **int** | 0 &#x3D; Ashwini ... 26 &#x3D; Revati. | 
 **number** | **int** | 1 to 27. | 
 **name** | **str** |  | 

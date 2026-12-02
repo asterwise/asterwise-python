@@ -16,7 +16,9 @@ Name | Type | Description | Notes
 **vedic_meaning** | **str** | Classical Vedic dream tradition interpretation. | 
 **vedic_auspicious** | **bool** |  | [optional] 
 **traditions_agree** | **str** | Whether Jungian and Vedic traditions agree: &#39;agree&#39;, &#39;conflict&#39;, or &#39;partial&#39;. | 
+**traditions_agree_label** | **str** |  | [optional] 
 **emotional_tone** | **str** | Primary emotional register: anxiety, transformation, auspicious, warning, grief, power, healing, clarity, confusion, or neutral. | 
+**emotional_tone_label** | **str** |  | [optional] 
 **themes** | **List[str]** | Thematic keywords used for AI synthesis and search. | 
 **context_variants** | [**List[ContextVariant]**](ContextVariant.md) | Alternative readings depending on dream context. | 
 **related_symbols** | **List[str]** | Slugs of four related dream symbols: hand-picked links first, then the most similar symbols by category, themes and meaning. Every slug exists in the catalogue; links are reciprocal. | 

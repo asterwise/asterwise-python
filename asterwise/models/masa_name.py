@@ -33,8 +33,9 @@ class MasaName(BaseModel):
     id: Optional[StrictStr] = None
     label: Optional[StrictStr] = None
     display_name: StrictStr = Field(description="Name with 'Adhik' prefix for an intercalary month.")
+    display_name_label: Optional[StrictStr] = None
     is_adhik: StrictBool
-    __properties: ClassVar[List[str]] = ["index", "name", "id", "label", "display_name", "is_adhik"]
+    __properties: ClassVar[List[str]] = ["index", "name", "id", "label", "display_name", "display_name_label", "is_adhik"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +86,11 @@ class MasaName(BaseModel):
         if self.label is None and "label" in self.model_fields_set:
             _dict['label'] = None
 
+        # set to None if display_name_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.display_name_label is None and "display_name_label" in self.model_fields_set:
+            _dict['display_name_label'] = None
+
         return _dict
 
     @classmethod
@@ -102,6 +108,7 @@ class MasaName(BaseModel):
             "id": obj.get("id"),
             "label": obj.get("label"),
             "display_name": obj.get("display_name"),
+            "display_name_label": obj.get("display_name_label"),
             "is_adhik": obj.get("is_adhik")
         })
         return _obj

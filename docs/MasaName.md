@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **id** | **str** |  | [optional] 
 **label** | **str** |  | [optional] 
 **display_name** | **str** | Name with &#39;Adhik&#39; prefix for an intercalary month. | 
+**display_name_label** | **str** |  | [optional] 
 **is_adhik** | **bool** |  | 
 
 ## Example

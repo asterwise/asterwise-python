@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **house** | **int** | Natal house of the year lord in the requested house_system. | 
 **is_retrograde** | **bool** |  | 
 **dignity** | **str** |  | 
+**dignity_label** | **str** |  | [optional] 
 
 ## Example
 

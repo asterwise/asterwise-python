@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **is_sankranti** | **bool** | True for solar ingress (Sankranti); false for all other planets. | 
 **retrograde_ingress** | **bool** | True when the planet is retrograde (speed &lt; 0) at the ingress moment. | 
 **zodiac** | **str** |  | [optional] 
+**zodiac_label** | **str** |  | [optional] 
 **ayanamsa** | **str** |  | [optional] 
 
 ## Example

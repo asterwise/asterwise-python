@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **house** | **int** |  | 
 **is_retrograde** | **bool** |  | 
 **dignity** | **str** |  | 
+**dignity_label** | **str** |  | [optional] 
 
 ## Example
 

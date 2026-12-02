@@ -38,8 +38,9 @@ class NameCorrectionNameScore(BaseModel):
     soul_urge_karmic_debt: Optional[StrictInt] = None
     personality_karmic_debt: Optional[StrictInt] = None
     compatibility: StrictStr
+    compatibility_label: Optional[StrictStr] = None
     harmony_score: StrictInt
-    __properties: ClassVar[List[str]] = ["name", "expression", "soul_urge", "personality", "is_master", "karmic_debt", "expression_karmic_debt", "soul_urge_karmic_debt", "personality_karmic_debt", "compatibility", "harmony_score"]
+    __properties: ClassVar[List[str]] = ["name", "expression", "soul_urge", "personality", "is_master", "karmic_debt", "expression_karmic_debt", "soul_urge_karmic_debt", "personality_karmic_debt", "compatibility", "compatibility_label", "harmony_score"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -100,6 +101,11 @@ class NameCorrectionNameScore(BaseModel):
         if self.personality_karmic_debt is None and "personality_karmic_debt" in self.model_fields_set:
             _dict['personality_karmic_debt'] = None
 
+        # set to None if compatibility_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.compatibility_label is None and "compatibility_label" in self.model_fields_set:
+            _dict['compatibility_label'] = None
+
         return _dict
 
     @classmethod
@@ -122,6 +128,7 @@ class NameCorrectionNameScore(BaseModel):
             "soul_urge_karmic_debt": obj.get("soul_urge_karmic_debt"),
             "personality_karmic_debt": obj.get("personality_karmic_debt"),
             "compatibility": obj.get("compatibility"),
+            "compatibility_label": obj.get("compatibility_label"),
             "harmony_score": obj.get("harmony_score")
         })
         return _obj

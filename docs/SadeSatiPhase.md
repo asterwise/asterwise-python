@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **saturn_sign_id** | **str** |  | [optional] 
 **saturn_sign_label** | **str** |  | [optional] 
 **intensity** | **str** |  | 
+**intensity_label** | **str** |  | [optional] 
 **segments** | [**List[SaturnStay]**](SaturnStay.md) | Every stay of Saturn in the phase sign; phases can interleave around a retrograde loop. | [optional] 
 **is_interrupted** | **bool** |  | [optional] 
 

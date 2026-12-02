@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **zodiac** | **str** | Always &#39;tropical&#39; for Western natal | [optional] [default to 'tropical']
+**zodiac_label** | **str** |  | [optional] 
 **house_system** | **str** | House system used | 
 **ascendant** | [**WesternAngle**](WesternAngle.md) |  | 
 **mc** | [**WesternAngle**](WesternAngle.md) | Midheaven (Medium Coeli) | 
@@ -19,6 +20,7 @@ Name | Type | Description | Notes
 **ayanamsa_value** | **float** | Always 0.0 — tropical zodiac | [optional] [default to 0.0]
 **ayanamsa_used** | **str** |  | [optional] [default to 'tropical']
 **sect** | **str** |  | [optional] 
+**sect_label** | **str** |  | [optional] 
 **birth_time_provided** | **bool** | Whether a precise birth time was provided. False when birth time was not supplied or treated as unknown — calculations using this field will have lagna-dependent accuracy limits. | [optional] [default to True]
 
 ## Example

@@ -32,8 +32,9 @@ class VoidOfCourseLastAspect(BaseModel):
     planet_id: Optional[StrictStr] = None
     planet_label: Optional[StrictStr] = None
     aspect: StrictStr = Field(description="Aspect type: conjunction, sextile, square, trine or opposition.")
+    aspect_label: Optional[StrictStr] = None
     exact_at: StrictStr = Field(description="UTC moment that aspect was exact (ISO 8601 with Z).")
-    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "aspect", "exact_at"]
+    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "aspect", "aspect_label", "exact_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +85,11 @@ class VoidOfCourseLastAspect(BaseModel):
         if self.planet_label is None and "planet_label" in self.model_fields_set:
             _dict['planet_label'] = None
 
+        # set to None if aspect_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.aspect_label is None and "aspect_label" in self.model_fields_set:
+            _dict['aspect_label'] = None
+
         return _dict
 
     @classmethod
@@ -100,6 +106,7 @@ class VoidOfCourseLastAspect(BaseModel):
             "planet_id": obj.get("planet_id"),
             "planet_label": obj.get("planet_label"),
             "aspect": obj.get("aspect"),
+            "aspect_label": obj.get("aspect_label"),
             "exact_at": obj.get("exact_at")
         })
         return _obj

@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **tradition** | **str** |  | 
+**tradition_label** | **str** |  | [optional] 
 **version** | **int** | List version; goes up when entries are added or retired. | 
 **source** | **str** |  | 
 **id_policy** | **str** |  | 

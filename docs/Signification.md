@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **id** | **str** | Stable id, e.g. bphs.house.7.spouse. Never renamed or reused. | 
 **label** | **str** | Plain-English label, close to the source wording. | 
 **domain** | **str** | Domain id from the domains list. | 
+**domain_label** | **str** |  | [optional] 
 **source** | **str** | Verse or page the entry comes from. | 
 **deprecated** | **bool** | True when retired; the id stays so old mappings do not break. | [optional] [default to False]
 **replaced_by** | **str** |  | [optional] 

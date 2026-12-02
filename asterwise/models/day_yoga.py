@@ -36,13 +36,14 @@ class DayYoga(BaseModel):
     start_utc: Optional[StrictStr] = None
     end_utc: Optional[StrictStr] = None
     nature: Optional[StrictStr] = None
+    nature_label: Optional[StrictStr] = None
     index: StrictInt
     number: StrictInt
     name: StrictStr
     id: Optional[StrictStr] = None
     label: Optional[StrictStr] = None
     is_inauspicious: StrictBool
-    __properties: ClassVar[List[str]] = ["at_sunrise", "is_kshaya", "is_vriddhi", "start", "end", "start_utc", "end_utc", "nature", "index", "number", "name", "id", "label", "is_inauspicious"]
+    __properties: ClassVar[List[str]] = ["at_sunrise", "is_kshaya", "is_vriddhi", "start", "end", "start_utc", "end_utc", "nature", "nature_label", "index", "number", "name", "id", "label", "is_inauspicious"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,6 +99,11 @@ class DayYoga(BaseModel):
         if self.nature is None and "nature" in self.model_fields_set:
             _dict['nature'] = None
 
+        # set to None if nature_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.nature_label is None and "nature_label" in self.model_fields_set:
+            _dict['nature_label'] = None
+
         # set to None if id (nullable) is None
         # and model_fields_set contains the field
         if self.id is None and "id" in self.model_fields_set:
@@ -128,6 +134,7 @@ class DayYoga(BaseModel):
             "start_utc": obj.get("start_utc"),
             "end_utc": obj.get("end_utc"),
             "nature": obj.get("nature"),
+            "nature_label": obj.get("nature_label"),
             "index": obj.get("index"),
             "number": obj.get("number"),
             "name": obj.get("name"),

@@ -32,12 +32,13 @@ class VarshaPati(BaseModel):
     planet_id: Optional[StrictStr] = None
     planet_label: Optional[StrictStr] = None
     role: StrictStr
+    role_label: Optional[StrictStr] = None
     pancha_vargeeya_bala: Union[StrictFloat, StrictInt]
     kshetra_bala: Union[StrictFloat, StrictInt]
     uchcha_bala: Union[StrictFloat, StrictInt]
     election_fallback: Optional[StrictStr] = None
     moon_election: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "role", "pancha_vargeeya_bala", "kshetra_bala", "uchcha_bala", "election_fallback", "moon_election"]
+    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "role", "role_label", "pancha_vargeeya_bala", "kshetra_bala", "uchcha_bala", "election_fallback", "moon_election"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,6 +89,11 @@ class VarshaPati(BaseModel):
         if self.planet_label is None and "planet_label" in self.model_fields_set:
             _dict['planet_label'] = None
 
+        # set to None if role_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.role_label is None and "role_label" in self.model_fields_set:
+            _dict['role_label'] = None
+
         # set to None if election_fallback (nullable) is None
         # and model_fields_set contains the field
         if self.election_fallback is None and "election_fallback" in self.model_fields_set:
@@ -114,6 +120,7 @@ class VarshaPati(BaseModel):
             "planet_id": obj.get("planet_id"),
             "planet_label": obj.get("planet_label"),
             "role": obj.get("role"),
+            "role_label": obj.get("role_label"),
             "pancha_vargeeya_bala": obj.get("pancha_vargeeya_bala"),
             "kshetra_bala": obj.get("kshetra_bala"),
             "uchcha_bala": obj.get("uchcha_bala"),

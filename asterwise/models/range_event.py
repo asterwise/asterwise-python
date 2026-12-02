@@ -40,11 +40,12 @@ class RangeEvent(BaseModel):
     time_precision: StrictStr = Field(description="second, or day for events known only to the day (Vedic dasha changes, Western profection years).")
     detail: Dict[str, Any]
     verdict: Optional[StrictStr] = None
+    verdict_label: Optional[StrictStr] = None
     verdict_rule: Optional[StrictStr] = None
     rule_source: Optional[StrictStr] = None
     significations: List[StrictStr]
     depends_on_birth_time: StrictBool
-    __properties: ClassVar[List[str]] = ["kind", "planet", "planet_id", "planet_label", "title", "title_id", "title_label", "time_utc", "time_local", "time_precision", "detail", "verdict", "verdict_rule", "rule_source", "significations", "depends_on_birth_time"]
+    __properties: ClassVar[List[str]] = ["kind", "planet", "planet_id", "planet_label", "title", "title_id", "title_label", "time_utc", "time_local", "time_precision", "detail", "verdict", "verdict_label", "verdict_rule", "rule_source", "significations", "depends_on_birth_time"]
 
     @field_validator('verdict')
     def verdict_validate_enum(cls, value):
@@ -125,6 +126,11 @@ class RangeEvent(BaseModel):
         if self.verdict is None and "verdict" in self.model_fields_set:
             _dict['verdict'] = None
 
+        # set to None if verdict_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.verdict_label is None and "verdict_label" in self.model_fields_set:
+            _dict['verdict_label'] = None
+
         # set to None if verdict_rule (nullable) is None
         # and model_fields_set contains the field
         if self.verdict_rule is None and "verdict_rule" in self.model_fields_set:
@@ -159,6 +165,7 @@ class RangeEvent(BaseModel):
             "time_precision": obj.get("time_precision"),
             "detail": obj.get("detail"),
             "verdict": obj.get("verdict"),
+            "verdict_label": obj.get("verdict_label"),
             "verdict_rule": obj.get("verdict_rule"),
             "rule_source": obj.get("rule_source"),
             "significations": obj.get("significations"),

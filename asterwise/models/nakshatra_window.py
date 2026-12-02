@@ -33,10 +33,11 @@ class NakshatraWindow(BaseModel):
     start_utc: Optional[StrictStr] = None
     end_utc: Optional[StrictStr] = None
     nature: Optional[StrictStr] = None
+    nature_label: Optional[StrictStr] = None
     nakshatra: StrictStr
     nakshatra_id: Optional[StrictStr] = None
     nakshatra_label: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["start", "end", "start_utc", "end_utc", "nature", "nakshatra", "nakshatra_id", "nakshatra_label"]
+    __properties: ClassVar[List[str]] = ["start", "end", "start_utc", "end_utc", "nature", "nature_label", "nakshatra", "nakshatra_id", "nakshatra_label"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,6 +93,11 @@ class NakshatraWindow(BaseModel):
         if self.nature is None and "nature" in self.model_fields_set:
             _dict['nature'] = None
 
+        # set to None if nature_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.nature_label is None and "nature_label" in self.model_fields_set:
+            _dict['nature_label'] = None
+
         # set to None if nakshatra_id (nullable) is None
         # and model_fields_set contains the field
         if self.nakshatra_id is None and "nakshatra_id" in self.model_fields_set:
@@ -119,6 +125,7 @@ class NakshatraWindow(BaseModel):
             "start_utc": obj.get("start_utc"),
             "end_utc": obj.get("end_utc"),
             "nature": obj.get("nature"),
+            "nature_label": obj.get("nature_label"),
             "nakshatra": obj.get("nakshatra"),
             "nakshatra_id": obj.get("nakshatra_id"),
             "nakshatra_label": obj.get("nakshatra_label")

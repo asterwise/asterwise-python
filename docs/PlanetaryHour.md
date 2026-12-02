@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **hour** | **int** | 1–12 are day hours (sunrise to sunset), 13–24 night hours. | 
 **period** | **str** |  | 
+**period_label** | **str** |  | [optional] 
 **planet** | **str** | Planet ruling this hour. | 
 **planet_id** | **str** |  | [optional] 
 **planet_label** | **str** |  | [optional] 

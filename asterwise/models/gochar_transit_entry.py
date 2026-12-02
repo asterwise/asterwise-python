@@ -62,10 +62,12 @@ class GocharTransitEntry(BaseModel):
     interpretation: StrictStr = Field(description="Reading that agrees with is_favorable_from_moon. Normally the classical text for this house from the Moon; when the bindus reverse the house rule it is favorable_reason, and the house text is in house_rule_interpretation.")
     themes: List[StrictStr] = Field(description="Theme tags for the house from the Moon. Empty when the bindus reverse the house rule; the house tags are then only in house_rule_themes.")
     quality: StrictStr = Field(description="Final verdict, 'favorable' or 'unfavorable'. Always matches is_favorable_from_moon, bindu override included.")
+    quality_label: Optional[StrictStr] = None
     house_rule_quality: Optional[StrictStr] = None
+    house_rule_quality_label: Optional[StrictStr] = None
     house_rule_interpretation: Optional[StrictStr] = None
     house_rule_themes: Optional[List[StrictStr]] = Field(default=None, description="Theme tags for this house from the Moon alone.")
-    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "transit_sign", "transit_sign_id", "transit_sign_label", "transit_sign_index", "transit_degree", "transit_tropical_longitude", "transit_tropical_sign", "transit_tropical_sign_id", "transit_tropical_sign_label", "transit_tropical_sign_index", "is_retrograde", "nakshatra", "nakshatra_id", "nakshatra_label", "nakshatra_pada", "house_from_moon", "house_from_lagna", "is_favorable_from_moon", "is_favorable_from_lagna", "bindu_override", "vedha_active", "vedha_blocking_planet", "vedha_blocking_planet_id", "vedha_blocking_planet_label", "ashtakavarga_score", "ashtakavarga_score_reduced", "favorable_reason", "interpretation", "themes", "quality", "house_rule_quality", "house_rule_interpretation", "house_rule_themes"]
+    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "transit_sign", "transit_sign_id", "transit_sign_label", "transit_sign_index", "transit_degree", "transit_tropical_longitude", "transit_tropical_sign", "transit_tropical_sign_id", "transit_tropical_sign_label", "transit_tropical_sign_index", "is_retrograde", "nakshatra", "nakshatra_id", "nakshatra_label", "nakshatra_pada", "house_from_moon", "house_from_lagna", "is_favorable_from_moon", "is_favorable_from_lagna", "bindu_override", "vedha_active", "vedha_blocking_planet", "vedha_blocking_planet_id", "vedha_blocking_planet_label", "ashtakavarga_score", "ashtakavarga_score_reduced", "favorable_reason", "interpretation", "themes", "quality", "quality_label", "house_rule_quality", "house_rule_quality_label", "house_rule_interpretation", "house_rule_themes"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -201,10 +203,20 @@ class GocharTransitEntry(BaseModel):
         if self.favorable_reason is None and "favorable_reason" in self.model_fields_set:
             _dict['favorable_reason'] = None
 
+        # set to None if quality_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.quality_label is None and "quality_label" in self.model_fields_set:
+            _dict['quality_label'] = None
+
         # set to None if house_rule_quality (nullable) is None
         # and model_fields_set contains the field
         if self.house_rule_quality is None and "house_rule_quality" in self.model_fields_set:
             _dict['house_rule_quality'] = None
+
+        # set to None if house_rule_quality_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.house_rule_quality_label is None and "house_rule_quality_label" in self.model_fields_set:
+            _dict['house_rule_quality_label'] = None
 
         # set to None if house_rule_interpretation (nullable) is None
         # and model_fields_set contains the field
@@ -256,7 +268,9 @@ class GocharTransitEntry(BaseModel):
             "interpretation": obj.get("interpretation"),
             "themes": obj.get("themes"),
             "quality": obj.get("quality"),
+            "quality_label": obj.get("quality_label"),
             "house_rule_quality": obj.get("house_rule_quality"),
+            "house_rule_quality_label": obj.get("house_rule_quality_label"),
             "house_rule_interpretation": obj.get("house_rule_interpretation"),
             "house_rule_themes": obj.get("house_rule_themes")
         })

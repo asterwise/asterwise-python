@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,9 +29,11 @@ class PrashnaVerdict(BaseModel):
     PrashnaVerdict
     """ # noqa: E501
     verdict: StrictStr
+    verdict_label: Optional[StrictStr] = None
     confidence: StrictStr
+    confidence_label: Optional[StrictStr] = None
     score: StrictInt
-    __properties: ClassVar[List[str]] = ["verdict", "confidence", "score"]
+    __properties: ClassVar[List[str]] = ["verdict", "verdict_label", "confidence", "confidence_label", "score"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +74,16 @@ class PrashnaVerdict(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if verdict_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.verdict_label is None and "verdict_label" in self.model_fields_set:
+            _dict['verdict_label'] = None
+
+        # set to None if confidence_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.confidence_label is None and "confidence_label" in self.model_fields_set:
+            _dict['confidence_label'] = None
+
         return _dict
 
     @classmethod
@@ -85,7 +97,9 @@ class PrashnaVerdict(BaseModel):
 
         _obj = cls.model_validate({
             "verdict": obj.get("verdict"),
+            "verdict_label": obj.get("verdict_label"),
             "confidence": obj.get("confidence"),
+            "confidence_label": obj.get("confidence_label"),
             "score": obj.get("score")
         })
         return _obj

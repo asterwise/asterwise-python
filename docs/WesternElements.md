@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **air** | **int** |  | 
 **water** | **int** |  | 
 **dominant** | **str** |  | [optional] 
+**dominant_label** | **str** |  | [optional] 
 
 ## Example
 

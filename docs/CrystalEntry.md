@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **vedic_planet_id** | **str** |  | [optional] 
 **vedic_planet_label** | **str** |  | [optional] 
 **vedic_correspondence** | **str** | &#39;navaratna&#39; (primary classical gem, Phaladeepika table), &#39;uparatna&#39; (substitute gem — includes common modern substitutes such as Tiger&#39;s Eye for Ketu; the description says when a substitute is not classical), or &#39;none_classical&#39; (no Vedic gem use). | 
+**vedic_correspondence_label** | **str** |  | [optional] 
 **western_planet** | **str** |  | [optional] 
 **western_planet_id** | **str** |  | [optional] 
 **western_planet_label** | **str** |  | [optional] 

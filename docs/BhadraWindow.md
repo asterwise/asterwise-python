@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **start_utc** | **str** |  | [optional] 
 **end_utc** | **str** |  | [optional] 
 **nature** | **str** |  | [optional] 
+**nature_label** | **str** |  | [optional] 
 **residence** | **str** | Prithvi, Swarga or Patala, from the Moon&#39;s sign. | 
 **residence_id** | **str** |  | [optional] 
 **residence_label** | **str** |  | [optional] 

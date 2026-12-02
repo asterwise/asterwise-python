@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **rin** | **str** |  | 
+**rin_label** | **str** |  | [optional] 
 **name** | **str** |  | 
 **planet** | **str** | The planet the debt belongs to. | 
 **planet_id** | **str** |  | [optional] 

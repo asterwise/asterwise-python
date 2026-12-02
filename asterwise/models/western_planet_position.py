@@ -42,11 +42,12 @@ class WesternPlanetPosition(BaseModel):
     house: Annotated[int, Field(le=12, strict=True, ge=1)] = Field(description="House number (Placidus or chosen system)")
     is_retrograde: StrictBool
     dignity: StrictStr = Field(description="Primary sign-level essential dignity: domicile | exaltation | detriment | fall | peregrine. 'peregrine' here means no sign-level dignity; triplicity, term and face are not assessed.")
+    dignity_label: Optional[StrictStr] = None
     dignity_score: StrictInt = Field(description="Weight of the primary sign-level dignity only: domicile=5, exaltation=4, detriment=-5, fall=-4, peregrine=0. Triplicity, term and face are not scored, and the weights are not summed (e.g. Mercury in Virgo scores 5 for domicile, not 5+4). This is a simple sign score, kept for compatibility; William Lilly's full tally is essential_dignities.total (natal, return and horary charts).")
     is_exaltation_degree: StrictBool = Field(description="True if planet is in the exact classical exaltation degree (Nth degree = N-1°00' to N-1°59'59\"). Always false for outer planets (no exact degree defined).")
     dignity_disputed: StrictBool = Field(description="True for outer planet (Uranus/Neptune/Pluto) exaltation/fall — no established consensus.")
     essential_dignities: Optional[WesternEssentialDignities] = None
-    __properties: ClassVar[List[str]] = ["name", "id", "label", "longitude", "sign", "sign_id", "sign_label", "sign_index", "degree_in_sign", "house", "is_retrograde", "dignity", "dignity_score", "is_exaltation_degree", "dignity_disputed", "essential_dignities"]
+    __properties: ClassVar[List[str]] = ["name", "id", "label", "longitude", "sign", "sign_id", "sign_label", "sign_index", "degree_in_sign", "house", "is_retrograde", "dignity", "dignity_label", "dignity_score", "is_exaltation_degree", "dignity_disputed", "essential_dignities"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -110,6 +111,11 @@ class WesternPlanetPosition(BaseModel):
         if self.sign_label is None and "sign_label" in self.model_fields_set:
             _dict['sign_label'] = None
 
+        # set to None if dignity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.dignity_label is None and "dignity_label" in self.model_fields_set:
+            _dict['dignity_label'] = None
+
         # set to None if essential_dignities (nullable) is None
         # and model_fields_set contains the field
         if self.essential_dignities is None and "essential_dignities" in self.model_fields_set:
@@ -139,6 +145,7 @@ class WesternPlanetPosition(BaseModel):
             "house": obj.get("house"),
             "is_retrograde": obj.get("is_retrograde"),
             "dignity": obj.get("dignity"),
+            "dignity_label": obj.get("dignity_label"),
             "dignity_score": obj.get("dignity_score"),
             "is_exaltation_degree": obj.get("is_exaltation_degree"),
             "dignity_disputed": obj.get("dignity_disputed"),

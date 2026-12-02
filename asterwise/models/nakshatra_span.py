@@ -33,11 +33,12 @@ class NakshatraSpan(BaseModel):
     start_utc: Optional[StrictStr] = None
     end_utc: Optional[StrictStr] = None
     nature: Optional[StrictStr] = None
+    nature_label: Optional[StrictStr] = None
     index: StrictInt
     name: StrictStr
     id: Optional[StrictStr] = None
     label: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["start", "end", "start_utc", "end_utc", "nature", "index", "name", "id", "label"]
+    __properties: ClassVar[List[str]] = ["start", "end", "start_utc", "end_utc", "nature", "nature_label", "index", "name", "id", "label"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,6 +94,11 @@ class NakshatraSpan(BaseModel):
         if self.nature is None and "nature" in self.model_fields_set:
             _dict['nature'] = None
 
+        # set to None if nature_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.nature_label is None and "nature_label" in self.model_fields_set:
+            _dict['nature_label'] = None
+
         # set to None if id (nullable) is None
         # and model_fields_set contains the field
         if self.id is None and "id" in self.model_fields_set:
@@ -120,6 +126,7 @@ class NakshatraSpan(BaseModel):
             "start_utc": obj.get("start_utc"),
             "end_utc": obj.get("end_utc"),
             "nature": obj.get("nature"),
+            "nature_label": obj.get("nature_label"),
             "index": obj.get("index"),
             "name": obj.get("name"),
             "id": obj.get("id"),

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **phase_id** | **str** |  | [optional] 
 **phase_label** | **str** |  | [optional] 
 **trend** | **str** |  | [optional] 
+**trend_label** | **str** |  | [optional] 
 **is_critical** | **bool** | True when the cycle crosses zero | 
 **cycle_length_days** | **int** |  | [optional] 
 **description** | **str** |  | [optional] 

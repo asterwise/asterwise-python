@@ -6,7 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **verdict** | **str** |  | 
+**verdict_label** | **str** |  | [optional] 
 **confidence** | **str** |  | 
+**confidence_label** | **str** |  | [optional] 
 **score** | **int** |  | 
 
 ## Example

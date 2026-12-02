@@ -31,10 +31,11 @@ class Signification(BaseModel):
     id: StrictStr = Field(description="Stable id, e.g. bphs.house.7.spouse. Never renamed or reused.")
     label: StrictStr = Field(description="Plain-English label, close to the source wording.")
     domain: StrictStr = Field(description="Domain id from the domains list.")
+    domain_label: Optional[StrictStr] = None
     source: StrictStr = Field(description="Verse or page the entry comes from.")
     deprecated: Optional[StrictBool] = Field(default=False, description="True when retired; the id stays so old mappings do not break.")
     replaced_by: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "label", "domain", "source", "deprecated", "replaced_by"]
+    __properties: ClassVar[List[str]] = ["id", "label", "domain", "domain_label", "source", "deprecated", "replaced_by"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +76,11 @@ class Signification(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if domain_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.domain_label is None and "domain_label" in self.model_fields_set:
+            _dict['domain_label'] = None
+
         # set to None if replaced_by (nullable) is None
         # and model_fields_set contains the field
         if self.replaced_by is None and "replaced_by" in self.model_fields_set:
@@ -95,6 +101,7 @@ class Signification(BaseModel):
             "id": obj.get("id"),
             "label": obj.get("label"),
             "domain": obj.get("domain"),
+            "domain_label": obj.get("domain_label"),
             "source": obj.get("source"),
             "deprecated": obj.get("deprecated") if obj.get("deprecated") is not None else False,
             "replaced_by": obj.get("replaced_by")

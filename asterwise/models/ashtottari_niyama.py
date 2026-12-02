@@ -31,8 +31,10 @@ class AshtottariNiyama(BaseModel):
     rahu_condition: StrictBool = Field(description="BPHS Ch.46 v.17: Rahu in a Kendra or Trikona from the sign of the Lagna lord, not in the Lagna. This is the condition `applicable` follows.")
     paksha_condition: Optional[StrictBool] = None
     birth_period: Optional[StrictStr] = None
+    birth_period_label: Optional[StrictStr] = None
     paksha: StrictStr = Field(description="'shukla' (Moon less than 180 degrees ahead of the Sun) or 'krishna'")
-    __properties: ClassVar[List[str]] = ["rahu_condition", "paksha_condition", "birth_period", "paksha"]
+    paksha_label: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["rahu_condition", "paksha_condition", "birth_period", "birth_period_label", "paksha", "paksha_label"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +85,16 @@ class AshtottariNiyama(BaseModel):
         if self.birth_period is None and "birth_period" in self.model_fields_set:
             _dict['birth_period'] = None
 
+        # set to None if birth_period_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.birth_period_label is None and "birth_period_label" in self.model_fields_set:
+            _dict['birth_period_label'] = None
+
+        # set to None if paksha_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.paksha_label is None and "paksha_label" in self.model_fields_set:
+            _dict['paksha_label'] = None
+
         return _dict
 
     @classmethod
@@ -98,7 +110,9 @@ class AshtottariNiyama(BaseModel):
             "rahu_condition": obj.get("rahu_condition"),
             "paksha_condition": obj.get("paksha_condition"),
             "birth_period": obj.get("birth_period"),
-            "paksha": obj.get("paksha")
+            "birth_period_label": obj.get("birth_period_label"),
+            "paksha": obj.get("paksha"),
+            "paksha_label": obj.get("paksha_label")
         })
         return _obj
 

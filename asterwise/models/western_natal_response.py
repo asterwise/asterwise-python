@@ -37,6 +37,7 @@ class WesternNatalResponse(BaseModel):
     WesternNatalResponse
     """ # noqa: E501
     zodiac: Optional[StrictStr] = Field(default='tropical', description="Always 'tropical' for Western natal")
+    zodiac_label: Optional[StrictStr] = None
     house_system: StrictStr = Field(description="House system used")
     ascendant: WesternAngle
     mc: WesternAngle = Field(description="Midheaven (Medium Coeli)")
@@ -50,8 +51,9 @@ class WesternNatalResponse(BaseModel):
     ayanamsa_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=0.0, description="Always 0.0 — tropical zodiac")
     ayanamsa_used: Optional[StrictStr] = 'tropical'
     sect: Optional[StrictStr] = None
+    sect_label: Optional[StrictStr] = None
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="Whether a precise birth time was provided. False when birth time was not supplied or treated as unknown — calculations using this field will have lagna-dependent accuracy limits.")
-    __properties: ClassVar[List[str]] = ["zodiac", "house_system", "ascendant", "mc", "planets", "points", "houses", "aspects", "elements", "modalities", "hemisphere", "ayanamsa_value", "ayanamsa_used", "sect", "birth_time_provided"]
+    __properties: ClassVar[List[str]] = ["zodiac", "zodiac_label", "house_system", "ascendant", "mc", "planets", "points", "houses", "aspects", "elements", "modalities", "hemisphere", "ayanamsa_value", "ayanamsa_used", "sect", "sect_label", "birth_time_provided"]
 
     @field_validator('sect')
     def sect_validate_enum(cls, value):
@@ -145,10 +147,20 @@ class WesternNatalResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of hemisphere
         if self.hemisphere:
             _dict['hemisphere'] = self.hemisphere.to_dict()
+        # set to None if zodiac_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.zodiac_label is None and "zodiac_label" in self.model_fields_set:
+            _dict['zodiac_label'] = None
+
         # set to None if sect (nullable) is None
         # and model_fields_set contains the field
         if self.sect is None and "sect" in self.model_fields_set:
             _dict['sect'] = None
+
+        # set to None if sect_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.sect_label is None and "sect_label" in self.model_fields_set:
+            _dict['sect_label'] = None
 
         return _dict
 
@@ -163,6 +175,7 @@ class WesternNatalResponse(BaseModel):
 
         _obj = cls.model_validate({
             "zodiac": obj.get("zodiac") if obj.get("zodiac") is not None else 'tropical',
+            "zodiac_label": obj.get("zodiac_label"),
             "house_system": obj.get("house_system"),
             "ascendant": WesternAngle.from_dict(obj["ascendant"]) if obj.get("ascendant") is not None else None,
             "mc": WesternAngle.from_dict(obj["mc"]) if obj.get("mc") is not None else None,
@@ -176,6 +189,7 @@ class WesternNatalResponse(BaseModel):
             "ayanamsa_value": obj.get("ayanamsa_value") if obj.get("ayanamsa_value") is not None else 0.0,
             "ayanamsa_used": obj.get("ayanamsa_used") if obj.get("ayanamsa_used") is not None else 'tropical',
             "sect": obj.get("sect"),
+            "sect_label": obj.get("sect_label"),
             "birth_time_provided": obj.get("birth_time_provided") if obj.get("birth_time_provided") is not None else True
         })
         return _obj

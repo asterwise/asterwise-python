@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **vedic_planet_id** | **str** |  | [optional] 
 **vedic_planet_label** | **str** |  | [optional] 
 **vedic_correspondence** | **str** |  | 
+**vedic_correspondence_label** | **str** |  | [optional] 
 **western_planet** | **str** |  | 
 **western_planet_id** | **str** |  | [optional] 
 **western_planet_label** | **str** |  | [optional] 

@@ -34,9 +34,10 @@ class GocharSummary(BaseModel):
     overall_score: StrictInt
     sade_sati_active: StrictBool
     sade_sati_phase: Optional[StrictStr]
+    sade_sati_phase_label: Optional[StrictStr] = None
     sade_sati_interpretation: Optional[Dict[str, Any]] = None
     chandra_ashtama_active: StrictBool
-    __properties: ClassVar[List[str]] = ["favorable_count", "unfavorable_count", "vedha_blocked_count", "overall_score", "sade_sati_active", "sade_sati_phase", "sade_sati_interpretation", "chandra_ashtama_active"]
+    __properties: ClassVar[List[str]] = ["favorable_count", "unfavorable_count", "vedha_blocked_count", "overall_score", "sade_sati_active", "sade_sati_phase", "sade_sati_phase_label", "sade_sati_interpretation", "chandra_ashtama_active"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +83,11 @@ class GocharSummary(BaseModel):
         if self.sade_sati_phase is None and "sade_sati_phase" in self.model_fields_set:
             _dict['sade_sati_phase'] = None
 
+        # set to None if sade_sati_phase_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.sade_sati_phase_label is None and "sade_sati_phase_label" in self.model_fields_set:
+            _dict['sade_sati_phase_label'] = None
+
         # set to None if sade_sati_interpretation (nullable) is None
         # and model_fields_set contains the field
         if self.sade_sati_interpretation is None and "sade_sati_interpretation" in self.model_fields_set:
@@ -105,6 +111,7 @@ class GocharSummary(BaseModel):
             "overall_score": obj.get("overall_score"),
             "sade_sati_active": obj.get("sade_sati_active"),
             "sade_sati_phase": obj.get("sade_sati_phase"),
+            "sade_sati_phase_label": obj.get("sade_sati_phase_label"),
             "sade_sati_interpretation": obj.get("sade_sati_interpretation"),
             "chandra_ashtama_active": obj.get("chandra_ashtama_active")
         })

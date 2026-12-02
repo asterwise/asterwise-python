@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,11 +30,13 @@ class LoShuNumberEntry(BaseModel):
     """ # noqa: E501
     count: StrictInt
     plane: StrictStr = Field(description="Legacy grouping of the numbers, unchanged since v1: 'mental' for 1-3, 'physical' for 4-6, 'spiritual' for 7-9. It is not a line of the Lo Shu square; `lo_shu_plane` gives the row of the square.")
+    plane_label: Optional[StrictStr] = None
     lo_shu_plane: StrictStr = Field(description="Row of the Lo Shu square holding this number: 'mental' (top row 4-9-2), 'emotional' (middle row 3-5-7) or 'practical' (bottom row 8-1-6), matching mental_plane / emotional_plane / practical_plane in `plane_analysis`.")
+    lo_shu_plane_label: Optional[StrictStr] = None
     trait: StrictStr
     status: StrictStr
     note: StrictStr
-    __properties: ClassVar[List[str]] = ["count", "plane", "lo_shu_plane", "trait", "status", "note"]
+    __properties: ClassVar[List[str]] = ["count", "plane", "plane_label", "lo_shu_plane", "lo_shu_plane_label", "trait", "status", "note"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +77,16 @@ class LoShuNumberEntry(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if plane_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.plane_label is None and "plane_label" in self.model_fields_set:
+            _dict['plane_label'] = None
+
+        # set to None if lo_shu_plane_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.lo_shu_plane_label is None and "lo_shu_plane_label" in self.model_fields_set:
+            _dict['lo_shu_plane_label'] = None
+
         return _dict
 
     @classmethod
@@ -89,7 +101,9 @@ class LoShuNumberEntry(BaseModel):
         _obj = cls.model_validate({
             "count": obj.get("count"),
             "plane": obj.get("plane"),
+            "plane_label": obj.get("plane_label"),
             "lo_shu_plane": obj.get("lo_shu_plane"),
+            "lo_shu_plane_label": obj.get("lo_shu_plane_label"),
             "trait": obj.get("trait"),
             "status": obj.get("status"),
             "note": obj.get("note")

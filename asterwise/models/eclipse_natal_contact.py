@@ -33,8 +33,9 @@ class EclipseNatalContact(BaseModel):
     natal_point_label: Optional[StrictStr] = None
     natal_longitude: Union[StrictFloat, StrictInt]
     aspect: StrictStr = Field(description="How the eclipse degree meets the natal point: same degree (conjunction) or opposite (opposition).")
+    aspect_label: Optional[StrictStr] = None
     orb: Union[StrictFloat, StrictInt] = Field(description="Distance from exact, in degrees (0–3).")
-    __properties: ClassVar[List[str]] = ["natal_point", "natal_point_id", "natal_point_label", "natal_longitude", "aspect", "orb"]
+    __properties: ClassVar[List[str]] = ["natal_point", "natal_point_id", "natal_point_label", "natal_longitude", "aspect", "aspect_label", "orb"]
 
     @field_validator('aspect')
     def aspect_validate_enum(cls, value):
@@ -92,6 +93,11 @@ class EclipseNatalContact(BaseModel):
         if self.natal_point_label is None and "natal_point_label" in self.model_fields_set:
             _dict['natal_point_label'] = None
 
+        # set to None if aspect_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.aspect_label is None and "aspect_label" in self.model_fields_set:
+            _dict['aspect_label'] = None
+
         return _dict
 
     @classmethod
@@ -109,6 +115,7 @@ class EclipseNatalContact(BaseModel):
             "natal_point_label": obj.get("natal_point_label"),
             "natal_longitude": obj.get("natal_longitude"),
             "aspect": obj.get("aspect"),
+            "aspect_label": obj.get("aspect_label"),
             "orb": obj.get("orb")
         })
         return _obj

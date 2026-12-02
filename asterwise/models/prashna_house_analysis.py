@@ -37,12 +37,13 @@ class PrashnaHouseAnalysis(BaseModel):
     lord_id: Optional[StrictStr] = None
     lord_label: Optional[StrictStr] = None
     lord_dignity: StrictStr
+    lord_dignity_label: Optional[StrictStr] = None
     lord_house: StrictInt
     lord_longitude: Union[StrictFloat, StrictInt]
     occupants: List[StrictStr]
     occupant_ids: Optional[List[StrictStr]] = None
     occupant_labels: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["house", "rashi_index", "rashi", "rashi_id", "rashi_label", "lord", "lord_id", "lord_label", "lord_dignity", "lord_house", "lord_longitude", "occupants", "occupant_ids", "occupant_labels"]
+    __properties: ClassVar[List[str]] = ["house", "rashi_index", "rashi", "rashi_id", "rashi_label", "lord", "lord_id", "lord_label", "lord_dignity", "lord_dignity_label", "lord_house", "lord_longitude", "occupants", "occupant_ids", "occupant_labels"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,6 +104,11 @@ class PrashnaHouseAnalysis(BaseModel):
         if self.lord_label is None and "lord_label" in self.model_fields_set:
             _dict['lord_label'] = None
 
+        # set to None if lord_dignity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.lord_dignity_label is None and "lord_dignity_label" in self.model_fields_set:
+            _dict['lord_dignity_label'] = None
+
         # set to None if occupant_ids (nullable) is None
         # and model_fields_set contains the field
         if self.occupant_ids is None and "occupant_ids" in self.model_fields_set:
@@ -134,6 +140,7 @@ class PrashnaHouseAnalysis(BaseModel):
             "lord_id": obj.get("lord_id"),
             "lord_label": obj.get("lord_label"),
             "lord_dignity": obj.get("lord_dignity"),
+            "lord_dignity_label": obj.get("lord_dignity_label"),
             "lord_house": obj.get("lord_house"),
             "lord_longitude": obj.get("lord_longitude"),
             "occupants": obj.get("occupants"),

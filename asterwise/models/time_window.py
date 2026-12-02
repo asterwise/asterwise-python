@@ -33,7 +33,8 @@ class TimeWindow(BaseModel):
     start_utc: Optional[StrictStr] = None
     end_utc: Optional[StrictStr] = None
     nature: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["start", "end", "start_utc", "end_utc", "nature"]
+    nature_label: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["start", "end", "start_utc", "end_utc", "nature", "nature_label"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +90,11 @@ class TimeWindow(BaseModel):
         if self.nature is None and "nature" in self.model_fields_set:
             _dict['nature'] = None
 
+        # set to None if nature_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.nature_label is None and "nature_label" in self.model_fields_set:
+            _dict['nature_label'] = None
+
         return _dict
 
     @classmethod
@@ -105,7 +111,8 @@ class TimeWindow(BaseModel):
             "end": obj.get("end"),
             "start_utc": obj.get("start_utc"),
             "end_utc": obj.get("end_utc"),
-            "nature": obj.get("nature")
+            "nature": obj.get("nature"),
+            "nature_label": obj.get("nature_label")
         })
         return _obj
 

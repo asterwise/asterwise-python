@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **fixed** | **int** |  | 
 **mutable** | **int** |  | 
 **dominant** | **str** |  | [optional] 
+**dominant_label** | **str** |  | [optional] 
 
 ## Example
 

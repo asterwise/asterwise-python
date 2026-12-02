@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **soul_urge_karmic_debt** | **int** |  | [optional] 
 **personality_karmic_debt** | **int** |  | [optional] 
 **compatibility** | **str** |  | 
+**compatibility_label** | **str** |  | [optional] 
 **harmony_score** | **int** |  | 
 
 ## Example

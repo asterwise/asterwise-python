@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **start_utc** | **str** |  | [optional] 
 **end_utc** | **str** |  | [optional] 
 **nature** | **str** |  | [optional] 
+**nature_label** | **str** |  | [optional] 
 **number** | **int** | 1 to 60 within the lunar month. | 
 **name** | **str** |  | 
 **id** | **str** |  | [optional] 

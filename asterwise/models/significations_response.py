@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from asterwise.models.house_significations import HouseSignifications
 from asterwise.models.planet_significations import PlanetSignifications
 from asterwise.models.signification_domain import SignificationDomain
@@ -32,6 +32,7 @@ class SignificationsResponse(BaseModel):
     SignificationsResponse
     """ # noqa: E501
     tradition: StrictStr
+    tradition_label: Optional[StrictStr] = None
     version: StrictInt = Field(description="List version; goes up when entries are added or retired.")
     source: StrictStr
     id_policy: StrictStr
@@ -39,7 +40,7 @@ class SignificationsResponse(BaseModel):
     domains: List[SignificationDomain] = Field(description="The first level: broad areas of life shared by both lists.")
     houses: List[HouseSignifications]
     planets: List[PlanetSignifications]
-    __properties: ClassVar[List[str]] = ["tradition", "version", "source", "id_policy", "notes", "domains", "houses", "planets"]
+    __properties: ClassVar[List[str]] = ["tradition", "tradition_label", "version", "source", "id_policy", "notes", "domains", "houses", "planets"]
 
     @field_validator('tradition')
     def tradition_validate_enum(cls, value):
@@ -108,6 +109,11 @@ class SignificationsResponse(BaseModel):
                 if _item_planets:
                     _items.append(_item_planets.to_dict())
             _dict['planets'] = _items
+        # set to None if tradition_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.tradition_label is None and "tradition_label" in self.model_fields_set:
+            _dict['tradition_label'] = None
+
         return _dict
 
     @classmethod
@@ -121,6 +127,7 @@ class SignificationsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "tradition": obj.get("tradition"),
+            "tradition_label": obj.get("tradition_label"),
             "version": obj.get("version"),
             "source": obj.get("source"),
             "id_policy": obj.get("id_policy"),

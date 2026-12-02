@@ -1043,7 +1043,3 @@ docs/YoginiResponse.md
 docs/ZodiacCompatibilityResponse.md
 git_push.sh
 test/__init__.py
-test/test_api_response_union_ashtottari_endpoint_response_ashtottari_not_applicable_response.py
-test/test_ashtottari_niyama.py
-test/test_ashtottari_not_applicable_response.py
-test/test_data4.py

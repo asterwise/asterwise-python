@@ -13,9 +13,11 @@ Name | Type | Description | Notes
 **sade_sati_signs** | **Dict[str, object]** |  | 
 **is_currently_active** | **bool** |  | [optional] 
 **current_phase** | **str** |  | [optional] 
+**current_phase_label** | **str** |  | [optional] 
 **current_phase_description** | **str** |  | [optional] 
 **intensity_score** | **int** |  | [optional] 
 **intensity_label** | **str** |  | [optional] 
+**intensity_label_text** | **str** |  | [optional] 
 **next_sade_sati** | **Dict[str, object]** |  | [optional] 
 **all_periods** | [**List[SadeSatiPeriod]**](SadeSatiPeriod.md) |  | [optional] 
 **small_panoti** | [**List[SmallPanotiPeriod]**](SmallPanotiPeriod.md) | Every Small Panoti in the same range, each to Saturn&#39;s final exit from the sign. | [optional] 

@@ -38,9 +38,11 @@ class SadeSatiResponse(BaseModel):
     sade_sati_signs: Dict[str, Any]
     is_currently_active: Optional[StrictBool] = None
     current_phase: Optional[StrictStr] = None
+    current_phase_label: Optional[StrictStr] = None
     current_phase_description: Optional[StrictStr] = None
     intensity_score: Optional[StrictInt] = None
     intensity_label: Optional[StrictStr] = None
+    intensity_label_text: Optional[StrictStr] = None
     next_sade_sati: Optional[Dict[str, Any]] = None
     all_periods: Optional[List[SadeSatiPeriod]] = None
     small_panoti: Optional[List[SmallPanotiPeriod]] = Field(default=None, description="Every Small Panoti in the same range, each to Saturn's final exit from the sign.")
@@ -48,7 +50,7 @@ class SadeSatiResponse(BaseModel):
     current_small_panoti_position: Optional[StrictInt] = None
     mitigated_by_own_sign: Optional[StrictBool] = None
     mitigated_by_exaltation: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["birth_time_provided", "natal_moon_sign", "natal_moon_sign_id", "natal_moon_sign_label", "natal_moon_sign_index", "sade_sati_signs", "is_currently_active", "current_phase", "current_phase_description", "intensity_score", "intensity_label", "next_sade_sati", "all_periods", "small_panoti", "is_small_panoti_active", "current_small_panoti_position", "mitigated_by_own_sign", "mitigated_by_exaltation"]
+    __properties: ClassVar[List[str]] = ["birth_time_provided", "natal_moon_sign", "natal_moon_sign_id", "natal_moon_sign_label", "natal_moon_sign_index", "sade_sati_signs", "is_currently_active", "current_phase", "current_phase_label", "current_phase_description", "intensity_score", "intensity_label", "intensity_label_text", "next_sade_sati", "all_periods", "small_panoti", "is_small_panoti_active", "current_small_panoti_position", "mitigated_by_own_sign", "mitigated_by_exaltation"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -123,6 +125,11 @@ class SadeSatiResponse(BaseModel):
         if self.current_phase is None and "current_phase" in self.model_fields_set:
             _dict['current_phase'] = None
 
+        # set to None if current_phase_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.current_phase_label is None and "current_phase_label" in self.model_fields_set:
+            _dict['current_phase_label'] = None
+
         # set to None if current_phase_description (nullable) is None
         # and model_fields_set contains the field
         if self.current_phase_description is None and "current_phase_description" in self.model_fields_set:
@@ -137,6 +144,11 @@ class SadeSatiResponse(BaseModel):
         # and model_fields_set contains the field
         if self.intensity_label is None and "intensity_label" in self.model_fields_set:
             _dict['intensity_label'] = None
+
+        # set to None if intensity_label_text (nullable) is None
+        # and model_fields_set contains the field
+        if self.intensity_label_text is None and "intensity_label_text" in self.model_fields_set:
+            _dict['intensity_label_text'] = None
 
         # set to None if next_sade_sati (nullable) is None
         # and model_fields_set contains the field
@@ -188,9 +200,11 @@ class SadeSatiResponse(BaseModel):
             "sade_sati_signs": obj.get("sade_sati_signs"),
             "is_currently_active": obj.get("is_currently_active"),
             "current_phase": obj.get("current_phase"),
+            "current_phase_label": obj.get("current_phase_label"),
             "current_phase_description": obj.get("current_phase_description"),
             "intensity_score": obj.get("intensity_score"),
             "intensity_label": obj.get("intensity_label"),
+            "intensity_label_text": obj.get("intensity_label_text"),
             "next_sade_sati": obj.get("next_sade_sati"),
             "all_periods": [SadeSatiPeriod.from_dict(_item) for _item in obj["all_periods"]] if obj.get("all_periods") is not None else None,
             "small_panoti": [SmallPanotiPeriod.from_dict(_item) for _item in obj["small_panoti"]] if obj.get("small_panoti") is not None else None,

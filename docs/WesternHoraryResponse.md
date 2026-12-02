@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **moment_local** | **str** |  | 
 **house_system** | **str** |  | 
 **sect** | **str** |  | 
+**sect_label** | **str** |  | [optional] 
 **ascendant** | **Dict[str, object]** |  | 
 **mc** | **Dict[str, object]** |  | 
 **planets** | **List[Optional[Dict[str, object]]]** | Each planet: sign, degree, house, retrograde, speed, dignity and Lilly&#39;s essential dignities, combustion. | 

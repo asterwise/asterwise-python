@@ -46,6 +46,7 @@ class CrystalEntry(BaseModel):
     vedic_planet_id: Optional[StrictStr] = None
     vedic_planet_label: Optional[StrictStr] = None
     vedic_correspondence: StrictStr = Field(description="'navaratna' (primary classical gem, Phaladeepika table), 'uparatna' (substitute gem — includes common modern substitutes such as Tiger's Eye for Ketu; the description says when a substitute is not classical), or 'none_classical' (no Vedic gem use).")
+    vedic_correspondence_label: Optional[StrictStr] = None
     western_planet: Optional[StrictStr] = None
     western_planet_id: Optional[StrictStr] = None
     western_planet_label: Optional[StrictStr] = None
@@ -57,7 +58,7 @@ class CrystalEntry(BaseModel):
     origins: List[StrictStr] = Field(description="Deprecated, removed on 2026-12-21: places the stone is said to be mined. It has no source and is not translated; do not rely on it.")
     affirmation: StrictStr = Field(description="Affirmation for working with this crystal.")
     caution: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["label", "slug", "name", "colors", "hardness_mohs", "chakras", "chakra_ids", "chakra_labels", "element", "element_id", "element_label", "zodiac_signs", "zodiac_sign_ids", "zodiac_sign_labels", "vedic_planet", "vedic_planet_id", "vedic_planet_label", "vedic_correspondence", "western_planet", "western_planet_id", "western_planet_label", "keywords", "healing_physical", "healing_emotional", "healing_spiritual", "description", "origins", "affirmation", "caution"]
+    __properties: ClassVar[List[str]] = ["label", "slug", "name", "colors", "hardness_mohs", "chakras", "chakra_ids", "chakra_labels", "element", "element_id", "element_label", "zodiac_signs", "zodiac_sign_ids", "zodiac_sign_labels", "vedic_planet", "vedic_planet_id", "vedic_planet_label", "vedic_correspondence", "vedic_correspondence_label", "western_planet", "western_planet_id", "western_planet_label", "keywords", "healing_physical", "healing_emotional", "healing_spiritual", "description", "origins", "affirmation", "caution"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -148,6 +149,11 @@ class CrystalEntry(BaseModel):
         if self.vedic_planet_label is None and "vedic_planet_label" in self.model_fields_set:
             _dict['vedic_planet_label'] = None
 
+        # set to None if vedic_correspondence_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.vedic_correspondence_label is None and "vedic_correspondence_label" in self.model_fields_set:
+            _dict['vedic_correspondence_label'] = None
+
         # set to None if western_planet (nullable) is None
         # and model_fields_set contains the field
         if self.western_planet is None and "western_planet" in self.model_fields_set:
@@ -198,6 +204,7 @@ class CrystalEntry(BaseModel):
             "vedic_planet_id": obj.get("vedic_planet_id"),
             "vedic_planet_label": obj.get("vedic_planet_label"),
             "vedic_correspondence": obj.get("vedic_correspondence"),
+            "vedic_correspondence_label": obj.get("vedic_correspondence_label"),
             "western_planet": obj.get("western_planet"),
             "western_planet_id": obj.get("western_planet_id"),
             "western_planet_label": obj.get("western_planet_label"),

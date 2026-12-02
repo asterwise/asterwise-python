@@ -34,10 +34,11 @@ class BiorhythmCycleDetail(BaseModel):
     phase_id: Optional[StrictStr] = None
     phase_label: Optional[StrictStr] = None
     trend: Optional[StrictStr] = None
+    trend_label: Optional[StrictStr] = None
     is_critical: StrictBool = Field(description="True when the cycle crosses zero")
     cycle_length_days: Optional[StrictInt] = None
     description: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["value", "percentage", "phase", "phase_id", "phase_label", "trend", "is_critical", "cycle_length_days", "description"]
+    __properties: ClassVar[List[str]] = ["value", "percentage", "phase", "phase_id", "phase_label", "trend", "trend_label", "is_critical", "cycle_length_days", "description"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,6 +94,11 @@ class BiorhythmCycleDetail(BaseModel):
         if self.trend is None and "trend" in self.model_fields_set:
             _dict['trend'] = None
 
+        # set to None if trend_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.trend_label is None and "trend_label" in self.model_fields_set:
+            _dict['trend_label'] = None
+
         # set to None if cycle_length_days (nullable) is None
         # and model_fields_set contains the field
         if self.cycle_length_days is None and "cycle_length_days" in self.model_fields_set:
@@ -121,6 +127,7 @@ class BiorhythmCycleDetail(BaseModel):
             "phase_id": obj.get("phase_id"),
             "phase_label": obj.get("phase_label"),
             "trend": obj.get("trend"),
+            "trend_label": obj.get("trend_label"),
             "is_critical": obj.get("is_critical"),
             "cycle_length_days": obj.get("cycle_length_days"),
             "description": obj.get("description")

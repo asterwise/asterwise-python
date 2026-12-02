@@ -36,8 +36,11 @@ class AppApiSchemasWesternCompatibilityResponse(BaseModel):
     element_score: StrictInt
     aspect_score: StrictInt
     sun_sign_affinity: StrictStr
+    sun_sign_affinity_label: Optional[StrictStr] = None
     moon_sign_affinity: StrictStr
+    moon_sign_affinity_label: Optional[StrictStr] = None
     rising_sign_affinity: StrictStr
+    rising_sign_affinity_label: Optional[StrictStr] = None
     person1_sun: StrictStr
     person1_sun_id: Optional[StrictStr] = None
     person1_sun_label: Optional[StrictStr] = None
@@ -51,7 +54,7 @@ class AppApiSchemasWesternCompatibilityResponse(BaseModel):
     person2_moon_id: Optional[StrictStr] = None
     person2_moon_label: Optional[StrictStr] = None
     key_aspects: List[SynastryAspectSchema]
-    __properties: ClassVar[List[str]] = ["birth_time_provided", "person1_birth_time_provided", "person2_birth_time_provided", "overall_score", "element_score", "aspect_score", "sun_sign_affinity", "moon_sign_affinity", "rising_sign_affinity", "person1_sun", "person1_sun_id", "person1_sun_label", "person2_sun", "person2_sun_id", "person2_sun_label", "person1_moon", "person1_moon_id", "person1_moon_label", "person2_moon", "person2_moon_id", "person2_moon_label", "key_aspects"]
+    __properties: ClassVar[List[str]] = ["birth_time_provided", "person1_birth_time_provided", "person2_birth_time_provided", "overall_score", "element_score", "aspect_score", "sun_sign_affinity", "sun_sign_affinity_label", "moon_sign_affinity", "moon_sign_affinity_label", "rising_sign_affinity", "rising_sign_affinity_label", "person1_sun", "person1_sun_id", "person1_sun_label", "person2_sun", "person2_sun_id", "person2_sun_label", "person1_moon", "person1_moon_id", "person1_moon_label", "person2_moon", "person2_moon_id", "person2_moon_label", "key_aspects"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -99,6 +102,21 @@ class AppApiSchemasWesternCompatibilityResponse(BaseModel):
                 if _item_key_aspects:
                     _items.append(_item_key_aspects.to_dict())
             _dict['key_aspects'] = _items
+        # set to None if sun_sign_affinity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.sun_sign_affinity_label is None and "sun_sign_affinity_label" in self.model_fields_set:
+            _dict['sun_sign_affinity_label'] = None
+
+        # set to None if moon_sign_affinity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.moon_sign_affinity_label is None and "moon_sign_affinity_label" in self.model_fields_set:
+            _dict['moon_sign_affinity_label'] = None
+
+        # set to None if rising_sign_affinity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.rising_sign_affinity_label is None and "rising_sign_affinity_label" in self.model_fields_set:
+            _dict['rising_sign_affinity_label'] = None
+
         # set to None if person1_sun_id (nullable) is None
         # and model_fields_set contains the field
         if self.person1_sun_id is None and "person1_sun_id" in self.model_fields_set:
@@ -158,8 +176,11 @@ class AppApiSchemasWesternCompatibilityResponse(BaseModel):
             "element_score": obj.get("element_score"),
             "aspect_score": obj.get("aspect_score"),
             "sun_sign_affinity": obj.get("sun_sign_affinity"),
+            "sun_sign_affinity_label": obj.get("sun_sign_affinity_label"),
             "moon_sign_affinity": obj.get("moon_sign_affinity"),
+            "moon_sign_affinity_label": obj.get("moon_sign_affinity_label"),
             "rising_sign_affinity": obj.get("rising_sign_affinity"),
+            "rising_sign_affinity_label": obj.get("rising_sign_affinity_label"),
             "person1_sun": obj.get("person1_sun"),
             "person1_sun_id": obj.get("person1_sun_id"),
             "person1_sun_label": obj.get("person1_sun_label"),

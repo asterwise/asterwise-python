@@ -33,8 +33,9 @@ class DayPada(BaseModel):
     start_utc: Optional[StrictStr] = None
     end_utc: Optional[StrictStr] = None
     nature: Optional[StrictStr] = None
+    nature_label: Optional[StrictStr] = None
     pada: StrictInt = Field(description="1 to 4.")
-    __properties: ClassVar[List[str]] = ["start", "end", "start_utc", "end_utc", "nature", "pada"]
+    __properties: ClassVar[List[str]] = ["start", "end", "start_utc", "end_utc", "nature", "nature_label", "pada"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +91,11 @@ class DayPada(BaseModel):
         if self.nature is None and "nature" in self.model_fields_set:
             _dict['nature'] = None
 
+        # set to None if nature_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.nature_label is None and "nature_label" in self.model_fields_set:
+            _dict['nature_label'] = None
+
         return _dict
 
     @classmethod
@@ -107,6 +113,7 @@ class DayPada(BaseModel):
             "start_utc": obj.get("start_utc"),
             "end_utc": obj.get("end_utc"),
             "nature": obj.get("nature"),
+            "nature_label": obj.get("nature_label"),
             "pada": obj.get("pada")
         })
         return _obj

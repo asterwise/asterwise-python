@@ -37,11 +37,13 @@ class PrashnaMoon(BaseModel):
     nakshatra_id: Optional[StrictStr] = None
     nakshatra_label: Optional[StrictStr] = None
     phase: StrictStr
+    phase_label: Optional[StrictStr] = None
     dignity: StrictStr
+    dignity_label: Optional[StrictStr] = None
     void_of_course: StrictBool
     afflicted_moon: StrictBool
     applying_to_benefic: StrictBool
-    __properties: ClassVar[List[str]] = ["longitude", "rashi_index", "rashi", "rashi_id", "rashi_label", "nakshatra", "nakshatra_id", "nakshatra_label", "phase", "dignity", "void_of_course", "afflicted_moon", "applying_to_benefic"]
+    __properties: ClassVar[List[str]] = ["longitude", "rashi_index", "rashi", "rashi_id", "rashi_label", "nakshatra", "nakshatra_id", "nakshatra_label", "phase", "phase_label", "dignity", "dignity_label", "void_of_course", "afflicted_moon", "applying_to_benefic"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -102,6 +104,16 @@ class PrashnaMoon(BaseModel):
         if self.nakshatra_label is None and "nakshatra_label" in self.model_fields_set:
             _dict['nakshatra_label'] = None
 
+        # set to None if phase_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.phase_label is None and "phase_label" in self.model_fields_set:
+            _dict['phase_label'] = None
+
+        # set to None if dignity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.dignity_label is None and "dignity_label" in self.model_fields_set:
+            _dict['dignity_label'] = None
+
         return _dict
 
     @classmethod
@@ -123,7 +135,9 @@ class PrashnaMoon(BaseModel):
             "nakshatra_id": obj.get("nakshatra_id"),
             "nakshatra_label": obj.get("nakshatra_label"),
             "phase": obj.get("phase"),
+            "phase_label": obj.get("phase_label"),
             "dignity": obj.get("dignity"),
+            "dignity_label": obj.get("dignity_label"),
             "void_of_course": obj.get("void_of_course"),
             "afflicted_moon": obj.get("afflicted_moon"),
             "applying_to_benefic": obj.get("applying_to_benefic")

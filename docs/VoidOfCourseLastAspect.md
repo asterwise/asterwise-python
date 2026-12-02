@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **planet_id** | **str** |  | [optional] 
 **planet_label** | **str** |  | [optional] 
 **aspect** | **str** | Aspect type: conjunction, sextile, square, trine or opposition. | 
+**aspect_label** | **str** |  | [optional] 
 **exact_at** | **str** | UTC moment that aspect was exact (ISO 8601 with Z). | 
 
 ## Example

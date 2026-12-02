@@ -35,14 +35,20 @@ class ZodiacCompatibilityResponse(BaseModel):
     sign2_id: Optional[StrictStr] = None
     sign2_label: Optional[StrictStr] = None
     element1: StrictStr
+    element1_label: Optional[StrictStr] = None
     element2: StrictStr
+    element2_label: Optional[StrictStr] = None
     modality1: StrictStr
+    modality1_label: Optional[StrictStr] = None
     modality2: StrictStr
+    modality2_label: Optional[StrictStr] = None
     element_affinity: StrictStr = Field(description="harmonious | neutral | challenging. From an Asterwise heuristic score: same element 80, fire–air and earth–water 85, other pairs 40–50 (harmonious ≥ 78, neutral ≥ 55).")
+    element_affinity_label: Optional[StrictStr] = None
     modality_affinity: StrictStr = Field(description="harmonious | neutral | challenging. From an Asterwise heuristic score (cardinal–mutable 75, fixed–mutable 70, mutable–mutable 65, cardinal–cardinal and fixed–fixed 55, cardinal–fixed 50; harmonious ≥ 78, neutral ≥ 55).")
+    modality_affinity_label: Optional[StrictStr] = None
     overall_score: StrictInt = Field(description="Mean of the element and modality heuristic scores (0–100)")
     description: StrictStr
-    __properties: ClassVar[List[str]] = ["sign1", "sign1_id", "sign1_label", "sign2", "sign2_id", "sign2_label", "element1", "element2", "modality1", "modality2", "element_affinity", "modality_affinity", "overall_score", "description"]
+    __properties: ClassVar[List[str]] = ["sign1", "sign1_id", "sign1_label", "sign2", "sign2_id", "sign2_label", "element1", "element1_label", "element2", "element2_label", "modality1", "modality1_label", "modality2", "modality2_label", "element_affinity", "element_affinity_label", "modality_affinity", "modality_affinity_label", "overall_score", "description"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,6 +109,36 @@ class ZodiacCompatibilityResponse(BaseModel):
         if self.sign2_label is None and "sign2_label" in self.model_fields_set:
             _dict['sign2_label'] = None
 
+        # set to None if element1_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.element1_label is None and "element1_label" in self.model_fields_set:
+            _dict['element1_label'] = None
+
+        # set to None if element2_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.element2_label is None and "element2_label" in self.model_fields_set:
+            _dict['element2_label'] = None
+
+        # set to None if modality1_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.modality1_label is None and "modality1_label" in self.model_fields_set:
+            _dict['modality1_label'] = None
+
+        # set to None if modality2_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.modality2_label is None and "modality2_label" in self.model_fields_set:
+            _dict['modality2_label'] = None
+
+        # set to None if element_affinity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.element_affinity_label is None and "element_affinity_label" in self.model_fields_set:
+            _dict['element_affinity_label'] = None
+
+        # set to None if modality_affinity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.modality_affinity_label is None and "modality_affinity_label" in self.model_fields_set:
+            _dict['modality_affinity_label'] = None
+
         return _dict
 
     @classmethod
@@ -122,11 +158,17 @@ class ZodiacCompatibilityResponse(BaseModel):
             "sign2_id": obj.get("sign2_id"),
             "sign2_label": obj.get("sign2_label"),
             "element1": obj.get("element1"),
+            "element1_label": obj.get("element1_label"),
             "element2": obj.get("element2"),
+            "element2_label": obj.get("element2_label"),
             "modality1": obj.get("modality1"),
+            "modality1_label": obj.get("modality1_label"),
             "modality2": obj.get("modality2"),
+            "modality2_label": obj.get("modality2_label"),
             "element_affinity": obj.get("element_affinity"),
+            "element_affinity_label": obj.get("element_affinity_label"),
             "modality_affinity": obj.get("modality_affinity"),
+            "modality_affinity_label": obj.get("modality_affinity_label"),
             "overall_score": obj.get("overall_score"),
             "description": obj.get("description")
         })

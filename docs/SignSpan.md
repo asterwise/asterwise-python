@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **start_utc** | **str** |  | [optional] 
 **end_utc** | **str** |  | [optional] 
 **nature** | **str** |  | [optional] 
+**nature_label** | **str** |  | [optional] 
 **index** | **int** | 0 &#x3D; Mesha ... 11 &#x3D; Meena (sidereal). | 
 **name** | **str** |  | 
 **id** | **str** |  | [optional] 

@@ -32,6 +32,7 @@ class WesternHoraryResponse(BaseModel):
     moment_local: StrictStr
     house_system: StrictStr
     sect: StrictStr
+    sect_label: Optional[StrictStr] = None
     ascendant: Dict[str, Any]
     mc: Dict[str, Any]
     planets: List[Optional[Dict[str, Any]]] = Field(description="Each planet: sign, degree, house, retrograde, speed, dignity and Lilly's essential dignities, combustion.")
@@ -43,7 +44,7 @@ class WesternHoraryResponse(BaseModel):
     considerations: Dict[str, Any] = Field(description="Lilly's considerations before judgement, each as a flag with its rule.")
     orbs: Dict[str, Union[StrictFloat, StrictInt]]
     note: StrictStr
-    __properties: ClassVar[List[str]] = ["moment_utc", "moment_local", "house_system", "sect", "ascendant", "mc", "planets", "house_rulers", "quesited_house", "significators", "aspects_between_significators", "moon", "considerations", "orbs", "note"]
+    __properties: ClassVar[List[str]] = ["moment_utc", "moment_local", "house_system", "sect", "sect_label", "ascendant", "mc", "planets", "house_rulers", "quesited_house", "significators", "aspects_between_significators", "moon", "considerations", "orbs", "note"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +85,11 @@ class WesternHoraryResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if sect_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.sect_label is None and "sect_label" in self.model_fields_set:
+            _dict['sect_label'] = None
+
         # set to None if quesited_house (nullable) is None
         # and model_fields_set contains the field
         if self.quesited_house is None and "quesited_house" in self.model_fields_set:
@@ -105,6 +111,7 @@ class WesternHoraryResponse(BaseModel):
             "moment_local": obj.get("moment_local"),
             "house_system": obj.get("house_system"),
             "sect": obj.get("sect"),
+            "sect_label": obj.get("sect_label"),
             "ascendant": obj.get("ascendant"),
             "mc": obj.get("mc"),
             "planets": obj.get("planets"),

@@ -37,7 +37,8 @@ class YearLordNatalSchema(BaseModel):
     house: StrictInt = Field(description="Natal house of the year lord in the requested house_system.")
     is_retrograde: StrictBool
     dignity: StrictStr
-    __properties: ClassVar[List[str]] = ["sign", "sign_id", "sign_label", "sign_index", "degree_in_sign", "whole_sign_house", "house", "is_retrograde", "dignity"]
+    dignity_label: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["sign", "sign_id", "sign_label", "sign_index", "degree_in_sign", "whole_sign_house", "house", "is_retrograde", "dignity", "dignity_label"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,6 +89,11 @@ class YearLordNatalSchema(BaseModel):
         if self.sign_label is None and "sign_label" in self.model_fields_set:
             _dict['sign_label'] = None
 
+        # set to None if dignity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.dignity_label is None and "dignity_label" in self.model_fields_set:
+            _dict['dignity_label'] = None
+
         return _dict
 
     @classmethod
@@ -108,7 +114,8 @@ class YearLordNatalSchema(BaseModel):
             "whole_sign_house": obj.get("whole_sign_house"),
             "house": obj.get("house"),
             "is_retrograde": obj.get("is_retrograde"),
-            "dignity": obj.get("dignity")
+            "dignity": obj.get("dignity"),
+            "dignity_label": obj.get("dignity_label")
         })
         return _obj
 

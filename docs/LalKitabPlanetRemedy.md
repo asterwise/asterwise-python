@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **uchcha** | **bool** |  | 
 **neecha** | **bool** |  | 
 **effect** | **str** | Always &#39;doubtful&#39; here: only planets with a doubtful (rashi phal) effect can be remedied. | 
+**effect_label** | **str** |  | [optional] 
 **malefic_reasons** | **List[str]** | Why this placement is generally malefic. | 
 **remedies** | [**List[LalKitabRemedyItem]**](LalKitabRemedyItem.md) | Remedies the book gives for this planet in this house; empty when it gives none. | 
 

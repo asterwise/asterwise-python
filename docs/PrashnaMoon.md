@@ -14,7 +14,9 @@ Name | Type | Description | Notes
 **nakshatra_id** | **str** |  | [optional] 
 **nakshatra_label** | **str** |  | [optional] 
 **phase** | **str** |  | 
+**phase_label** | **str** |  | [optional] 
 **dignity** | **str** |  | 
+**dignity_label** | **str** |  | [optional] 
 **void_of_course** | **bool** |  | 
 **afflicted_moon** | **bool** |  | 
 **applying_to_benefic** | **bool** |  | 

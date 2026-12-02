@@ -8,7 +8,9 @@ Name | Type | Description | Notes
 **rahu_condition** | **bool** | BPHS Ch.46 v.17: Rahu in a Kendra or Trikona from the sign of the Lagna lord, not in the Lagna. This is the condition &#x60;applicable&#x60; follows. | 
 **paksha_condition** | **bool** |  | [optional] 
 **birth_period** | **str** |  | [optional] 
+**birth_period_label** | **str** |  | [optional] 
 **paksha** | **str** | &#39;shukla&#39; (Moon less than 180 degrees ahead of the Sun) or &#39;krishna&#39; | 
+**paksha_label** | **str** |  | [optional] 
 
 ## Example
 

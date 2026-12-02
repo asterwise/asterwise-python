@@ -40,9 +40,10 @@ class LalKitabPlanetRemedy(BaseModel):
     uchcha: StrictBool
     neecha: StrictBool
     effect: StrictStr = Field(description="Always 'doubtful' here: only planets with a doubtful (rashi phal) effect can be remedied.")
+    effect_label: Optional[StrictStr] = None
     malefic_reasons: List[StrictStr] = Field(description="Why this placement is generally malefic.")
     remedies: List[LalKitabRemedyItem] = Field(description="Remedies the book gives for this planet in this house; empty when it gives none.")
-    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "lk_house", "rashi", "rashi_id", "rashi_label", "pucca_ghar", "uchcha", "neecha", "effect", "malefic_reasons", "remedies"]
+    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "lk_house", "rashi", "rashi_id", "rashi_label", "pucca_ghar", "uchcha", "neecha", "effect", "effect_label", "malefic_reasons", "remedies"]
 
     @field_validator('effect')
     def effect_validate_enum(cls, value):
@@ -117,6 +118,11 @@ class LalKitabPlanetRemedy(BaseModel):
         if self.rashi_label is None and "rashi_label" in self.model_fields_set:
             _dict['rashi_label'] = None
 
+        # set to None if effect_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.effect_label is None and "effect_label" in self.model_fields_set:
+            _dict['effect_label'] = None
+
         return _dict
 
     @classmethod
@@ -140,6 +146,7 @@ class LalKitabPlanetRemedy(BaseModel):
             "uchcha": obj.get("uchcha"),
             "neecha": obj.get("neecha"),
             "effect": obj.get("effect"),
+            "effect_label": obj.get("effect_label"),
             "malefic_reasons": obj.get("malefic_reasons"),
             "remedies": [LalKitabRemedyItem.from_dict(_item) for _item in obj["remedies"]] if obj.get("remedies") is not None else None
         })

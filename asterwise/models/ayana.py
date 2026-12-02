@@ -28,7 +28,7 @@ class Ayana(BaseModel):
     """
     Ayana
     """ # noqa: E501
-    vedic: StrictStr = Field(description="From the sidereal Sun (Uttarayana from Makara Sankranti).")
+    vedic: StrictStr = Field(description="From the sidereal Sun (Uttarayana from Makar Sankranti).")
     vedic_id: Optional[StrictStr] = None
     vedic_label: Optional[StrictStr] = None
     drik: StrictStr = Field(description="From the tropical Sun (Uttarayana from the winter solstice).")

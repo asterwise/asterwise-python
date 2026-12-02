@@ -32,7 +32,8 @@ class WesternModalities(BaseModel):
     fixed: StrictInt
     mutable: StrictInt
     dominant: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["cardinal", "fixed", "mutable", "dominant"]
+    dominant_label: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["cardinal", "fixed", "mutable", "dominant", "dominant_label"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +79,11 @@ class WesternModalities(BaseModel):
         if self.dominant is None and "dominant" in self.model_fields_set:
             _dict['dominant'] = None
 
+        # set to None if dominant_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.dominant_label is None and "dominant_label" in self.model_fields_set:
+            _dict['dominant_label'] = None
+
         return _dict
 
     @classmethod
@@ -93,7 +99,8 @@ class WesternModalities(BaseModel):
             "cardinal": obj.get("cardinal"),
             "fixed": obj.get("fixed"),
             "mutable": obj.get("mutable"),
-            "dominant": obj.get("dominant")
+            "dominant": obj.get("dominant"),
+            "dominant_label": obj.get("dominant_label")
         })
         return _obj
 

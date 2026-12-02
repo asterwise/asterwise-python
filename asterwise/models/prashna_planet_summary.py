@@ -36,7 +36,8 @@ class PrashnaPlanetSummary(BaseModel):
     house: StrictInt
     is_retrograde: StrictBool
     dignity: StrictStr
-    __properties: ClassVar[List[str]] = ["longitude", "rashi_index", "rashi", "rashi_id", "rashi_label", "house", "is_retrograde", "dignity"]
+    dignity_label: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["longitude", "rashi_index", "rashi", "rashi_id", "rashi_label", "house", "is_retrograde", "dignity", "dignity_label"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +88,11 @@ class PrashnaPlanetSummary(BaseModel):
         if self.rashi_label is None and "rashi_label" in self.model_fields_set:
             _dict['rashi_label'] = None
 
+        # set to None if dignity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.dignity_label is None and "dignity_label" in self.model_fields_set:
+            _dict['dignity_label'] = None
+
         return _dict
 
     @classmethod
@@ -106,7 +112,8 @@ class PrashnaPlanetSummary(BaseModel):
             "rashi_label": obj.get("rashi_label"),
             "house": obj.get("house"),
             "is_retrograde": obj.get("is_retrograde"),
-            "dignity": obj.get("dignity")
+            "dignity": obj.get("dignity"),
+            "dignity_label": obj.get("dignity_label")
         })
         return _obj
 

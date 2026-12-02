@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **overall_score** | **int** |  | 
 **sade_sati_active** | **bool** |  | 
 **sade_sati_phase** | **str** |  | 
+**sade_sati_phase_label** | **str** |  | [optional] 
 **sade_sati_interpretation** | **Dict[str, object]** |  | [optional] 
 **chandra_ashtama_active** | **bool** |  | 
 

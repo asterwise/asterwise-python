@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**vedic** | **str** | From the sidereal Sun (Uttarayana from Makara Sankranti). | 
+**vedic** | **str** | From the sidereal Sun (Uttarayana from Makar Sankranti). | 
 **vedic_id** | **str** |  | [optional] 
 **vedic_label** | **str** |  | [optional] 
 **drik** | **str** | From the tropical Sun (Uttarayana from the winter solstice). | 

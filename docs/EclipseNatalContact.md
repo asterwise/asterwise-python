@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **natal_point_label** | **str** |  | [optional] 
 **natal_longitude** | **float** |  | 
 **aspect** | **str** | How the eclipse degree meets the natal point: same degree (conjunction) or opposite (opposition). | 
+**aspect_label** | **str** |  | [optional] 
 **orb** | **float** | Distance from exact, in degrees (0–3). | 
 
 ## Example

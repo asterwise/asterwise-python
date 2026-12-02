@@ -31,10 +31,11 @@ class TransitsResponse(BaseModel):
     TransitsResponse
     """ # noqa: E501
     zodiac: Optional[StrictStr] = Field(default='sidereal', description="Zodiac used for every event: sidereal (Vedic, default) or tropical (Western).")
+    zodiac_label: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Ayanamsa used: lahiri (default), raman, kp, or tropical (no ayanamsa).")
     ingresses: List[IngressEvent] = Field(description="All sign ingress events in the requested date range, Moon sign changes included. Covers all 9 Vedic planets: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu (Rahu/Ketu are the mean nodes).")
     stations: List[StationEvent] = Field(description="All retrograde and direct station events in the requested date range. Only the 7 classical planets (Sun through Saturn) have stations. Rahu and Ketu are always excluded from this list.")
-    __properties: ClassVar[List[str]] = ["zodiac", "ayanamsa", "ingresses", "stations"]
+    __properties: ClassVar[List[str]] = ["zodiac", "zodiac_label", "ayanamsa", "ingresses", "stations"]
 
     @field_validator('zodiac')
     def zodiac_validate_enum(cls, value):
@@ -99,6 +100,11 @@ class TransitsResponse(BaseModel):
                 if _item_stations:
                     _items.append(_item_stations.to_dict())
             _dict['stations'] = _items
+        # set to None if zodiac_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.zodiac_label is None and "zodiac_label" in self.model_fields_set:
+            _dict['zodiac_label'] = None
+
         return _dict
 
     @classmethod
@@ -112,6 +118,7 @@ class TransitsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "zodiac": obj.get("zodiac") if obj.get("zodiac") is not None else 'sidereal',
+            "zodiac_label": obj.get("zodiac_label"),
             "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
             "ingresses": [IngressEvent.from_dict(_item) for _item in obj["ingresses"]] if obj.get("ingresses") is not None else None,
             "stations": [StationEvent.from_dict(_item) for _item in obj["stations"]] if obj.get("stations") is not None else None

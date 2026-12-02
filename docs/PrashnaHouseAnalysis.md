@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **lord_id** | **str** |  | [optional] 
 **lord_label** | **str** |  | [optional] 
 **lord_dignity** | **str** |  | 
+**lord_dignity_label** | **str** |  | [optional] 
 **lord_house** | **int** |  | 
 **lord_longitude** | **float** |  | 
 **occupants** | **List[str]** |  | 

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **start_utc** | **str** |  | [optional] 
 **end_utc** | **str** |  | [optional] 
 **nature** | **str** |  | [optional] 
+**nature_label** | **str** |  | [optional] 
 **index** | **int** |  | 
 **number** | **int** |  | 
 **name** | **str** |  | 

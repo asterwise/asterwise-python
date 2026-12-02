@@ -33,16 +33,19 @@ class TarotCardSchema(BaseModel):
     name: StrictStr = Field(description="Full card name e.g. 'The Fool'")
     arcana_type: StrictStr = Field(description="'major' or 'minor'")
     suit: Optional[StrictStr] = None
+    suit_label: Optional[StrictStr] = None
     number: StrictInt = Field(description="Card number. Major arcana: 0-21. Minor arcana: 1=Ace, 11=Page, 12=Knight, 13=Queen, 14=King.")
     element: StrictStr = Field(description="Elemental correspondence: fire, water, air, earth, spirit")
+    element_label: Optional[StrictStr] = None
     astrology_correspondence: StrictStr = Field(description="Astrological planet or sign correspondence")
     keywords_upright: List[StrictStr] = Field(description="Upright keywords")
     keywords_reversed: List[StrictStr] = Field(description="Reversed keywords")
     upright_meaning: StrictStr = Field(description="Full upright interpretation")
     reversed_meaning: StrictStr = Field(description="Full reversed interpretation")
     yes_no: StrictStr = Field(description="Yes/No polarity: 'yes', 'no', or 'maybe'")
+    yes_no_label: Optional[StrictStr] = None
     description: StrictStr = Field(description="Visual description of the card imagery")
-    __properties: ClassVar[List[str]] = ["label", "id", "name", "arcana_type", "suit", "number", "element", "astrology_correspondence", "keywords_upright", "keywords_reversed", "upright_meaning", "reversed_meaning", "yes_no", "description"]
+    __properties: ClassVar[List[str]] = ["label", "id", "name", "arcana_type", "suit", "suit_label", "number", "element", "element_label", "astrology_correspondence", "keywords_upright", "keywords_reversed", "upright_meaning", "reversed_meaning", "yes_no", "yes_no_label", "description"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,6 +96,21 @@ class TarotCardSchema(BaseModel):
         if self.suit is None and "suit" in self.model_fields_set:
             _dict['suit'] = None
 
+        # set to None if suit_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.suit_label is None and "suit_label" in self.model_fields_set:
+            _dict['suit_label'] = None
+
+        # set to None if element_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.element_label is None and "element_label" in self.model_fields_set:
+            _dict['element_label'] = None
+
+        # set to None if yes_no_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.yes_no_label is None and "yes_no_label" in self.model_fields_set:
+            _dict['yes_no_label'] = None
+
         return _dict
 
     @classmethod
@@ -110,14 +128,17 @@ class TarotCardSchema(BaseModel):
             "name": obj.get("name"),
             "arcana_type": obj.get("arcana_type"),
             "suit": obj.get("suit"),
+            "suit_label": obj.get("suit_label"),
             "number": obj.get("number"),
             "element": obj.get("element"),
+            "element_label": obj.get("element_label"),
             "astrology_correspondence": obj.get("astrology_correspondence"),
             "keywords_upright": obj.get("keywords_upright"),
             "keywords_reversed": obj.get("keywords_reversed"),
             "upright_meaning": obj.get("upright_meaning"),
             "reversed_meaning": obj.get("reversed_meaning"),
             "yes_no": obj.get("yes_no"),
+            "yes_no_label": obj.get("yes_no_label"),
             "description": obj.get("description")
         })
         return _obj

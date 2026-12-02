@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **value** | **Dict[str, object]** | The raw numbers and flags of this factor. | 
 **ranges** | **Dict[str, object]** | The documented range of each numeric value, e.g. bindus [0, 8]. | 
 **verdict** | **str** |  | [optional] 
+**verdict_label** | **str** |  | [optional] 
 **verdict_rule** | **str** |  | [optional] 
 **rule_source** | **str** |  | [optional] 
 **significations** | **List[str]** | Ids from /v1/astro/significations touched by this factor. | 

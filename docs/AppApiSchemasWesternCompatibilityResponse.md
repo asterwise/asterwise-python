@@ -12,8 +12,11 @@ Name | Type | Description | Notes
 **element_score** | **int** |  | 
 **aspect_score** | **int** |  | 
 **sun_sign_affinity** | **str** |  | 
+**sun_sign_affinity_label** | **str** |  | [optional] 
 **moon_sign_affinity** | **str** |  | 
+**moon_sign_affinity_label** | **str** |  | [optional] 
 **rising_sign_affinity** | **str** |  | 
+**rising_sign_affinity_label** | **str** |  | [optional] 
 **person1_sun** | **str** |  | 
 **person1_sun_id** | **str** |  | [optional] 
 **person1_sun_label** | **str** |  | [optional] 

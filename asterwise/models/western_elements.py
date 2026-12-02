@@ -33,7 +33,8 @@ class WesternElements(BaseModel):
     air: StrictInt
     water: StrictInt
     dominant: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["fire", "earth", "air", "water", "dominant"]
+    dominant_label: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["fire", "earth", "air", "water", "dominant", "dominant_label"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +80,11 @@ class WesternElements(BaseModel):
         if self.dominant is None and "dominant" in self.model_fields_set:
             _dict['dominant'] = None
 
+        # set to None if dominant_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.dominant_label is None and "dominant_label" in self.model_fields_set:
+            _dict['dominant_label'] = None
+
         return _dict
 
     @classmethod
@@ -95,7 +101,8 @@ class WesternElements(BaseModel):
             "earth": obj.get("earth"),
             "air": obj.get("air"),
             "water": obj.get("water"),
-            "dominant": obj.get("dominant")
+            "dominant": obj.get("dominant"),
+            "dominant_label": obj.get("dominant_label")
         })
         return _obj
 

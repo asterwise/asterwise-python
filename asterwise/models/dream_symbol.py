@@ -40,11 +40,13 @@ class DreamSymbol(BaseModel):
     vedic_meaning: StrictStr = Field(description="Classical Vedic dream tradition interpretation.")
     vedic_auspicious: Optional[StrictBool] = None
     traditions_agree: StrictStr = Field(description="Whether Jungian and Vedic traditions agree: 'agree', 'conflict', or 'partial'.")
+    traditions_agree_label: Optional[StrictStr] = None
     emotional_tone: StrictStr = Field(description="Primary emotional register: anxiety, transformation, auspicious, warning, grief, power, healing, clarity, confusion, or neutral.")
+    emotional_tone_label: Optional[StrictStr] = None
     themes: List[StrictStr] = Field(description="Thematic keywords used for AI synthesis and search.")
     context_variants: List[ContextVariant] = Field(description="Alternative readings depending on dream context.")
     related_symbols: List[StrictStr] = Field(description="Slugs of four related dream symbols: hand-picked links first, then the most similar symbols by category, themes and meaning. Every slug exists in the catalogue; links are reciprocal.")
-    __properties: ClassVar[List[str]] = ["label", "slug", "name", "category", "jungian_meaning", "jungian_archetype", "jungian_archetype_id", "jungian_archetype_label", "vedic_meaning", "vedic_auspicious", "traditions_agree", "emotional_tone", "themes", "context_variants", "related_symbols"]
+    __properties: ClassVar[List[str]] = ["label", "slug", "name", "category", "jungian_meaning", "jungian_archetype", "jungian_archetype_id", "jungian_archetype_label", "vedic_meaning", "vedic_auspicious", "traditions_agree", "traditions_agree_label", "emotional_tone", "emotional_tone_label", "themes", "context_variants", "related_symbols"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -112,6 +114,16 @@ class DreamSymbol(BaseModel):
         if self.vedic_auspicious is None and "vedic_auspicious" in self.model_fields_set:
             _dict['vedic_auspicious'] = None
 
+        # set to None if traditions_agree_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.traditions_agree_label is None and "traditions_agree_label" in self.model_fields_set:
+            _dict['traditions_agree_label'] = None
+
+        # set to None if emotional_tone_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.emotional_tone_label is None and "emotional_tone_label" in self.model_fields_set:
+            _dict['emotional_tone_label'] = None
+
         return _dict
 
     @classmethod
@@ -135,7 +147,9 @@ class DreamSymbol(BaseModel):
             "vedic_meaning": obj.get("vedic_meaning"),
             "vedic_auspicious": obj.get("vedic_auspicious"),
             "traditions_agree": obj.get("traditions_agree"),
+            "traditions_agree_label": obj.get("traditions_agree_label"),
             "emotional_tone": obj.get("emotional_tone"),
+            "emotional_tone_label": obj.get("emotional_tone_label"),
             "themes": obj.get("themes"),
             "context_variants": [ContextVariant.from_dict(_item) for _item in obj["context_variants"]] if obj.get("context_variants") is not None else None,
             "related_symbols": obj.get("related_symbols")

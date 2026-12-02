@@ -32,10 +32,12 @@ class YesNoResponse(BaseModel):
     card: TarotCardSchema
     is_reversed: StrictBool
     answer: StrictStr = Field(description="'yes', 'no', or 'maybe'")
+    answer_label: Optional[StrictStr] = None
     confidence: StrictStr = Field(description="'strong' = card directly says yes/no. 'leaning' = reversed card. 'unclear' = maybe card.")
+    confidence_label: Optional[StrictStr] = None
     question: Optional[StrictStr] = None
     active_meaning: StrictStr
-    __properties: ClassVar[List[str]] = ["card", "is_reversed", "answer", "confidence", "question", "active_meaning"]
+    __properties: ClassVar[List[str]] = ["card", "is_reversed", "answer", "answer_label", "confidence", "confidence_label", "question", "active_meaning"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +81,16 @@ class YesNoResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of card
         if self.card:
             _dict['card'] = self.card.to_dict()
+        # set to None if answer_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.answer_label is None and "answer_label" in self.model_fields_set:
+            _dict['answer_label'] = None
+
+        # set to None if confidence_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.confidence_label is None and "confidence_label" in self.model_fields_set:
+            _dict['confidence_label'] = None
+
         # set to None if question (nullable) is None
         # and model_fields_set contains the field
         if self.question is None and "question" in self.model_fields_set:
@@ -99,7 +111,9 @@ class YesNoResponse(BaseModel):
             "card": TarotCardSchema.from_dict(obj["card"]) if obj.get("card") is not None else None,
             "is_reversed": obj.get("is_reversed"),
             "answer": obj.get("answer"),
+            "answer_label": obj.get("answer_label"),
             "confidence": obj.get("confidence"),
+            "confidence_label": obj.get("confidence_label"),
             "question": obj.get("question"),
             "active_meaning": obj.get("active_meaning")
         })
