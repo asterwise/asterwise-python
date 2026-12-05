@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.17.1"
+__version__ = "0.18.0"
 
 # Define package exports
 __all__ = [
@@ -86,6 +86,7 @@ __all__ = [
     "ApiResponseKPRulingPlanetsResponse",
     "ApiResponseKPSignificatorsResponse",
     "ApiResponseKarmicLessonsResponse",
+    "ApiResponseLalKitabAnnualChartResponse",
     "ApiResponseLalKitabChartResponse",
     "ApiResponseLalKitabRemediesResponse",
     "ApiResponseLifePathResponse",
@@ -315,6 +316,8 @@ __all__ = [
     "KaalPeriod",
     "KaranaData",
     "KarmicLessonsResponse",
+    "LalKitabAnnualChartRequest",
+    "LalKitabAnnualChartResponse",
     "LalKitabAscendant",
     "LalKitabChartResponse",
     "LalKitabNotRemediable",
@@ -619,6 +622,7 @@ from asterwise.models.api_response_kp_chart_response import ApiResponseKPChartRe
 from asterwise.models.api_response_kp_ruling_planets_response import ApiResponseKPRulingPlanetsResponse as ApiResponseKPRulingPlanetsResponse
 from asterwise.models.api_response_kp_significators_response import ApiResponseKPSignificatorsResponse as ApiResponseKPSignificatorsResponse
 from asterwise.models.api_response_karmic_lessons_response import ApiResponseKarmicLessonsResponse as ApiResponseKarmicLessonsResponse
+from asterwise.models.api_response_lal_kitab_annual_chart_response import ApiResponseLalKitabAnnualChartResponse as ApiResponseLalKitabAnnualChartResponse
 from asterwise.models.api_response_lal_kitab_chart_response import ApiResponseLalKitabChartResponse as ApiResponseLalKitabChartResponse
 from asterwise.models.api_response_lal_kitab_remedies_response import ApiResponseLalKitabRemediesResponse as ApiResponseLalKitabRemediesResponse
 from asterwise.models.api_response_life_path_response import ApiResponseLifePathResponse as ApiResponseLifePathResponse
@@ -848,6 +852,8 @@ from asterwise.models.kp_significators_response import KPSignificatorsResponse a
 from asterwise.models.kaal_period import KaalPeriod as KaalPeriod
 from asterwise.models.karana_data import KaranaData as KaranaData
 from asterwise.models.karmic_lessons_response import KarmicLessonsResponse as KarmicLessonsResponse
+from asterwise.models.lal_kitab_annual_chart_request import LalKitabAnnualChartRequest as LalKitabAnnualChartRequest
+from asterwise.models.lal_kitab_annual_chart_response import LalKitabAnnualChartResponse as LalKitabAnnualChartResponse
 from asterwise.models.lal_kitab_ascendant import LalKitabAscendant as LalKitabAscendant
 from asterwise.models.lal_kitab_chart_response import LalKitabChartResponse as LalKitabChartResponse
 from asterwise.models.lal_kitab_not_remediable import LalKitabNotRemediable as LalKitabNotRemediable

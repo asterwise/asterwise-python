@@ -62,6 +62,7 @@ asterwise/models/api_response_karmic_lessons_response.py
 asterwise/models/api_response_kp_chart_response.py
 asterwise/models/api_response_kp_ruling_planets_response.py
 asterwise/models/api_response_kp_significators_response.py
+asterwise/models/api_response_lal_kitab_annual_chart_response.py
 asterwise/models/api_response_lal_kitab_chart_response.py
 asterwise/models/api_response_lal_kitab_remedies_response.py
 asterwise/models/api_response_life_path_response.py
@@ -291,6 +292,8 @@ asterwise/models/kp_ruling_planet_body.py
 asterwise/models/kp_ruling_planets_request.py
 asterwise/models/kp_ruling_planets_response.py
 asterwise/models/kp_significators_response.py
+asterwise/models/lal_kitab_annual_chart_request.py
+asterwise/models/lal_kitab_annual_chart_response.py
 asterwise/models/lal_kitab_ascendant.py
 asterwise/models/lal_kitab_chart_response.py
 asterwise/models/lal_kitab_not_remediable.py
@@ -567,6 +570,7 @@ docs/ApiResponseKPChartResponse.md
 docs/ApiResponseKPRulingPlanetsResponse.md
 docs/ApiResponseKPSignificatorsResponse.md
 docs/ApiResponseKarmicLessonsResponse.md
+docs/ApiResponseLalKitabAnnualChartResponse.md
 docs/ApiResponseLalKitabChartResponse.md
 docs/ApiResponseLalKitabRemediesResponse.md
 docs/ApiResponseLifePathResponse.md
@@ -802,6 +806,8 @@ docs/KaalPeriod.md
 docs/KaranaData.md
 docs/KarmicLessonsResponse.md
 docs/KpApi.md
+docs/LalKitabAnnualChartRequest.md
+docs/LalKitabAnnualChartResponse.md
 docs/LalKitabApi.md
 docs/LalKitabAscendant.md
 docs/LalKitabChartResponse.md

@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from asterwise.models.lal_kitab_ascendant import LalKitabAscendant
 from typing import Optional, Set
@@ -35,9 +35,22 @@ class LalKitabChartResponse(BaseModel):
     ascendant: LalKitabAscendant
     planets: Dict[str, Optional[Dict[str, Any]]]
     houses: Dict[str, Optional[Dict[str, Any]]]
+    artificial_planets: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Two planets in one house that act together as a third (artificial, or masnui, planet): `planets`, `acts_as` and `artificial_form`.")
+    blank_mercury: Optional[Dict[str, Any]] = None
+    eclipses: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Sun with Rahu (solar eclipse) or Moon with Ketu (lunar eclipse) in one house. Each takes 3 years off that planet's age.")
+    special_effects: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="A planet in a given house that makes another planet exalted, ruined or eclipsed wherever that one sits (Lal Kitab 1952 table): `planet`, `house`, `target_planet`, `special_effect`.")
+    confrontations: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Bil-muqabil: two planets that are friends of each other while an `enemy` of one of them (`root_of`) sits in that planet's own, exaltation, debilitation or pakka house (`house`).")
+    mind_and_conduct: Optional[Dict[str, StrictBool]] = Field(default=None, description="Lal Kitab 1952 p.91: `perception_and_conduct_excellent` when houses 2, 6 and 12 all hold a planet; `intellect_excellent` when houses 2 and 8 both hold one and no enemy of house 8's planets sits in 11.")
+    multipliers: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Rahu or Ketu in house 3, 5, 9 or 11: `times` is 1 alone and 11 with Saturn beside it; Ketu in 11 is 11 times good when neither the Moon nor Jupiter is in house 5 (Lal Kitab 1952 pp.80, 86).")
+    aspects: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Lal Kitab aspects that land on a planet (1952 pp.102-104): only an earlier house looks at a later one (1->7 and 4->10 100%, 3->9, 3->11 and 5->9 50%, 6->12 and 8->2 25%; Saturn in 6 also looks back at 2). `aspect_effect` is improves (a friend) or spoils (an enemy).")
+    house_relations: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Occupied houses that stand in a relation to another occupied house in the Lal Kitab 1952 p.112 table (mutual help, general condition, confrontation, foundation, deception, shared wall, sudden strike).")
+    final_judge: Optional[Dict[str, Any]] = None
+    chart_types: Optional[Dict[str, Any]] = Field(default=None, description="Lal Kitab chart types (1952 p.226 Farman 14, pp.43, 48-49, 227): `blind`, `half_blind`, `adult`, `minor`, `pious`, `jupiter_with_venus`; for a minor chart, `minor_age_houses` gives the helping house for each year of age 1-12.")
+    birth_day_planet: Optional[Dict[str, Any]] = None
+    moon_chart: Optional[Dict[str, StrictInt]] = None
     rin_analysis: Dict[str, Any]
     sources: List[StrictStr]
-    __properties: ClassVar[List[str]] = ["system", "ayanamsa", "birth_time_provided", "ascendant", "planets", "houses", "rin_analysis", "sources"]
+    __properties: ClassVar[List[str]] = ["system", "ayanamsa", "birth_time_provided", "ascendant", "planets", "houses", "artificial_planets", "blank_mercury", "eclipses", "special_effects", "confrontations", "mind_and_conduct", "multipliers", "aspects", "house_relations", "final_judge", "chart_types", "birth_day_planet", "moon_chart", "rin_analysis", "sources"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +94,26 @@ class LalKitabChartResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of ascendant
         if self.ascendant:
             _dict['ascendant'] = self.ascendant.to_dict()
+        # set to None if blank_mercury (nullable) is None
+        # and model_fields_set contains the field
+        if self.blank_mercury is None and "blank_mercury" in self.model_fields_set:
+            _dict['blank_mercury'] = None
+
+        # set to None if final_judge (nullable) is None
+        # and model_fields_set contains the field
+        if self.final_judge is None and "final_judge" in self.model_fields_set:
+            _dict['final_judge'] = None
+
+        # set to None if birth_day_planet (nullable) is None
+        # and model_fields_set contains the field
+        if self.birth_day_planet is None and "birth_day_planet" in self.model_fields_set:
+            _dict['birth_day_planet'] = None
+
+        # set to None if moon_chart (nullable) is None
+        # and model_fields_set contains the field
+        if self.moon_chart is None and "moon_chart" in self.model_fields_set:
+            _dict['moon_chart'] = None
+
         return _dict
 
     @classmethod
@@ -99,6 +132,19 @@ class LalKitabChartResponse(BaseModel):
             "ascendant": LalKitabAscendant.from_dict(obj["ascendant"]) if obj.get("ascendant") is not None else None,
             "planets": obj.get("planets"),
             "houses": obj.get("houses"),
+            "artificial_planets": obj.get("artificial_planets"),
+            "blank_mercury": obj.get("blank_mercury"),
+            "eclipses": obj.get("eclipses"),
+            "special_effects": obj.get("special_effects"),
+            "confrontations": obj.get("confrontations"),
+            "mind_and_conduct": obj.get("mind_and_conduct"),
+            "multipliers": obj.get("multipliers"),
+            "aspects": obj.get("aspects"),
+            "house_relations": obj.get("house_relations"),
+            "final_judge": obj.get("final_judge"),
+            "chart_types": obj.get("chart_types"),
+            "birth_day_planet": obj.get("birth_day_planet"),
+            "moon_chart": obj.get("moon_chart"),
             "rin_analysis": obj.get("rin_analysis"),
             "sources": obj.get("sources")
         })
