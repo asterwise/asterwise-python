@@ -43,7 +43,13 @@ class LalKitabPlanetRemedy(BaseModel):
     effect_label: Optional[StrictStr] = None
     malefic_reasons: List[StrictStr] = Field(description="Why this placement is generally malefic.")
     remedies: List[LalKitabRemedyItem] = Field(description="Remedies the book gives for this planet in this house; empty when it gives none.")
-    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "lk_house", "rashi", "rashi_id", "rashi_label", "pucca_ghar", "uchcha", "neecha", "effect", "effect_label", "malefic_reasons", "remedies"]
+    quick_remedy: Optional[StrictStr] = None
+    protection: Optional[Dict[str, StrictStr]] = None
+    malefic_signs: Optional[StrictStr] = None
+    helpful: Optional[StrictStr] = None
+    helper_remedy: Optional[StrictStr] = None
+    helped_by: Optional[Dict[str, Any]] = None
+    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "lk_house", "rashi", "rashi_id", "rashi_label", "pucca_ghar", "uchcha", "neecha", "effect", "effect_label", "malefic_reasons", "remedies", "quick_remedy", "protection", "malefic_signs", "helpful", "helper_remedy", "helped_by"]
 
     @field_validator('effect')
     def effect_validate_enum(cls, value):
@@ -123,6 +129,36 @@ class LalKitabPlanetRemedy(BaseModel):
         if self.effect_label is None and "effect_label" in self.model_fields_set:
             _dict['effect_label'] = None
 
+        # set to None if quick_remedy (nullable) is None
+        # and model_fields_set contains the field
+        if self.quick_remedy is None and "quick_remedy" in self.model_fields_set:
+            _dict['quick_remedy'] = None
+
+        # set to None if protection (nullable) is None
+        # and model_fields_set contains the field
+        if self.protection is None and "protection" in self.model_fields_set:
+            _dict['protection'] = None
+
+        # set to None if malefic_signs (nullable) is None
+        # and model_fields_set contains the field
+        if self.malefic_signs is None and "malefic_signs" in self.model_fields_set:
+            _dict['malefic_signs'] = None
+
+        # set to None if helpful (nullable) is None
+        # and model_fields_set contains the field
+        if self.helpful is None and "helpful" in self.model_fields_set:
+            _dict['helpful'] = None
+
+        # set to None if helper_remedy (nullable) is None
+        # and model_fields_set contains the field
+        if self.helper_remedy is None and "helper_remedy" in self.model_fields_set:
+            _dict['helper_remedy'] = None
+
+        # set to None if helped_by (nullable) is None
+        # and model_fields_set contains the field
+        if self.helped_by is None and "helped_by" in self.model_fields_set:
+            _dict['helped_by'] = None
+
         return _dict
 
     @classmethod
@@ -148,7 +184,13 @@ class LalKitabPlanetRemedy(BaseModel):
             "effect": obj.get("effect"),
             "effect_label": obj.get("effect_label"),
             "malefic_reasons": obj.get("malefic_reasons"),
-            "remedies": [LalKitabRemedyItem.from_dict(_item) for _item in obj["remedies"]] if obj.get("remedies") is not None else None
+            "remedies": [LalKitabRemedyItem.from_dict(_item) for _item in obj["remedies"]] if obj.get("remedies") is not None else None,
+            "quick_remedy": obj.get("quick_remedy"),
+            "protection": obj.get("protection"),
+            "malefic_signs": obj.get("malefic_signs"),
+            "helpful": obj.get("helpful"),
+            "helper_remedy": obj.get("helper_remedy"),
+            "helped_by": obj.get("helped_by")
         })
         return _obj
 

@@ -33,7 +33,8 @@ class LalKitabNotRemediable(BaseModel):
     planet_label: Optional[StrictStr] = None
     lk_house: StrictInt
     reasons: List[StrictStr] = Field(description="Why this placement is generally malefic.")
-    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "lk_house", "reasons"]
+    malefic_signs: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "lk_house", "reasons", "malefic_signs"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +85,11 @@ class LalKitabNotRemediable(BaseModel):
         if self.planet_label is None and "planet_label" in self.model_fields_set:
             _dict['planet_label'] = None
 
+        # set to None if malefic_signs (nullable) is None
+        # and model_fields_set contains the field
+        if self.malefic_signs is None and "malefic_signs" in self.model_fields_set:
+            _dict['malefic_signs'] = None
+
         return _dict
 
     @classmethod
@@ -100,7 +106,8 @@ class LalKitabNotRemediable(BaseModel):
             "planet_id": obj.get("planet_id"),
             "planet_label": obj.get("planet_label"),
             "lk_house": obj.get("lk_house"),
-            "reasons": obj.get("reasons")
+            "reasons": obj.get("reasons"),
+            "malefic_signs": obj.get("malefic_signs")
         })
         return _obj
 

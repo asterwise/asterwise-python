@@ -33,24 +33,27 @@ class LalKitabChartResponse(BaseModel):
     ayanamsa: StrictStr
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="False when no birth time was given: a sunrise chart is used, so the lagna and every house are approximate.")
     ascendant: LalKitabAscendant
-    planets: Dict[str, Optional[Dict[str, Any]]]
-    houses: Dict[str, Optional[Dict[str, Any]]]
+    planets: Dict[str, Optional[Dict[str, Any]]] = Field(description="Each planet's Lal Kitab placement and state. `reference` holds the book's reference tables (Ch.14 of the Goswami-Vashisth translation): `general` (deity, profession, quality, metal or gem, animal, tree and more; Mars takes its negative column when malefic) and `in_house` (the `articles`, `relatives` and `professions` of the planet in its house). Health, sexual, death, caste and religion items are left out.")
+    houses: Dict[str, Optional[Dict[str, Any]]] = Field(description="The 12 Lal Kitab houses. `reference` holds what the book's tables give for the house (inner and physical strength, place, direction, animals, worldly relations, type of dwelling and more).")
     artificial_planets: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Two planets in one house that act together as a third (artificial, or masnui, planet): `planets`, `acts_as` and `artificial_form`.")
     blank_mercury: Optional[Dict[str, Any]] = None
     eclipses: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Sun with Rahu (solar eclipse) or Moon with Ketu (lunar eclipse) in one house. Each takes 3 years off that planet's age.")
     special_effects: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="A planet in a given house that makes another planet exalted, ruined or eclipsed wherever that one sits (Lal Kitab 1952 table): `planet`, `house`, `target_planet`, `special_effect`.")
+    verse_effects: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Lal Kitab 1952 verse (pp.180-181) for planets in one house: Sun with Saturn quarrels with the Moon and Venus; Jupiter ends, and the Moon makes friends of, the enmity of planets with it. `verse_effect`, `house`, `planets`, `target_planets`, `text`.")
+    combination_items: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Lal Kitab reference table (1952 book, Goswami-Vashisth translation Ch.14): items that belong to two planets in one house (`planets`, `house`, `items`).")
+    house_1_strength: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Lal Kitab 1952 p.59 table: for a planet in house 1, the strength of each other planet measured against it (`others`: `planet`, `strength` as in the book, `value`, `strength_scope`; `strength_scope` mars_bad means the book's 'Mars bad'), with the book's `note`.")
     confrontations: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Bil-muqabil: two planets that are friends of each other while an `enemy` of one of them (`root_of`) sits in that planet's own, exaltation, debilitation or pakka house (`house`).")
     mind_and_conduct: Optional[Dict[str, StrictBool]] = Field(default=None, description="Lal Kitab 1952 p.91: `perception_and_conduct_excellent` when houses 2, 6 and 12 all hold a planet; `intellect_excellent` when houses 2 and 8 both hold one and no enemy of house 8's planets sits in 11.")
     multipliers: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Rahu or Ketu in house 3, 5, 9 or 11: `times` is 1 alone and 11 with Saturn beside it; Ketu in 11 is 11 times good when neither the Moon nor Jupiter is in house 5 (Lal Kitab 1952 pp.80, 86).")
     aspects: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Lal Kitab aspects that land on a planet (1952 pp.102-104): only an earlier house looks at a later one (1->7 and 4->10 100%, 3->9, 3->11 and 5->9 50%, 6->12 and 8->2 25%; Saturn in 6 also looks back at 2). `aspect_effect` is improves (a friend) or spoils (an enemy).")
     house_relations: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Occupied houses that stand in a relation to another occupied house in the Lal Kitab 1952 p.112 table (mutual help, general condition, confrontation, foundation, deception, shared wall, sudden strike).")
     final_judge: Optional[Dict[str, Any]] = None
-    chart_types: Optional[Dict[str, Any]] = Field(default=None, description="Lal Kitab chart types (1952 p.226 Farman 14, pp.43, 48-49, 227): `blind`, `half_blind`, `adult`, `minor`, `pious`, `jupiter_with_venus`; for a minor chart, `minor_age_houses` gives the helping house for each year of age 1-12.")
+    chart_types: Optional[Dict[str, Any]] = Field(default=None, description="Lal Kitab chart types (1952 p.226 Farman 14, pp.43, 48-49, 227): `blind`, `half_blind`, `adult`, `minor`, `pious`, `jupiter_with_venus`; for a minor chart, `minor_age_houses` gives the helping house for each year of age 1-12. `notes` gives the book's text for each type that applies (pp.226-227).")
     birth_day_planet: Optional[Dict[str, Any]] = None
     moon_chart: Optional[Dict[str, StrictInt]] = None
     rin_analysis: Dict[str, Any]
     sources: List[StrictStr]
-    __properties: ClassVar[List[str]] = ["system", "ayanamsa", "birth_time_provided", "ascendant", "planets", "houses", "artificial_planets", "blank_mercury", "eclipses", "special_effects", "confrontations", "mind_and_conduct", "multipliers", "aspects", "house_relations", "final_judge", "chart_types", "birth_day_planet", "moon_chart", "rin_analysis", "sources"]
+    __properties: ClassVar[List[str]] = ["system", "ayanamsa", "birth_time_provided", "ascendant", "planets", "houses", "artificial_planets", "blank_mercury", "eclipses", "special_effects", "verse_effects", "combination_items", "house_1_strength", "confrontations", "mind_and_conduct", "multipliers", "aspects", "house_relations", "final_judge", "chart_types", "birth_day_planet", "moon_chart", "rin_analysis", "sources"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -136,6 +139,9 @@ class LalKitabChartResponse(BaseModel):
             "blank_mercury": obj.get("blank_mercury"),
             "eclipses": obj.get("eclipses"),
             "special_effects": obj.get("special_effects"),
+            "verse_effects": obj.get("verse_effects"),
+            "combination_items": obj.get("combination_items"),
+            "house_1_strength": obj.get("house_1_strength"),
             "confrontations": obj.get("confrontations"),
             "mind_and_conduct": obj.get("mind_and_conduct"),
             "multipliers": obj.get("multipliers"),

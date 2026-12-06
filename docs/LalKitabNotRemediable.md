@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **planet_label** | **str** |  | [optional] 
 **lk_house** | **int** |  | 
 **reasons** | **List[str]** | Why this placement is generally malefic. | 
+**malefic_signs** | **str** |  | [optional] 
 
 ## Example
 

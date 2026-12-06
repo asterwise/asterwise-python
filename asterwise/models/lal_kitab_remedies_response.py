@@ -40,8 +40,11 @@ class LalKitabRemediesResponse(BaseModel):
     not_remediable: List[LalKitabNotRemediable] = Field(description="Planets with a malefic indication but a fixed (grah phal) effect, which Lal Kitab says remedies cannot change.")
     rin_remedies: List[LalKitabRinRemedy]
     rule: StrictStr
+    remedy_period: Dict[str, Any] = Field(description="Lal Kitab 1952 pp.36, 154: a remedy works fully in `min_days` (40) days, at most `max_days` (43); a family remedy runs once a week for `family_weeks_min` to `family_weeks_max` weeks. With the book's `note`.")
+    remedy_rules: Optional[List[StrictStr]] = Field(default=None, description="Lal Kitab 1952 pp.151-156: how to do remedies (daylight only, a missed day restarts, a blood relative may do them, and more).")
+    marriage_remedies: Optional[Dict[str, Any]] = Field(default=None, description="Lal Kitab 1952 pp.156-159: remedies done at a wedding. `note`, then `items`: one per remediable planet, the Venus 6, Venus 4 and Mercury 12 placements, the silver / blanket / dogs remedy with the chart `conditions` that call for it, and a general gold gift.")
     sources: List[StrictStr]
-    __properties: ClassVar[List[str]] = ["system", "ayanamsa", "birth_time_provided", "ascendant", "remedies", "not_remediable", "rin_remedies", "rule", "sources"]
+    __properties: ClassVar[List[str]] = ["system", "ayanamsa", "birth_time_provided", "ascendant", "remedies", "not_remediable", "rin_remedies", "rule", "remedy_period", "remedy_rules", "marriage_remedies", "sources"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -126,6 +129,9 @@ class LalKitabRemediesResponse(BaseModel):
             "not_remediable": [LalKitabNotRemediable.from_dict(_item) for _item in obj["not_remediable"]] if obj.get("not_remediable") is not None else None,
             "rin_remedies": [LalKitabRinRemedy.from_dict(_item) for _item in obj["rin_remedies"]] if obj.get("rin_remedies") is not None else None,
             "rule": obj.get("rule"),
+            "remedy_period": obj.get("remedy_period"),
+            "remedy_rules": obj.get("remedy_rules"),
+            "marriage_remedies": obj.get("marriage_remedies"),
             "sources": obj.get("sources")
         })
         return _obj

@@ -13,6 +13,9 @@ Name | Type | Description | Notes
 **not_remediable** | [**List[LalKitabNotRemediable]**](LalKitabNotRemediable.md) | Planets with a malefic indication but a fixed (grah phal) effect, which Lal Kitab says remedies cannot change. | 
 **rin_remedies** | [**List[LalKitabRinRemedy]**](LalKitabRinRemedy.md) |  | 
 **rule** | **str** |  | 
+**remedy_period** | **Dict[str, object]** | Lal Kitab 1952 pp.36, 154: a remedy works fully in &#x60;min_days&#x60; (40) days, at most &#x60;max_days&#x60; (43); a family remedy runs once a week for &#x60;family_weeks_min&#x60; to &#x60;family_weeks_max&#x60; weeks. With the book&#39;s &#x60;note&#x60;. | 
+**remedy_rules** | **List[str]** | Lal Kitab 1952 pp.151-156: how to do remedies (daylight only, a missed day restarts, a blood relative may do them, and more). | [optional] 
+**marriage_remedies** | **Dict[str, object]** | Lal Kitab 1952 pp.156-159: remedies done at a wedding. &#x60;note&#x60;, then &#x60;items&#x60;: one per remediable planet, the Venus 6, Venus 4 and Mercury 12 placements, the silver / blanket / dogs remedy with the chart &#x60;conditions&#x60; that call for it, and a general gold gift. | [optional] 
 **sources** | **List[str]** |  | 
 
 ## Example

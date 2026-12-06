@@ -19,6 +19,12 @@ Name | Type | Description | Notes
 **effect_label** | **str** |  | [optional] 
 **malefic_reasons** | **List[str]** | Why this placement is generally malefic. | 
 **remedies** | [**List[LalKitabRemedyItem]**](LalKitabRemedyItem.md) | Remedies the book gives for this planet in this house; empty when it gives none. | 
+**quick_remedy** | **str** |  | [optional] 
+**protection** | **Dict[str, str]** |  | [optional] 
+**malefic_signs** | **str** |  | [optional] 
+**helpful** | **str** |  | [optional] 
+**helper_remedy** | **str** |  | [optional] 
+**helped_by** | **Dict[str, object]** |  | [optional] 
 
 ## Example
 

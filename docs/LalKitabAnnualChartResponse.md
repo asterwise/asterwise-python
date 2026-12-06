@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **house_10_returning** | **List[str]** | Planets of birth house 10 that are in house 10 again this year: also planets of deceit (1952 p.149). | [optional] 
 **house_10_returning_ids** | **List[str]** |  | [optional] 
 **house_10_returning_labels** | **List[str]** |  | [optional] 
+**grace_days** | **Dict[str, object]** | Lal Kitab 1952 p.36: a bad planet&#39;s effect can last up to 40 days after this year ends and a good one&#39;s can start up to 40 days before it begins. Dates of the year (&#x60;year_from&#x60;, &#x60;year_to&#x60; &#x3D; last day), &#x60;good_effects_may_start&#x60; (null in year 1), &#x60;bad_effects_may_last_until&#x60;, and the remedy period in days. | 
 **cycle** | **Dict[str, object]** | The 35-year cycle (1952 pp.39-40, p.215): the &#x60;planet&#x60; ruling this year, the &#x60;sub_periods&#x60; of its round that fall in this year (planet and months from the birthday), and the &#x60;round&#x60; (1-4). | 
 **sources** | **List[str]** |  | 
 
