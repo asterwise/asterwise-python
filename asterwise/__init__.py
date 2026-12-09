@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.19.0"
+__version__ = "0.20.0"
 
 # Define package exports
 __all__ = [
@@ -70,6 +70,7 @@ __all__ = [
     "ApiResponseDivisionalResponse",
     "ApiResponseDoshaEndpointResponse",
     "ApiResponseDrawResponse",
+    "ApiResponseDreamInterpretResponse",
     "ApiResponseDreamSymbol",
     "ApiResponseDreamSymbolListResponse",
     "ApiResponseEclipsesResponse",
@@ -256,6 +257,9 @@ __all__ = [
     "DrawRequest",
     "DrawResponse",
     "DrawnCardSchema",
+    "DreamInterpretMatch",
+    "DreamInterpretRequest",
+    "DreamInterpretResponse",
     "DreamSymbol",
     "DreamSymbolListResponse",
     "EclipseEventSchema",
@@ -606,6 +610,7 @@ from asterwise.models.api_response_digit_number_analysis_response import ApiResp
 from asterwise.models.api_response_divisional_response import ApiResponseDivisionalResponse as ApiResponseDivisionalResponse
 from asterwise.models.api_response_dosha_endpoint_response import ApiResponseDoshaEndpointResponse as ApiResponseDoshaEndpointResponse
 from asterwise.models.api_response_draw_response import ApiResponseDrawResponse as ApiResponseDrawResponse
+from asterwise.models.api_response_dream_interpret_response import ApiResponseDreamInterpretResponse as ApiResponseDreamInterpretResponse
 from asterwise.models.api_response_dream_symbol import ApiResponseDreamSymbol as ApiResponseDreamSymbol
 from asterwise.models.api_response_dream_symbol_list_response import ApiResponseDreamSymbolListResponse as ApiResponseDreamSymbolListResponse
 from asterwise.models.api_response_eclipses_response import ApiResponseEclipsesResponse as ApiResponseEclipsesResponse
@@ -792,6 +797,9 @@ from asterwise.models.dosha_result import DoshaResult as DoshaResult
 from asterwise.models.draw_request import DrawRequest as DrawRequest
 from asterwise.models.draw_response import DrawResponse as DrawResponse
 from asterwise.models.drawn_card_schema import DrawnCardSchema as DrawnCardSchema
+from asterwise.models.dream_interpret_match import DreamInterpretMatch as DreamInterpretMatch
+from asterwise.models.dream_interpret_request import DreamInterpretRequest as DreamInterpretRequest
+from asterwise.models.dream_interpret_response import DreamInterpretResponse as DreamInterpretResponse
 from asterwise.models.dream_symbol import DreamSymbol as DreamSymbol
 from asterwise.models.dream_symbol_list_response import DreamSymbolListResponse as DreamSymbolListResponse
 from asterwise.models.eclipse_event_schema import EclipseEventSchema as EclipseEventSchema

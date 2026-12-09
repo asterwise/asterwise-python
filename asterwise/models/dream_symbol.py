@@ -30,23 +30,26 @@ class DreamSymbol(BaseModel):
     DreamSymbol
     """ # noqa: E501
     label: Optional[StrictStr] = None
-    slug: StrictStr = Field(description="URL-safe identifier.")
+    slug: StrictStr = Field(description="Fixed id of the symbol (URL-safe). Never renamed, removed or reused.")
     name: StrictStr = Field(description="Display name of the symbol.")
+    aliases: Optional[List[StrictStr]] = Field(default=None, description="Other words for the same image (plurals, synonyms, older names), lower case and in English. GET /v1/dreams/symbol/{name}, the `q` search and POST /v1/dreams/interpret all accept them.")
     category: StrictStr = Field(description="Symbol category: animals, nature, people, places, objects, actions, body, or abstract.")
-    jungian_meaning: StrictStr = Field(description="Jungian/Western psychological interpretation.")
-    jungian_archetype: StrictStr = Field(description="Primary Jungian archetype activated by this symbol.")
+    traditional_meaning: Optional[StrictStr] = None
+    jungian_meaning: StrictStr = Field(description="A Jungian (depth-psychology) reading of the image.")
+    jungian_archetype: StrictStr = Field(description="The Jungian archetype the image most expresses: Self, Shadow, Anima, Animus, Persona, Great Mother, Wise Old Man, Trickster or Hero.")
     jungian_archetype_id: Optional[StrictStr] = None
     jungian_archetype_label: Optional[StrictStr] = None
-    vedic_meaning: StrictStr = Field(description="Classical Vedic dream tradition interpretation.")
+    vedic_meaning: StrictStr = Field(description="The classical Indian dream texts' reading of this image, or a statement that those texts do not name it (see `vedic_in_texts`).")
+    vedic_in_texts: Optional[StrictBool] = None
     vedic_auspicious: Optional[StrictBool] = None
-    traditions_agree: StrictStr = Field(description="Whether Jungian and Vedic traditions agree: 'agree', 'conflict', or 'partial'.")
+    traditions_agree: StrictStr = Field(description="Whether the Western traditional reading and the Indian texts agree: 'agree', 'conflict', 'partial', or 'not_comparable' when the Indian texts do not name the image.")
     traditions_agree_label: Optional[StrictStr] = None
-    emotional_tone: StrictStr = Field(description="Primary emotional register: anxiety, transformation, auspicious, warning, grief, power, healing, clarity, confusion, or neutral.")
+    emotional_tone: StrictStr = Field(description="Primary emotional register of the traditional reading: anxiety, transformation, auspicious, warning, grief, power, healing, clarity, confusion, or neutral.")
     emotional_tone_label: Optional[StrictStr] = None
-    themes: List[StrictStr] = Field(description="Thematic keywords used for AI synthesis and search.")
-    context_variants: List[ContextVariant] = Field(description="Alternative readings depending on dream context.")
+    themes: List[StrictStr] = Field(description="Keywords for the meaning, for search and grouping.")
+    context_variants: List[ContextVariant] = Field(description="Situations in the dream and the traditional reading of each, most common first.")
     related_symbols: List[StrictStr] = Field(description="Slugs of four related dream symbols: hand-picked links first, then the most similar symbols by category, themes and meaning. Every slug exists in the catalogue; links are reciprocal.")
-    __properties: ClassVar[List[str]] = ["label", "slug", "name", "category", "jungian_meaning", "jungian_archetype", "jungian_archetype_id", "jungian_archetype_label", "vedic_meaning", "vedic_auspicious", "traditions_agree", "traditions_agree_label", "emotional_tone", "emotional_tone_label", "themes", "context_variants", "related_symbols"]
+    __properties: ClassVar[List[str]] = ["label", "slug", "name", "aliases", "category", "traditional_meaning", "jungian_meaning", "jungian_archetype", "jungian_archetype_id", "jungian_archetype_label", "vedic_meaning", "vedic_in_texts", "vedic_auspicious", "traditions_agree", "traditions_agree_label", "emotional_tone", "emotional_tone_label", "themes", "context_variants", "related_symbols"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -99,6 +102,11 @@ class DreamSymbol(BaseModel):
         if self.label is None and "label" in self.model_fields_set:
             _dict['label'] = None
 
+        # set to None if traditional_meaning (nullable) is None
+        # and model_fields_set contains the field
+        if self.traditional_meaning is None and "traditional_meaning" in self.model_fields_set:
+            _dict['traditional_meaning'] = None
+
         # set to None if jungian_archetype_id (nullable) is None
         # and model_fields_set contains the field
         if self.jungian_archetype_id is None and "jungian_archetype_id" in self.model_fields_set:
@@ -108,6 +116,11 @@ class DreamSymbol(BaseModel):
         # and model_fields_set contains the field
         if self.jungian_archetype_label is None and "jungian_archetype_label" in self.model_fields_set:
             _dict['jungian_archetype_label'] = None
+
+        # set to None if vedic_in_texts (nullable) is None
+        # and model_fields_set contains the field
+        if self.vedic_in_texts is None and "vedic_in_texts" in self.model_fields_set:
+            _dict['vedic_in_texts'] = None
 
         # set to None if vedic_auspicious (nullable) is None
         # and model_fields_set contains the field
@@ -139,12 +152,15 @@ class DreamSymbol(BaseModel):
             "label": obj.get("label"),
             "slug": obj.get("slug"),
             "name": obj.get("name"),
+            "aliases": obj.get("aliases"),
             "category": obj.get("category"),
+            "traditional_meaning": obj.get("traditional_meaning"),
             "jungian_meaning": obj.get("jungian_meaning"),
             "jungian_archetype": obj.get("jungian_archetype"),
             "jungian_archetype_id": obj.get("jungian_archetype_id"),
             "jungian_archetype_label": obj.get("jungian_archetype_label"),
             "vedic_meaning": obj.get("vedic_meaning"),
+            "vedic_in_texts": obj.get("vedic_in_texts"),
             "vedic_auspicious": obj.get("vedic_auspicious"),
             "traditions_agree": obj.get("traditions_agree"),
             "traditions_agree_label": obj.get("traditions_agree_label"),

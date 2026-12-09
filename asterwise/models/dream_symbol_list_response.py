@@ -29,10 +29,14 @@ class DreamSymbolListResponse(BaseModel):
     """
     DreamSymbolListResponse
     """ # noqa: E501
-    total: StrictInt = Field(description="Total number of symbols returned.")
+    total: StrictInt = Field(description="Number of symbols in this answer (this page).")
+    matched: Optional[StrictInt] = None
+    offset: Optional[StrictInt] = None
+    next_offset: Optional[StrictInt] = None
     category_filter: Optional[StrictStr] = None
-    symbols: List[DreamSymbol] = Field(description="Dream symbols sorted alphabetically.")
-    __properties: ClassVar[List[str]] = ["total", "category_filter", "symbols"]
+    query: Optional[StrictStr] = None
+    symbols: List[DreamSymbol] = Field(description="Dream symbols: sorted by name, or best match first when `q` is given.")
+    __properties: ClassVar[List[str]] = ["total", "matched", "offset", "next_offset", "category_filter", "query", "symbols"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,10 +84,30 @@ class DreamSymbolListResponse(BaseModel):
                 if _item_symbols:
                     _items.append(_item_symbols.to_dict())
             _dict['symbols'] = _items
+        # set to None if matched (nullable) is None
+        # and model_fields_set contains the field
+        if self.matched is None and "matched" in self.model_fields_set:
+            _dict['matched'] = None
+
+        # set to None if offset (nullable) is None
+        # and model_fields_set contains the field
+        if self.offset is None and "offset" in self.model_fields_set:
+            _dict['offset'] = None
+
+        # set to None if next_offset (nullable) is None
+        # and model_fields_set contains the field
+        if self.next_offset is None and "next_offset" in self.model_fields_set:
+            _dict['next_offset'] = None
+
         # set to None if category_filter (nullable) is None
         # and model_fields_set contains the field
         if self.category_filter is None and "category_filter" in self.model_fields_set:
             _dict['category_filter'] = None
+
+        # set to None if query (nullable) is None
+        # and model_fields_set contains the field
+        if self.query is None and "query" in self.model_fields_set:
+            _dict['query'] = None
 
         return _dict
 
@@ -98,7 +122,11 @@ class DreamSymbolListResponse(BaseModel):
 
         _obj = cls.model_validate({
             "total": obj.get("total"),
+            "matched": obj.get("matched"),
+            "offset": obj.get("offset"),
+            "next_offset": obj.get("next_offset"),
             "category_filter": obj.get("category_filter"),
+            "query": obj.get("query"),
             "symbols": [DreamSymbol.from_dict(_item) for _item in obj["symbols"]] if obj.get("symbols") is not None else None
         })
         return _obj

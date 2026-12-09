@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **origins** | **List[str]** | Deprecated, removed on 2026-12-21: places the stone is said to be mined. It has no source and is not translated; do not rely on it. | 
 **affirmation** | **str** | Affirmation for working with this crystal. | 
 **caution** | **str** |  | [optional] 
+**health_note** | **str** |  | [optional] 
 
 ## Example
 

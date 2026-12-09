@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**context** | **str** | The specific dream context or variant. | 
-**meaning** | **str** | The interpretation for this specific context. | 
+**context** | **str** | A specific situation in the dream, e.g. &#39;Killing a snake&#39;. | 
+**meaning** | **str** | The traditional reading of that situation. | 
 
 ## Example
 

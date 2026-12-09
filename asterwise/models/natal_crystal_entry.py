@@ -58,10 +58,11 @@ class NatalCrystalEntry(BaseModel):
     origins: List[StrictStr] = Field(description="Deprecated, removed on 2026-12-21: places the stone is said to be mined. It has no source and is not translated; do not rely on it.")
     affirmation: StrictStr
     caution: Optional[StrictStr]
+    health_note: Optional[StrictStr] = None
     match_score: StrictInt = Field(description="Gemstone match score based on house lordship.")
     match_reasons: List[StrictStr] = Field(description="Classical factors — which house lordship triggered this recommendation.")
     warnings: Optional[List[StrictStr]] = Field(default=None, description="Classical cautions for this specific chart context.")
-    __properties: ClassVar[List[str]] = ["label", "slug", "name", "colors", "hardness_mohs", "chakras", "chakra_ids", "chakra_labels", "element", "element_id", "element_label", "zodiac_signs", "zodiac_sign_ids", "zodiac_sign_labels", "vedic_planet", "vedic_planet_id", "vedic_planet_label", "vedic_correspondence", "vedic_correspondence_label", "western_planet", "western_planet_id", "western_planet_label", "keywords", "healing_physical", "healing_emotional", "healing_spiritual", "description", "origins", "affirmation", "caution", "match_score", "match_reasons", "warnings"]
+    __properties: ClassVar[List[str]] = ["label", "slug", "name", "colors", "hardness_mohs", "chakras", "chakra_ids", "chakra_labels", "element", "element_id", "element_label", "zodiac_signs", "zodiac_sign_ids", "zodiac_sign_labels", "vedic_planet", "vedic_planet_id", "vedic_planet_label", "vedic_correspondence", "vedic_correspondence_label", "western_planet", "western_planet_id", "western_planet_label", "keywords", "healing_physical", "healing_emotional", "healing_spiritual", "description", "origins", "affirmation", "caution", "health_note", "match_score", "match_reasons", "warnings"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -177,6 +178,11 @@ class NatalCrystalEntry(BaseModel):
         if self.caution is None and "caution" in self.model_fields_set:
             _dict['caution'] = None
 
+        # set to None if health_note (nullable) is None
+        # and model_fields_set contains the field
+        if self.health_note is None and "health_note" in self.model_fields_set:
+            _dict['health_note'] = None
+
         return _dict
 
     @classmethod
@@ -219,6 +225,7 @@ class NatalCrystalEntry(BaseModel):
             "origins": obj.get("origins"),
             "affirmation": obj.get("affirmation"),
             "caution": obj.get("caution"),
+            "health_note": obj.get("health_note"),
             "match_score": obj.get("match_score"),
             "match_reasons": obj.get("match_reasons"),
             "warnings": obj.get("warnings")

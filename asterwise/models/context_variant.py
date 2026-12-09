@@ -28,8 +28,8 @@ class ContextVariant(BaseModel):
     """
     ContextVariant
     """ # noqa: E501
-    context: StrictStr = Field(description="The specific dream context or variant.")
-    meaning: StrictStr = Field(description="The interpretation for this specific context.")
+    context: StrictStr = Field(description="A specific situation in the dream, e.g. 'Killing a snake'.")
+    meaning: StrictStr = Field(description="The traditional reading of that situation.")
     __properties: ClassVar[List[str]] = ["context", "meaning"]
 
     model_config = ConfigDict(

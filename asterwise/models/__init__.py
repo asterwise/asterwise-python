@@ -40,6 +40,7 @@ from asterwise.models.api_response_digit_number_analysis_response import ApiResp
 from asterwise.models.api_response_divisional_response import ApiResponseDivisionalResponse
 from asterwise.models.api_response_dosha_endpoint_response import ApiResponseDoshaEndpointResponse
 from asterwise.models.api_response_draw_response import ApiResponseDrawResponse
+from asterwise.models.api_response_dream_interpret_response import ApiResponseDreamInterpretResponse
 from asterwise.models.api_response_dream_symbol import ApiResponseDreamSymbol
 from asterwise.models.api_response_dream_symbol_list_response import ApiResponseDreamSymbolListResponse
 from asterwise.models.api_response_eclipses_response import ApiResponseEclipsesResponse
@@ -226,6 +227,9 @@ from asterwise.models.dosha_result import DoshaResult
 from asterwise.models.draw_request import DrawRequest
 from asterwise.models.draw_response import DrawResponse
 from asterwise.models.drawn_card_schema import DrawnCardSchema
+from asterwise.models.dream_interpret_match import DreamInterpretMatch
+from asterwise.models.dream_interpret_request import DreamInterpretRequest
+from asterwise.models.dream_interpret_response import DreamInterpretResponse
 from asterwise.models.dream_symbol import DreamSymbol
 from asterwise.models.dream_symbol_list_response import DreamSymbolListResponse
 from asterwise.models.eclipse_event_schema import EclipseEventSchema

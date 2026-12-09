@@ -8402,7 +8402,7 @@ class AstrologyApi:
     ) -> ApiResponseTamilPanchangaResponse:
         """Tamil Panchanga
 
-        Tamil Panchanga for a date and location: Rahu Kalam, Yamagandam, Kuligai, Nalla Neram and the Tamil solar month. Rahu Kalam, Yamagandam and Kuligai are the Tamil inauspicious periods (emagandam is the Tamil spelling of Yamagandam and repeats the same period), Nalla Neram (daytime windows free of those periods), and the Tamil solar month name derived from the Sun's sidereal position at sunrise.
+        Tamil Panchanga for a date and location: Rahu Kalam, Yamagandam, Kuligai, Nalla Neram and the Tamil solar month. Rahu Kalam, Yamagandam and Kuligai are the Tamil inauspicious periods; emagandam is the Tamil spelling of Yamagandam and repeats the same period. Nalla Neram lists the daytime windows free of those periods, and the Tamil solar month is named from the Sun's sidereal position at sunrise.
 
         :param var_date: Date in YYYY-MM-DD format (required)
         :type var_date: str
@@ -8494,7 +8494,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponseTamilPanchangaResponse]:
         """Tamil Panchanga
 
-        Tamil Panchanga for a date and location: Rahu Kalam, Yamagandam, Kuligai, Nalla Neram and the Tamil solar month. Rahu Kalam, Yamagandam and Kuligai are the Tamil inauspicious periods (emagandam is the Tamil spelling of Yamagandam and repeats the same period), Nalla Neram (daytime windows free of those periods), and the Tamil solar month name derived from the Sun's sidereal position at sunrise.
+        Tamil Panchanga for a date and location: Rahu Kalam, Yamagandam, Kuligai, Nalla Neram and the Tamil solar month. Rahu Kalam, Yamagandam and Kuligai are the Tamil inauspicious periods; emagandam is the Tamil spelling of Yamagandam and repeats the same period. Nalla Neram lists the daytime windows free of those periods, and the Tamil solar month is named from the Sun's sidereal position at sunrise.
 
         :param var_date: Date in YYYY-MM-DD format (required)
         :type var_date: str
@@ -8586,7 +8586,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Tamil Panchanga
 
-        Tamil Panchanga for a date and location: Rahu Kalam, Yamagandam, Kuligai, Nalla Neram and the Tamil solar month. Rahu Kalam, Yamagandam and Kuligai are the Tamil inauspicious periods (emagandam is the Tamil spelling of Yamagandam and repeats the same period), Nalla Neram (daytime windows free of those periods), and the Tamil solar month name derived from the Sun's sidereal position at sunrise.
+        Tamil Panchanga for a date and location: Rahu Kalam, Yamagandam, Kuligai, Nalla Neram and the Tamil solar month. Rahu Kalam, Yamagandam and Kuligai are the Tamil inauspicious periods; emagandam is the Tamil spelling of Yamagandam and repeats the same period. Nalla Neram lists the daytime windows free of those periods, and the Tamil solar month is named from the Sun's sidereal position at sunrise.
 
         :param var_date: Date in YYYY-MM-DD format (required)
         :type var_date: str

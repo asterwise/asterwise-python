@@ -5,9 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**total** | **int** | Total number of symbols returned. | 
+**total** | **int** | Number of symbols in this answer (this page). | 
+**matched** | **int** |  | [optional] 
+**offset** | **int** |  | [optional] 
+**next_offset** | **int** |  | [optional] 
 **category_filter** | **str** |  | [optional] 
-**symbols** | [**List[DreamSymbol]**](DreamSymbol.md) | Dream symbols sorted alphabetically. | 
+**query** | **str** |  | [optional] 
+**symbols** | [**List[DreamSymbol]**](DreamSymbol.md) | Dream symbols: sorted by name, or best match first when &#x60;q&#x60; is given. | 
 
 ## Example
 

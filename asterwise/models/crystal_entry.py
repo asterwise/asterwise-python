@@ -58,7 +58,8 @@ class CrystalEntry(BaseModel):
     origins: List[StrictStr] = Field(description="Deprecated, removed on 2026-12-21: places the stone is said to be mined. It has no source and is not translated; do not rely on it.")
     affirmation: StrictStr = Field(description="Affirmation for working with this crystal.")
     caution: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["label", "slug", "name", "colors", "hardness_mohs", "chakras", "chakra_ids", "chakra_labels", "element", "element_id", "element_label", "zodiac_signs", "zodiac_sign_ids", "zodiac_sign_labels", "vedic_planet", "vedic_planet_id", "vedic_planet_label", "vedic_correspondence", "vedic_correspondence_label", "western_planet", "western_planet_id", "western_planet_label", "keywords", "healing_physical", "healing_emotional", "healing_spiritual", "description", "origins", "affirmation", "caution"]
+    health_note: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["label", "slug", "name", "colors", "hardness_mohs", "chakras", "chakra_ids", "chakra_labels", "element", "element_id", "element_label", "zodiac_signs", "zodiac_sign_ids", "zodiac_sign_labels", "vedic_planet", "vedic_planet_id", "vedic_planet_label", "vedic_correspondence", "vedic_correspondence_label", "western_planet", "western_planet_id", "western_planet_label", "keywords", "healing_physical", "healing_emotional", "healing_spiritual", "description", "origins", "affirmation", "caution", "health_note"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -174,6 +175,11 @@ class CrystalEntry(BaseModel):
         if self.caution is None and "caution" in self.model_fields_set:
             _dict['caution'] = None
 
+        # set to None if health_note (nullable) is None
+        # and model_fields_set contains the field
+        if self.health_note is None and "health_note" in self.model_fields_set:
+            _dict['health_note'] = None
+
         return _dict
 
     @classmethod
@@ -215,7 +221,8 @@ class CrystalEntry(BaseModel):
             "description": obj.get("description"),
             "origins": obj.get("origins"),
             "affirmation": obj.get("affirmation"),
-            "caution": obj.get("caution")
+            "caution": obj.get("caution"),
+            "health_note": obj.get("health_note")
         })
         return _obj
 

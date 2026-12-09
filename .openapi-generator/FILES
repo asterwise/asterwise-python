@@ -46,6 +46,7 @@ asterwise/models/api_response_digit_number_analysis_response.py
 asterwise/models/api_response_divisional_response.py
 asterwise/models/api_response_dosha_endpoint_response.py
 asterwise/models/api_response_draw_response.py
+asterwise/models/api_response_dream_interpret_response.py
 asterwise/models/api_response_dream_symbol.py
 asterwise/models/api_response_dream_symbol_list_response.py
 asterwise/models/api_response_eclipses_response.py
@@ -232,6 +233,9 @@ asterwise/models/dosha_result.py
 asterwise/models/draw_request.py
 asterwise/models/draw_response.py
 asterwise/models/drawn_card_schema.py
+asterwise/models/dream_interpret_match.py
+asterwise/models/dream_interpret_request.py
+asterwise/models/dream_interpret_response.py
 asterwise/models/dream_symbol.py
 asterwise/models/dream_symbol_list_response.py
 asterwise/models/eclipse_event_schema.py
@@ -554,6 +558,7 @@ docs/ApiResponseDigitNumberAnalysisResponse.md
 docs/ApiResponseDivisionalResponse.md
 docs/ApiResponseDoshaEndpointResponse.md
 docs/ApiResponseDrawResponse.md
+docs/ApiResponseDreamInterpretResponse.md
 docs/ApiResponseDreamSymbol.md
 docs/ApiResponseDreamSymbolListResponse.md
 docs/ApiResponseEclipsesResponse.md
@@ -743,6 +748,9 @@ docs/DoshaResult.md
 docs/DrawRequest.md
 docs/DrawResponse.md
 docs/DrawnCardSchema.md
+docs/DreamInterpretMatch.md
+docs/DreamInterpretRequest.md
+docs/DreamInterpretResponse.md
 docs/DreamSymbol.md
 docs/DreamSymbolListResponse.md
 docs/DreamsApi.md
@@ -1049,3 +1057,7 @@ docs/YoginiResponse.md
 docs/ZodiacCompatibilityResponse.md
 git_push.sh
 test/__init__.py
+test/test_api_response_dream_interpret_response.py
+test/test_dream_interpret_match.py
+test/test_dream_interpret_request.py
+test/test_dream_interpret_response.py

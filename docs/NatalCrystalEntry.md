@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **origins** | **List[str]** | Deprecated, removed on 2026-12-21: places the stone is said to be mined. It has no source and is not translated; do not rely on it. | 
 **affirmation** | **str** |  | 
 **caution** | **str** |  | 
+**health_note** | **str** |  | [optional] 
 **match_score** | **int** | Gemstone match score based on house lordship. | 
 **match_reasons** | **List[str]** | Classical factors — which house lordship triggered this recommendation. | 
 **warnings** | **List[str]** | Classical cautions for this specific chart context. | [optional] 
