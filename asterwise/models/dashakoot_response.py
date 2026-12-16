@@ -38,8 +38,8 @@ class DashakootResponse(BaseModel):
     compatibility_level: StrictStr
     compatibility_level_id: Optional[StrictStr] = None
     compatibility_level_label: Optional[StrictStr] = None
-    breakdown: Dict[str, Union[StrictFloat, StrictInt]] = Field(description="Deprecated, removed on 2026-12-21: points per koota keyed by the old names (Dina, Gana, Mahendra, StreeDeergha, Yoni, Rasi, RasiAdhipati, Vashya, Rajju, Vedha). Use kootas.")
-    max_per_koota: Dict[str, Union[StrictFloat, StrictInt]] = Field(description="Deprecated, removed on 2026-12-21: maximum points per koota keyed by the old names. Use koota_max.")
+    breakdown: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = None
+    max_per_koota: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = None
     kootas: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="Points per koota, keyed by fixed id: dina, gana, mahendra, stree_deergha, yoni, rasi, rasi_adhipati, vashya, rajju, vedha.")
     koota_max: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="Maximum points per koota, keyed like kootas.")
     doshas: DashakootDoshas
@@ -97,6 +97,16 @@ class DashakootResponse(BaseModel):
         # and model_fields_set contains the field
         if self.compatibility_level_label is None and "compatibility_level_label" in self.model_fields_set:
             _dict['compatibility_level_label'] = None
+
+        # set to None if breakdown (nullable) is None
+        # and model_fields_set contains the field
+        if self.breakdown is None and "breakdown" in self.model_fields_set:
+            _dict['breakdown'] = None
+
+        # set to None if max_per_koota (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_per_koota is None and "max_per_koota" in self.model_fields_set:
+            _dict['max_per_koota'] = None
 
         return _dict
 

@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **rajju_severity_label_id** | **str** |  | [optional] 
 **rajju_severity_label_text** | **str** |  | [optional] 
 **tradition** | **str** |  | 
-**breakdown** | **Dict[str, object]** | Deprecated, removed on 2026-12-21: the same results keyed by the old names (\&quot;Dina Porutham\&quot; ... \&quot;Varna Porutham\&quot;). Use poruthams. | 
+**breakdown** | **Dict[str, object]** |  | [optional] 
 **poruthams** | **Dict[str, object]** | Each porutham&#39;s result, keyed by fixed id: dina, gana, mahendra, stree_deergha, yoni, rasi, rasi_adhipati, rajju, vedha, vashya, nadi, varna. | [optional] 
 
 ## Example

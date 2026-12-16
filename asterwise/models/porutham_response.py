@@ -40,7 +40,7 @@ class PoruthamResponse(BaseModel):
     vedha_veto: StrictBool
     hard_veto: StrictBool
     minimum_poruthams_met: Optional[StrictBool] = None
-    breakdown: Dict[str, Any] = Field(description="Deprecated, removed on 2026-12-21: the same results keyed by the old names (Dinam, Ganam, Rasiyathipaty, Vasya, ...). Use poruthams.")
+    breakdown: Optional[Dict[str, Any]] = None
     poruthams: Optional[Dict[str, Any]] = Field(default=None, description="Each porutham's result, keyed by fixed id: dina, gana, mahendra, stree_deergha, yoni, rasi, rasi_adhipati, rajju, vedha, vashya.")
     __properties: ClassVar[List[str]] = ["birth_time_provided", "person1_birth_time_provided", "person2_birth_time_provided", "total_passed", "total_poruthams", "compatibility_level", "compatibility_level_id", "compatibility_level_label", "rajju_veto", "vedha_veto", "hard_veto", "minimum_poruthams_met", "breakdown", "poruthams"]
 
@@ -97,6 +97,11 @@ class PoruthamResponse(BaseModel):
         # and model_fields_set contains the field
         if self.minimum_poruthams_met is None and "minimum_poruthams_met" in self.model_fields_set:
             _dict['minimum_poruthams_met'] = None
+
+        # set to None if breakdown (nullable) is None
+        # and model_fields_set contains the field
+        if self.breakdown is None and "breakdown" in self.model_fields_set:
+            _dict['breakdown'] = None
 
         return _dict
 

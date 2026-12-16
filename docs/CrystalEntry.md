@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 **healing_emotional** | **str** | Emotional healing properties. | 
 **healing_spiritual** | **str** | Spiritual healing properties. | 
 **description** | **str** | Overview description. | 
-**origins** | **List[str]** | Deprecated, removed on 2026-12-21: places the stone is said to be mined. It has no source and is not translated; do not rely on it. | 
+**origins** | **List[str]** |  | [optional] 
 **affirmation** | **str** | Affirmation for working with this crystal. | 
 **caution** | **str** |  | [optional] 
 **health_note** | **str** |  | [optional] 

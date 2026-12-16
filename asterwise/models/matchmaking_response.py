@@ -29,7 +29,7 @@ class MatchmakingResponse(BaseModel):
     MatchmakingResponse
     """ # noqa: E501
     total_score: Union[StrictFloat, StrictInt] = Field(description="Overall Guna Milan score out of 36")
-    breakdown: Dict[str, Optional[Union[StrictFloat, StrictInt]]] = Field(description="Deprecated, removed on 2026-12-21: per-koota score keyed by the old names (Varna, Vashya, Tara, Yoni, GrahaMaitri, Gana, Bhakoot, Nadi). Use kootas.")
+    breakdown: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = None
     kootas: Optional[Dict[str, Optional[Union[StrictFloat, StrictInt]]]] = Field(default=None, description="Per-koota score, keyed by fixed id: varna, vashya, tara, yoni, graha_maitri, gana, bhakoot, nadi. doshas.bhakoot_dosha_type_id is the fixed id of doshas.bhakoot_dosha_type when that is present.")
     compatibility_level: StrictStr = Field(description="Verdict on the published Ashtakoota bands: Excellent, Very Good, Ordinary or Not Recommended. Nadi 0 is never recommended; Bhakoot 0 is never Excellent.")
     compatibility_level_id: Optional[StrictStr] = None
@@ -83,6 +83,11 @@ class MatchmakingResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if breakdown (nullable) is None
+        # and model_fields_set contains the field
+        if self.breakdown is None and "breakdown" in self.model_fields_set:
+            _dict['breakdown'] = None
+
         # set to None if compatibility_level_id (nullable) is None
         # and model_fields_set contains the field
         if self.compatibility_level_id is None and "compatibility_level_id" in self.model_fields_set:

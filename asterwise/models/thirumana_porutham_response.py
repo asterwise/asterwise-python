@@ -44,7 +44,7 @@ class ThirumanaPoruthamResponse(BaseModel):
     rajju_severity_label_id: Optional[StrictStr] = None
     rajju_severity_label_text: Optional[StrictStr] = None
     tradition: StrictStr
-    breakdown: Dict[str, Any] = Field(description="Deprecated, removed on 2026-12-21: the same results keyed by the old names (\"Dina Porutham\" ... \"Varna Porutham\"). Use poruthams.")
+    breakdown: Optional[Dict[str, Any]] = None
     poruthams: Optional[Dict[str, Any]] = Field(default=None, description="Each porutham's result, keyed by fixed id: dina, gana, mahendra, stree_deergha, yoni, rasi, rasi_adhipati, rajju, vedha, vashya, nadi, varna.")
     __properties: ClassVar[List[str]] = ["birth_time_provided", "person1_birth_time_provided", "person2_birth_time_provided", "total_passed", "total_poruthams", "compatibility_level", "compatibility_level_id", "compatibility_level_label", "rajju_veto", "vedha_veto", "hard_veto", "rajju_severity", "rajju_severity_label", "rajju_severity_label_id", "rajju_severity_label_text", "tradition", "breakdown", "poruthams"]
 
@@ -111,6 +111,11 @@ class ThirumanaPoruthamResponse(BaseModel):
         # and model_fields_set contains the field
         if self.rajju_severity_label_text is None and "rajju_severity_label_text" in self.model_fields_set:
             _dict['rajju_severity_label_text'] = None
+
+        # set to None if breakdown (nullable) is None
+        # and model_fields_set contains the field
+        if self.breakdown is None and "breakdown" in self.model_fields_set:
+            _dict['breakdown'] = None
 
         return _dict
 

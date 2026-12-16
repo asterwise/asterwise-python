@@ -55,7 +55,7 @@ class NatalCrystalEntry(BaseModel):
     healing_emotional: StrictStr
     healing_spiritual: StrictStr
     description: StrictStr
-    origins: List[StrictStr] = Field(description="Deprecated, removed on 2026-12-21: places the stone is said to be mined. It has no source and is not translated; do not rely on it.")
+    origins: Optional[List[StrictStr]] = None
     affirmation: StrictStr
     caution: Optional[StrictStr]
     health_note: Optional[StrictStr] = None
@@ -172,6 +172,11 @@ class NatalCrystalEntry(BaseModel):
         # and model_fields_set contains the field
         if self.western_planet_label is None and "western_planet_label" in self.model_fields_set:
             _dict['western_planet_label'] = None
+
+        # set to None if origins (nullable) is None
+        # and model_fields_set contains the field
+        if self.origins is None and "origins" in self.model_fields_set:
+            _dict['origins'] = None
 
         # set to None if caution (nullable) is None
         # and model_fields_set contains the field
