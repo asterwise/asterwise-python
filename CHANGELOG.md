@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## 0.21.0 — 2026-12-17
+
+Generated from the API spec that ships with this release. The answers do not
+change.
+
+A minor release, not a patch: the types of these fields change (they can
+now be missing), so typed code that reads them may need a check.
+
+### Fixed
+
+- **Answers without the old fields now parse.** These fields were required,
+  so a call would fail with a `ValidationError` once the API stops sending
+  them. They are optional now:
+  - `breakdown` on `matchmaking`, `matchmaking_dashakoot`,
+    `matchmaking_porutham` and `matchmaking_thirumana_porutham`, and
+    `max_per_koota` on `matchmaking_dashakoot`. Use `kootas`, `poruthams`
+    and `koota_max`.
+  - `origins` on every crystal answer (`crystal`, `crystals_list`,
+    `crystals_by_planet`, `crystals_recommend`, `crystals_recommend_natal`).
+    It has no replacement.
+  - `plane` on each Lo Shu number (`lo_shu`). It is still sent.
+- The old fields now stay until **2027-02-01** (was 2026-12-21). Every
+  earlier SDK version fails on these calls once they are gone, so upgrade
+  before then: `pip install -U asterwise`.
+
 ## 0.20.0 — 2026-12-09
 
 Generated from the API as deployed on 2026-12-09.

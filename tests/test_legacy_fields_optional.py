@@ -1,4 +1,4 @@
-"""Fields the API removes on 2026-12-21 must be optional, so responses
+"""Fields the API removes on 2027-02-01 must be optional, so responses
 without them still parse (breakdown, max_per_koota, origins)."""
 
 import pytest

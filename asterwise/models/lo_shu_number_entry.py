@@ -29,7 +29,7 @@ class LoShuNumberEntry(BaseModel):
     LoShuNumberEntry
     """ # noqa: E501
     count: StrictInt
-    plane: StrictStr = Field(description="Legacy grouping of the numbers, unchanged since v1: 'mental' for 1-3, 'physical' for 4-6, 'spiritual' for 7-9. It is not a line of the Lo Shu square; `lo_shu_plane` gives the row of the square.")
+    plane: Optional[StrictStr] = None
     plane_label: Optional[StrictStr] = None
     lo_shu_plane: StrictStr = Field(description="Row of the Lo Shu square holding this number: 'mental' (top row 4-9-2), 'emotional' (middle row 3-5-7) or 'practical' (bottom row 8-1-6), matching mental_plane / emotional_plane / practical_plane in `plane_analysis`.")
     lo_shu_plane_label: Optional[StrictStr] = None
@@ -77,6 +77,11 @@ class LoShuNumberEntry(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if plane (nullable) is None
+        # and model_fields_set contains the field
+        if self.plane is None and "plane" in self.model_fields_set:
+            _dict['plane'] = None
+
         # set to None if plane_label (nullable) is None
         # and model_fields_set contains the field
         if self.plane_label is None and "plane_label" in self.model_fields_set:
