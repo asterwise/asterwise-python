@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **latitude** | **float** | Latitude in decimal degrees. | 
 **longitude** | **float** | Longitude in decimal degrees. | 
 **timezone** | **str** | IANA timezone identifier. | 
-**place_id** | **str** | Nominatim place ID. | 
+**place_id** | **str** | Our id for the place: &#39;gn:&lt;GeoNames id&gt;&#39; or &#39;osm:&lt;OpenStreetMap id&gt;&#39;. Stable between data refreshes for the same source record. | 
 
 ## Example
 

@@ -3757,7 +3757,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_moon_calendar(
         self,
-        year: Annotated[Optional[Annotated[int, Field(le=3000, strict=True, ge=1)]], Field(description="Year (e.g. 2026), 1-3000. Defaults to the current year (UTC).")] = None,
+        year: Annotated[Optional[Annotated[int, Field(le=2399, strict=True, ge=1800)]], Field(description="Year (e.g. 2026), 1800-2399. Defaults to the current year (UTC).")] = None,
         month: Annotated[Optional[Annotated[int, Field(le=12, strict=True, ge=1)]], Field(description="Month number 1-12. Defaults to the current month (UTC).")] = None,
         _request_timeout: Union[
             None,
@@ -3776,7 +3776,7 @@ class WesternAstrologyApi:
 
         Returns lunar phase data for every day in a given month, each day computed at 18:00 UTC (same fields as the moon phase endpoint). The days of the month's New Moons, First Quarters, Full Moons and Last Quarters carry principal_phase and its exact instant (principal_phase_at, UTC): use those, not the 45-degree phase_name bands, to mark full and new moon dates. Defaults to current month (UTC) if no year/month given.
 
-        :param year: Year (e.g. 2026), 1-3000. Defaults to the current year (UTC).
+        :param year: Year (e.g. 2026), 1800-2399. Defaults to the current year (UTC).
         :type year: int
         :param month: Month number 1-12. Defaults to the current month (UTC).
         :type month: int
@@ -3837,7 +3837,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_moon_calendar_with_http_info(
         self,
-        year: Annotated[Optional[Annotated[int, Field(le=3000, strict=True, ge=1)]], Field(description="Year (e.g. 2026), 1-3000. Defaults to the current year (UTC).")] = None,
+        year: Annotated[Optional[Annotated[int, Field(le=2399, strict=True, ge=1800)]], Field(description="Year (e.g. 2026), 1800-2399. Defaults to the current year (UTC).")] = None,
         month: Annotated[Optional[Annotated[int, Field(le=12, strict=True, ge=1)]], Field(description="Month number 1-12. Defaults to the current month (UTC).")] = None,
         _request_timeout: Union[
             None,
@@ -3856,7 +3856,7 @@ class WesternAstrologyApi:
 
         Returns lunar phase data for every day in a given month, each day computed at 18:00 UTC (same fields as the moon phase endpoint). The days of the month's New Moons, First Quarters, Full Moons and Last Quarters carry principal_phase and its exact instant (principal_phase_at, UTC): use those, not the 45-degree phase_name bands, to mark full and new moon dates. Defaults to current month (UTC) if no year/month given.
 
-        :param year: Year (e.g. 2026), 1-3000. Defaults to the current year (UTC).
+        :param year: Year (e.g. 2026), 1800-2399. Defaults to the current year (UTC).
         :type year: int
         :param month: Month number 1-12. Defaults to the current month (UTC).
         :type month: int
@@ -3917,7 +3917,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_moon_calendar_without_preload_content(
         self,
-        year: Annotated[Optional[Annotated[int, Field(le=3000, strict=True, ge=1)]], Field(description="Year (e.g. 2026), 1-3000. Defaults to the current year (UTC).")] = None,
+        year: Annotated[Optional[Annotated[int, Field(le=2399, strict=True, ge=1800)]], Field(description="Year (e.g. 2026), 1800-2399. Defaults to the current year (UTC).")] = None,
         month: Annotated[Optional[Annotated[int, Field(le=12, strict=True, ge=1)]], Field(description="Month number 1-12. Defaults to the current month (UTC).")] = None,
         _request_timeout: Union[
             None,
@@ -3936,7 +3936,7 @@ class WesternAstrologyApi:
 
         Returns lunar phase data for every day in a given month, each day computed at 18:00 UTC (same fields as the moon phase endpoint). The days of the month's New Moons, First Quarters, Full Moons and Last Quarters carry principal_phase and its exact instant (principal_phase_at, UTC): use those, not the 45-degree phase_name bands, to mark full and new moon dates. Defaults to current month (UTC) if no year/month given.
 
-        :param year: Year (e.g. 2026), 1-3000. Defaults to the current year (UTC).
+        :param year: Year (e.g. 2026), 1800-2399. Defaults to the current year (UTC).
         :type year: int
         :param month: Month number 1-12. Defaults to the current month (UTC).
         :type month: int
@@ -4064,7 +4064,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_moon_phase(
         self,
-        var_date: Annotated[Optional[StrictStr], Field(description="Date in YYYY-MM-DD format, years 1-3000. Defaults to today (UTC).")] = None,
+        var_date: Annotated[Optional[StrictStr], Field(description="Date in YYYY-MM-DD format, years 1800-2399. Defaults to today (UTC).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4082,7 +4082,7 @@ class WesternAstrologyApi:
 
         Calculate the lunar phase for any date using the tropical zodiac, computed at 18:00 UTC on that date. Returns the phase name in Dane Rudhyar's eight 45-degree phases (New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Last Quarter, Waning Crescent; each begins at its angle), phase angle, illumination percentage, moon age since the previous exact New Moon, the exact instant of the next principal phase, and principal_phase when a New Moon, First Quarter, Full Moon or Last Quarter falls on the UTC date. Defaults to today (UTC) if no date given.
 
-        :param var_date: Date in YYYY-MM-DD format, years 1-3000. Defaults to today (UTC).
+        :param var_date: Date in YYYY-MM-DD format, years 1800-2399. Defaults to today (UTC).
         :type var_date: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4140,7 +4140,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_moon_phase_with_http_info(
         self,
-        var_date: Annotated[Optional[StrictStr], Field(description="Date in YYYY-MM-DD format, years 1-3000. Defaults to today (UTC).")] = None,
+        var_date: Annotated[Optional[StrictStr], Field(description="Date in YYYY-MM-DD format, years 1800-2399. Defaults to today (UTC).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4158,7 +4158,7 @@ class WesternAstrologyApi:
 
         Calculate the lunar phase for any date using the tropical zodiac, computed at 18:00 UTC on that date. Returns the phase name in Dane Rudhyar's eight 45-degree phases (New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Last Quarter, Waning Crescent; each begins at its angle), phase angle, illumination percentage, moon age since the previous exact New Moon, the exact instant of the next principal phase, and principal_phase when a New Moon, First Quarter, Full Moon or Last Quarter falls on the UTC date. Defaults to today (UTC) if no date given.
 
-        :param var_date: Date in YYYY-MM-DD format, years 1-3000. Defaults to today (UTC).
+        :param var_date: Date in YYYY-MM-DD format, years 1800-2399. Defaults to today (UTC).
         :type var_date: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4216,7 +4216,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_moon_phase_without_preload_content(
         self,
-        var_date: Annotated[Optional[StrictStr], Field(description="Date in YYYY-MM-DD format, years 1-3000. Defaults to today (UTC).")] = None,
+        var_date: Annotated[Optional[StrictStr], Field(description="Date in YYYY-MM-DD format, years 1800-2399. Defaults to today (UTC).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4234,7 +4234,7 @@ class WesternAstrologyApi:
 
         Calculate the lunar phase for any date using the tropical zodiac, computed at 18:00 UTC on that date. Returns the phase name in Dane Rudhyar's eight 45-degree phases (New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Last Quarter, Waning Crescent; each begins at its angle), phase angle, illumination percentage, moon age since the previous exact New Moon, the exact instant of the next principal phase, and principal_phase when a New Moon, First Quarter, Full Moon or Last Quarter falls on the UTC date. Defaults to today (UTC) if no date given.
 
-        :param var_date: Date in YYYY-MM-DD format, years 1-3000. Defaults to today (UTC).
+        :param var_date: Date in YYYY-MM-DD format, years 1800-2399. Defaults to today (UTC).
         :type var_date: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

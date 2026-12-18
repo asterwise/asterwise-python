@@ -199,6 +199,12 @@ mahadashas). Before 2026-10-08 only the first 8 were returned.
 - `levels: 2` — returns Maha Dasha with Antar Dasha sub-periods (default)
 - `levels: 3`–`5` — adds Pratyantar, Sookshma and Prana (same rule at every level)
 
+**Date range:** send `from_date` and/or `to_date` (YYYY-MM-DD, UTC) to get
+only the periods running in that range, at every level, as in Vimshottari.
+A five-level timeline is many megabytes; one year of it is small.
+Levels 4 and 5 count as 3 and 10 calls toward the per-minute limit; with
+both dates set no more than 10 years apart they count as 1 (as in Vimshottari).
+
 **Date format:** All dates are returned in DD/MM/YYYY format.
 
 **Ayanamsa:** Default is Lahiri; the request's `ayanamsa` is applied.

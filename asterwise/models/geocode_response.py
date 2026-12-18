@@ -34,7 +34,8 @@ class GeocodeResponse(BaseModel):
     ambiguous: StrictBool = Field(description="True if multiple locations matched the query.")
     results: List[GeocodeResult] = Field(description="List of matching locations, best match first. Repeat matches for one place (same city, state and country within 5 km) are listed once.")
     tip: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["query", "count", "ambiguous", "results", "tip"]
+    attribution: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["query", "count", "ambiguous", "results", "tip", "attribution"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +88,11 @@ class GeocodeResponse(BaseModel):
         if self.tip is None and "tip" in self.model_fields_set:
             _dict['tip'] = None
 
+        # set to None if attribution (nullable) is None
+        # and model_fields_set contains the field
+        if self.attribution is None and "attribution" in self.model_fields_set:
+            _dict['attribution'] = None
+
         return _dict
 
     @classmethod
@@ -103,7 +109,8 @@ class GeocodeResponse(BaseModel):
             "count": obj.get("count"),
             "ambiguous": obj.get("ambiguous"),
             "results": [GeocodeResult.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None,
-            "tip": obj.get("tip")
+            "tip": obj.get("tip"),
+            "attribution": obj.get("attribution")
         })
         return _obj
 

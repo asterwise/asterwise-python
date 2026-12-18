@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## 0.22.0 — 2026-12-19
+
+Generated from the API as deployed on 2026-12-19.
+
+A minor release, not a patch: two inputs are now checked in the SDK before
+the call is sent, so code that passed values outside these limits gets a
+`ValidationError` from the SDK instead of an error from the API.
+
+### Changed
+
+- **Dates from 1800 to 2399.** This is the range the calculations cover.
+  - `western_moon_calendar`: `year` must be 1800-2399 (was 1-3000).
+  - `western_moon_phase` and `ayanamsha` say the same range. A date outside
+    it gets a 422 validation error with a clear message.
+- **Porutham and Thirumana Porutham** follow Kalaprakasika (1917). The
+  method descriptions say so. See the API changelog for what changed in the
+  answers.
+- `geocode`: `q` can be at most 200 characters.
+
+### Added
+
+- `from_date` and `to_date` on `AshtottariRequest`: get only the periods
+  running in a date range, as in Vimshottari.
+- `attribution` on the `geocode` answer: credit for the place data.
+
 ## 0.21.0 — 2026-12-17
 
 Generated from the API spec that ships with this release. The answers do not

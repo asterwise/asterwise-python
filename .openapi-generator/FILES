@@ -1057,7 +1057,3 @@ docs/YoginiResponse.md
 docs/ZodiacCompatibilityResponse.md
 git_push.sh
 test/__init__.py
-test/test_api_response_dream_interpret_response.py
-test/test_dream_interpret_match.py
-test/test_dream_interpret_request.py
-test/test_dream_interpret_response.py

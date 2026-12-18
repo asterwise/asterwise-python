@@ -406,7 +406,7 @@ class AstrologyApi:
     @validate_call
     def ayanamsha(
         self,
-        var_date: Annotated[Optional[date], Field(description="Date, YYYY-MM-DD. Omit for today's UTC date.")] = None,
+        var_date: Annotated[Optional[date], Field(description="Date, YYYY-MM-DD, years 1800-2399. Omit for today's UTC date.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -424,7 +424,7 @@ class AstrologyApi:
 
         Returns ayanamsha values for all four supported systems (Lahiri, Raman, KP, Tropical) for a given date. Each system returns the value in decimal degrees and DMS (degrees/minutes/seconds) format. Pass ?date=YYYY-MM-DD for a specific date. Omit ?date to get today's values (today's UTC date). Lahiri is the Indian government standard and default for Jyotish.
 
-        :param var_date: Date, YYYY-MM-DD. Omit for today's UTC date.
+        :param var_date: Date, YYYY-MM-DD, years 1800-2399. Omit for today's UTC date.
         :type var_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -482,7 +482,7 @@ class AstrologyApi:
     @validate_call
     def ayanamsha_with_http_info(
         self,
-        var_date: Annotated[Optional[date], Field(description="Date, YYYY-MM-DD. Omit for today's UTC date.")] = None,
+        var_date: Annotated[Optional[date], Field(description="Date, YYYY-MM-DD, years 1800-2399. Omit for today's UTC date.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -500,7 +500,7 @@ class AstrologyApi:
 
         Returns ayanamsha values for all four supported systems (Lahiri, Raman, KP, Tropical) for a given date. Each system returns the value in decimal degrees and DMS (degrees/minutes/seconds) format. Pass ?date=YYYY-MM-DD for a specific date. Omit ?date to get today's values (today's UTC date). Lahiri is the Indian government standard and default for Jyotish.
 
-        :param var_date: Date, YYYY-MM-DD. Omit for today's UTC date.
+        :param var_date: Date, YYYY-MM-DD, years 1800-2399. Omit for today's UTC date.
         :type var_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -558,7 +558,7 @@ class AstrologyApi:
     @validate_call
     def ayanamsha_without_preload_content(
         self,
-        var_date: Annotated[Optional[date], Field(description="Date, YYYY-MM-DD. Omit for today's UTC date.")] = None,
+        var_date: Annotated[Optional[date], Field(description="Date, YYYY-MM-DD, years 1800-2399. Omit for today's UTC date.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -576,7 +576,7 @@ class AstrologyApi:
 
         Returns ayanamsha values for all four supported systems (Lahiri, Raman, KP, Tropical) for a given date. Each system returns the value in decimal degrees and DMS (degrees/minutes/seconds) format. Pass ?date=YYYY-MM-DD for a specific date. Omit ?date to get today's values (today's UTC date). Lahiri is the Indian government standard and default for Jyotish.
 
-        :param var_date: Date, YYYY-MM-DD. Omit for today's UTC date.
+        :param var_date: Date, YYYY-MM-DD, years 1800-2399. Omit for today's UTC date.
         :type var_date: date
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4333,7 +4333,7 @@ class AstrologyApi:
     ) -> ApiResponsePoruthamResponse:
         """Kerala Porutham — 10-Porutham Compatibility
 
-        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rajju and Vedha are absolute vetoes — if either fails the match is prohibited. person1 = groom, person2 = bride.
+        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). Rajju and Vedha are vetoes — if either fails the match is prohibited — unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride.
 
         :param portutham_request: (required)
         :type portutham_request: PortuthamRequest
@@ -4409,7 +4409,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponsePoruthamResponse]:
         """Kerala Porutham — 10-Porutham Compatibility
 
-        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rajju and Vedha are absolute vetoes — if either fails the match is prohibited. person1 = groom, person2 = bride.
+        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). Rajju and Vedha are vetoes — if either fails the match is prohibited — unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride.
 
         :param portutham_request: (required)
         :type portutham_request: PortuthamRequest
@@ -4485,7 +4485,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Kerala Porutham — 10-Porutham Compatibility
 
-        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rajju and Vedha are absolute vetoes — if either fails the match is prohibited. person1 = groom, person2 = bride.
+        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). Rajju and Vedha are vetoes — if either fails the match is prohibited — unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride.
 
         :param portutham_request: (required)
         :type portutham_request: PortuthamRequest
@@ -4634,7 +4634,7 @@ class AstrologyApi:
     ) -> ApiResponseThirumanaPoruthamResponse:
         """Thirumana Porutham (12 Poruthams)
 
-        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). Rajju and Vedha are absolute vetoes. person1 = groom, person2 = bride.
+        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). The 10 follow Kalaprakasika (1917). Rajju and Vedha are vetoes unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride.
 
         :param thirumana_porutham_request: (required)
         :type thirumana_porutham_request: ThirumanaPoruthamRequest
@@ -4710,7 +4710,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponseThirumanaPoruthamResponse]:
         """Thirumana Porutham (12 Poruthams)
 
-        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). Rajju and Vedha are absolute vetoes. person1 = groom, person2 = bride.
+        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). The 10 follow Kalaprakasika (1917). Rajju and Vedha are vetoes unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride.
 
         :param thirumana_porutham_request: (required)
         :type thirumana_porutham_request: ThirumanaPoruthamRequest
@@ -4786,7 +4786,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Thirumana Porutham (12 Poruthams)
 
-        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). Rajju and Vedha are absolute vetoes. person1 = groom, person2 = bride.
+        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). The 10 follow Kalaprakasika (1917). Rajju and Vedha are vetoes unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride.
 
         :param thirumana_porutham_request: (required)
         :type thirumana_porutham_request: ThirumanaPoruthamRequest

@@ -1134,7 +1134,7 @@ configuration = asterwise.Configuration(
 with asterwise.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = asterwise.WesternAstrologyApi(api_client)
-    year = 56 # int | Year (e.g. 2026), 1-3000. Defaults to the current year (UTC). (optional)
+    year = 56 # int | Year (e.g. 2026), 1800-2399. Defaults to the current year (UTC). (optional)
     month = 56 # int | Month number 1-12. Defaults to the current month (UTC). (optional)
 
     try:
@@ -1153,7 +1153,7 @@ with asterwise.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **year** | **int**| Year (e.g. 2026), 1-3000. Defaults to the current year (UTC). | [optional] 
+ **year** | **int**| Year (e.g. 2026), 1800-2399. Defaults to the current year (UTC). | [optional] 
  **month** | **int**| Month number 1-12. Defaults to the current month (UTC). | [optional] 
 
 ### Return type
@@ -1223,7 +1223,7 @@ configuration = asterwise.Configuration(
 with asterwise.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = asterwise.WesternAstrologyApi(api_client)
-    var_date = 'var_date_example' # str | Date in YYYY-MM-DD format, years 1-3000. Defaults to today (UTC). (optional)
+    var_date = 'var_date_example' # str | Date in YYYY-MM-DD format, years 1800-2399. Defaults to today (UTC). (optional)
 
     try:
         # Western Moon Phase
@@ -1241,7 +1241,7 @@ with asterwise.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **var_date** | **str**| Date in YYYY-MM-DD format, years 1-3000. Defaults to today (UTC). | [optional] 
+ **var_date** | **str**| Date in YYYY-MM-DD format, years 1800-2399. Defaults to today (UTC). | [optional] 
 
 ### Return type
 

@@ -35,7 +35,7 @@ class GeocodeResult(BaseModel):
     latitude: Union[StrictFloat, StrictInt] = Field(description="Latitude in decimal degrees.")
     longitude: Union[StrictFloat, StrictInt] = Field(description="Longitude in decimal degrees.")
     timezone: StrictStr = Field(description="IANA timezone identifier.")
-    place_id: StrictStr = Field(description="Nominatim place ID.")
+    place_id: StrictStr = Field(description="Our id for the place: 'gn:<GeoNames id>' or 'osm:<OpenStreetMap id>'. Stable between data refreshes for the same source record.")
     __properties: ClassVar[List[str]] = ["label", "city", "state", "country", "latitude", "longitude", "timezone", "place_id"]
 
     model_config = ConfigDict(

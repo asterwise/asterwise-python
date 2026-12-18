@@ -169,7 +169,7 @@ configuration = asterwise.Configuration(
 with asterwise.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = asterwise.AstrologyApi(api_client)
-    var_date = '2013-10-20' # date | Date, YYYY-MM-DD. Omit for today's UTC date. (optional)
+    var_date = '2013-10-20' # date | Date, YYYY-MM-DD, years 1800-2399. Omit for today's UTC date. (optional)
 
     try:
         # Ayanamsha Values
@@ -187,7 +187,7 @@ with asterwise.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **var_date** | **date**| Date, YYYY-MM-DD. Omit for today&#39;s UTC date. | [optional] 
+ **var_date** | **date**| Date, YYYY-MM-DD, years 1800-2399. Omit for today&#39;s UTC date. | [optional] 
 
 ### Return type
 
@@ -1306,7 +1306,7 @@ Name | Type | Description  | Notes
 
 Kerala Porutham — 10-Porutham Compatibility
 
-Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rajju and Vedha are absolute vetoes — if either fails the match is prohibited. person1 = groom, person2 = bride.
+Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). Rajju and Vedha are vetoes — if either fails the match is prohibited — unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride.
 
 ### Example
 
@@ -1394,7 +1394,7 @@ Name | Type | Description  | Notes
 
 Thirumana Porutham (12 Poruthams)
 
-Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). Rajju and Vedha are absolute vetoes. person1 = groom, person2 = bride.
+Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). The 10 follow Kalaprakasika (1917). Rajju and Vedha are vetoes unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride.
 
 ### Example
 

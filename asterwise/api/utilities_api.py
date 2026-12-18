@@ -43,7 +43,7 @@ class UtilitiesApi:
     @validate_call
     def geocode(
         self,
-        q: Annotated[StrictStr, Field(description="City or location name. Use comma for disambiguation: 'Fatehabad,Haryana'")],
+        q: Annotated[str, Field(strict=True, max_length=200, description="City or location name. Use comma for disambiguation: 'Fatehabad,Haryana'")],
         limit: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="Maximum results to return")] = None,
         country: Annotated[Optional[StrictStr], Field(description="ISO country code to narrow results, e.g. 'in', 'us'")] = None,
         _request_timeout: Union[
@@ -127,7 +127,7 @@ class UtilitiesApi:
     @validate_call
     def geocode_with_http_info(
         self,
-        q: Annotated[StrictStr, Field(description="City or location name. Use comma for disambiguation: 'Fatehabad,Haryana'")],
+        q: Annotated[str, Field(strict=True, max_length=200, description="City or location name. Use comma for disambiguation: 'Fatehabad,Haryana'")],
         limit: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="Maximum results to return")] = None,
         country: Annotated[Optional[StrictStr], Field(description="ISO country code to narrow results, e.g. 'in', 'us'")] = None,
         _request_timeout: Union[
@@ -211,7 +211,7 @@ class UtilitiesApi:
     @validate_call
     def geocode_without_preload_content(
         self,
-        q: Annotated[StrictStr, Field(description="City or location name. Use comma for disambiguation: 'Fatehabad,Haryana'")],
+        q: Annotated[str, Field(strict=True, max_length=200, description="City or location name. Use comma for disambiguation: 'Fatehabad,Haryana'")],
         limit: Annotated[Optional[Annotated[int, Field(le=10, strict=True, ge=1)]], Field(description="Maximum results to return")] = None,
         country: Annotated[Optional[StrictStr], Field(description="ISO country code to narrow results, e.g. 'in', 'us'")] = None,
         _request_timeout: Union[
