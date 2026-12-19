@@ -39,6 +39,7 @@ class ChartRequest(BaseModel):
     timezone: Optional[StrictStr] = None
     utc_offset: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Sidereal ayanamsa mode used in calculations")
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node for Rahu and Ketu: \"mean\" (the mean node, the default) or \"true\" (the true, osculating node). Ketu is always exactly opposite Rahu. One value applies to every calculation in the request.")
     vargas: Optional[Annotated[List[StrictStr], Field(min_length=1, max_length=16)]] = None
     styles: Optional[Annotated[List[StrictStr], Field(min_length=1, max_length=3)]] = Field(default=None, description="Chart styles for `vargas`: north (diamond), south (fixed-sign grid), east (Bengali, fixed signs with Aries at the top middle). Applies to `vargas` only: the classic lagna_*/navamsa_* fields are always north and south.")
     show_degrees: Optional[StrictBool] = Field(default=True, description="Show each graha's degree and minutes in its sign (and the Lagna degree).")
@@ -46,7 +47,7 @@ class ChartRequest(BaseModel):
     colors: Optional[ChartColors] = None
     transparent: Optional[StrictBool] = Field(default=False, description="No background fill, so the chart sits on your own page colour.")
     show_details: Optional[StrictBool] = Field(default=False, description="Print the name (when sent), birth date, time and place under the title; cut to 80 characters.")
-    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "vargas", "styles", "show_degrees", "theme", "colors", "transparent", "show_details"]
+    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "vargas", "styles", "show_degrees", "theme", "colors", "transparent", "show_details"]
 
     @field_validator('ayanamsa')
     def ayanamsa_validate_enum(cls, value):
@@ -56,6 +57,16 @@ class ChartRequest(BaseModel):
 
         if value not in set(['lahiri', 'raman', 'kp', 'tropical']):
             raise ValueError("must be one of enum values ('lahiri', 'raman', 'kp', 'tropical')")
+        return value
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
         return value
 
     @field_validator('vargas')
@@ -193,6 +204,7 @@ class ChartRequest(BaseModel):
             "timezone": obj.get("timezone"),
             "utc_offset": obj.get("utc_offset"),
             "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "vargas": obj.get("vargas"),
             "styles": obj.get("styles"),
             "show_degrees": obj.get("show_degrees") if obj.get("show_degrees") is not None else True,

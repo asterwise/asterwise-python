@@ -18,8 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
 from asterwise.models.prashna_house_analysis import PrashnaHouseAnalysis
 from asterwise.models.prashna_house_cusp import PrashnaHouseCusp
 from asterwise.models.prashna_lagna import PrashnaLagna
@@ -34,6 +34,7 @@ class PrashnaResponse(BaseModel):
     """
     PrashnaResponse
     """ # noqa: E501
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node used for Rahu and Ketu in this answer: \"mean\" or \"true\" (the request's node_type).")
     ayanamsa: StrictStr
     question: StrictStr
     primary_house: StrictInt
@@ -46,7 +47,17 @@ class PrashnaResponse(BaseModel):
     verdict: PrashnaVerdict
     planets: Dict[str, PrashnaPlanetSummary]
     house_cusps: Dict[str, PrashnaHouseCusp]
-    __properties: ClassVar[List[str]] = ["ayanamsa", "question", "primary_house", "ithsala_applying", "ithsala_separating", "query_utc", "lagna", "house_analysis", "moon", "verdict", "planets", "house_cusps"]
+    __properties: ClassVar[List[str]] = ["node_type", "ayanamsa", "question", "primary_house", "ithsala_applying", "ithsala_separating", "query_utc", "lagna", "house_analysis", "moon", "verdict", "planets", "house_cusps"]
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -125,6 +136,7 @@ class PrashnaResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "ayanamsa": obj.get("ayanamsa"),
             "question": obj.get("question"),
             "primary_house": obj.get("primary_house"),

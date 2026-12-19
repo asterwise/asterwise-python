@@ -38,8 +38,9 @@ class LalKitabAnnualChartRequest(BaseModel):
     timezone: Optional[StrictStr] = None
     utc_offset: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Sidereal ayanamsa used to cast the birth chart: lahiri (default), raman or kp. Tropical is rejected: Lal Kitab starts from the sidereal Indian chart.")
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node for Rahu and Ketu: \"mean\" (the mean node, the default) or \"true\" (the true, osculating node). Ketu is always exactly opposite Rahu. One value applies to every calculation in the request.")
     age: Annotated[int, Field(le=120, strict=True, ge=1)] = Field(description="Year of life, 1-120: from birth to the first birthday is year 1, so a person with 43 full years is in year 44.")
-    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "age"]
+    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "age"]
 
     @field_validator('ayanamsa')
     def ayanamsa_validate_enum(cls, value):
@@ -49,6 +50,16 @@ class LalKitabAnnualChartRequest(BaseModel):
 
         if value not in set(['lahiri', 'raman', 'kp']):
             raise ValueError("must be one of enum values ('lahiri', 'raman', 'kp')")
+        return value
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
         return value
 
     model_config = ConfigDict(
@@ -141,6 +152,7 @@ class LalKitabAnnualChartRequest(BaseModel):
             "timezone": obj.get("timezone"),
             "utc_offset": obj.get("utc_offset"),
             "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "age": obj.get("age")
         })
         return _obj

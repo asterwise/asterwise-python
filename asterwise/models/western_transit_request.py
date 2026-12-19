@@ -38,11 +38,12 @@ class WesternTransitRequest(BaseModel):
     timezone: Optional[StrictStr] = None
     utc_offset: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Ignored on Western endpoints: positions are always tropical (no ayanamsa). Accepted so one birth object can be sent to Vedic and Western endpoints alike.")
+    node_type: Optional[StrictStr] = Field(default='mean', description="Ignored on Western endpoints: Western answers name their nodes themselves (north_node_mean, north_node_true). Accepted so one birth object can be sent to Vedic and Western endpoints alike.")
     house_system: Optional[StrictStr] = Field(default='placidus', description="House system for the natal houses that transiting planets are placed in (natal_house on each transit planet). Same choices as the natal chart; Placidus is the default.")
     snapshot_time: Optional[StrictStr] = None
     snapshot_timezone: Optional[StrictStr] = None
     start_date: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "house_system", "snapshot_time", "snapshot_timezone", "start_date"]
+    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "house_system", "snapshot_time", "snapshot_timezone", "start_date"]
 
     @field_validator('ayanamsa')
     def ayanamsa_validate_enum(cls, value):
@@ -52,6 +53,16 @@ class WesternTransitRequest(BaseModel):
 
         if value not in set(['lahiri', 'raman', 'kp', 'tropical']):
             raise ValueError("must be one of enum values ('lahiri', 'raman', 'kp', 'tropical')")
+        return value
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
         return value
 
     @field_validator('house_system')
@@ -169,6 +180,7 @@ class WesternTransitRequest(BaseModel):
             "timezone": obj.get("timezone"),
             "utc_offset": obj.get("utc_offset"),
             "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "house_system": obj.get("house_system") if obj.get("house_system") is not None else 'placidus',
             "snapshot_time": obj.get("snapshot_time"),
             "snapshot_timezone": obj.get("snapshot_timezone"),

@@ -31,7 +31,8 @@ class TransitsRequest(BaseModel):
     from_date: StrictStr = Field(description="Start of the date range to scan, in YYYY-MM-DD format.")
     to_date: StrictStr = Field(description="End of the date range to scan, in YYYY-MM-DD format. Maximum range is 3 years (1095 days) from from_date.")
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Zodiac for the sign changes. lahiri (default), raman and kp are sidereal ayanamsas (Vedic). tropical is the Western zodiac with no ayanamsa, so ingresses become Western sign changes (Sun into Aries at the March equinox, Moon sign changes every ~2.5 days). Station moments do not depend on this; only their reported longitude does.")
-    __properties: ClassVar[List[str]] = ["from_date", "to_date", "ayanamsa"]
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node for Rahu and Ketu: \"mean\" (the mean node, the default) or \"true\" (the true, osculating node). Ketu is always exactly opposite Rahu. One value applies to every calculation in the request.")
+    __properties: ClassVar[List[str]] = ["from_date", "to_date", "ayanamsa", "node_type"]
 
     @field_validator('ayanamsa')
     def ayanamsa_validate_enum(cls, value):
@@ -41,6 +42,16 @@ class TransitsRequest(BaseModel):
 
         if value not in set(['lahiri', 'raman', 'kp', 'tropical']):
             raise ValueError("must be one of enum values ('lahiri', 'raman', 'kp', 'tropical')")
+        return value
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
         return value
 
     model_config = ConfigDict(
@@ -96,7 +107,8 @@ class TransitsRequest(BaseModel):
         _obj = cls.model_validate({
             "from_date": obj.get("from_date"),
             "to_date": obj.get("to_date"),
-            "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri'
+            "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean'
         })
         return _obj
 

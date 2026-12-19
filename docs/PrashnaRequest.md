@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **target_time** | **str** |  | [optional] 
 **target_timezone** | **str** |  | [optional] 
 **ayanamsa** | **str** | Ayanamsa system: lahiri (default), raman, kp, or tropical for a zero offset, as on every other chart endpoint | [optional] [default to 'lahiri']
+**node_type** | **str** | Lunar node for Rahu and Ketu: \&quot;mean\&quot; (the mean node, the default) or \&quot;true\&quot; (the true, osculating node). Ketu is always exactly opposite Rahu. One value applies to every calculation in the request. | [optional] [default to 'mean']
 
 ## Example
 

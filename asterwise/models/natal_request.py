@@ -38,8 +38,9 @@ class NatalRequest(BaseModel):
     timezone: Optional[StrictStr] = None
     utc_offset: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Sidereal ayanamsa mode used in calculations")
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node for Rahu and Ketu: \"mean\" (the mean node, the default) or \"true\" (the true, osculating node). Ketu is always exactly opposite Rahu. One value applies to every calculation in the request.")
     include_interpretation: Optional[StrictBool] = Field(default=False, description="Whether to include planet-in-house interpretation layer")
-    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "include_interpretation"]
+    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "include_interpretation"]
 
     @field_validator('ayanamsa')
     def ayanamsa_validate_enum(cls, value):
@@ -49,6 +50,16 @@ class NatalRequest(BaseModel):
 
         if value not in set(['lahiri', 'raman', 'kp', 'tropical']):
             raise ValueError("must be one of enum values ('lahiri', 'raman', 'kp', 'tropical')")
+        return value
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
         return value
 
     model_config = ConfigDict(
@@ -141,6 +152,7 @@ class NatalRequest(BaseModel):
             "timezone": obj.get("timezone"),
             "utc_offset": obj.get("utc_offset"),
             "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "include_interpretation": obj.get("include_interpretation") if obj.get("include_interpretation") is not None else False
         })
         return _obj

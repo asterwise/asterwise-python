@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from asterwise.models.lal_kitab_ascendant import LalKitabAscendant
 from typing import Optional, Set
@@ -29,6 +29,7 @@ class LalKitabChartResponse(BaseModel):
     """
     LalKitabChartResponse
     """ # noqa: E501
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node used for Rahu and Ketu in this answer: \"mean\" or \"true\" (the request's node_type).")
     system: StrictStr
     ayanamsa: StrictStr
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="False when no birth time was given: a sunrise chart is used, so the lagna and every house are approximate.")
@@ -53,7 +54,17 @@ class LalKitabChartResponse(BaseModel):
     moon_chart: Optional[Dict[str, StrictInt]] = None
     rin_analysis: Dict[str, Any]
     sources: List[StrictStr]
-    __properties: ClassVar[List[str]] = ["system", "ayanamsa", "birth_time_provided", "ascendant", "planets", "houses", "artificial_planets", "blank_mercury", "eclipses", "special_effects", "verse_effects", "combination_items", "house_1_strength", "confrontations", "mind_and_conduct", "multipliers", "aspects", "house_relations", "final_judge", "chart_types", "birth_day_planet", "moon_chart", "rin_analysis", "sources"]
+    __properties: ClassVar[List[str]] = ["node_type", "system", "ayanamsa", "birth_time_provided", "ascendant", "planets", "houses", "artificial_planets", "blank_mercury", "eclipses", "special_effects", "verse_effects", "combination_items", "house_1_strength", "confrontations", "mind_and_conduct", "multipliers", "aspects", "house_relations", "final_judge", "chart_types", "birth_day_planet", "moon_chart", "rin_analysis", "sources"]
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -129,6 +140,7 @@ class LalKitabChartResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "system": obj.get("system"),
             "ayanamsa": obj.get("ayanamsa"),
             "birth_time_provided": obj.get("birth_time_provided") if obj.get("birth_time_provided") is not None else True,

@@ -34,7 +34,7 @@ class KPPlanet(BaseModel):
     rashi_id: Optional[StrictStr] = None
     rashi_label: Optional[StrictStr] = None
     degree: Union[StrictFloat, StrictInt] = Field(description="Degrees within the sign.")
-    is_retrograde: StrictBool = Field(description="True when the longitude speed is negative. Rahu and Ketu are the mean node, which is always retrograde.")
+    is_retrograde: StrictBool = Field(description="True when the longitude speed is negative. Rahu and Ketu follow node_type: the mean node (the default) is always retrograde; the true node is retrograde on most days but moves forward for a few days at a time.")
     house: StrictInt = Field(description="KP house (1-12), cusp to cusp: from cusp h up to, not including, cusp h+1 of the sidereal Placidus cusps. A planet exactly on a cusp is in the house that cusp starts.")
     rasi_house: StrictInt = Field(description="Whole-sign house (1-12) counted from the lagna sign, for comparison with Parashari charts.")
     nakshatra_index: StrictInt = Field(description="Nakshatra index 0-26.")

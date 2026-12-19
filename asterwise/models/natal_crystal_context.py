@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,6 +28,7 @@ class NatalCrystalContext(BaseModel):
     """
     NatalCrystalContext
     """ # noqa: E501
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node used for Rahu and Ketu in this answer: \"mean\" or \"true\" (the request's node_type).")
     lagna_sign: StrictStr = Field(description="Ascendant sign (English).")
     lagna_sign_id: Optional[StrictStr] = None
     lagna_sign_label: Optional[StrictStr] = None
@@ -53,7 +54,17 @@ class NatalCrystalContext(BaseModel):
     contraindicated_lord_ids: Optional[List[StrictStr]] = None
     contraindicated_lord_labels: Optional[List[StrictStr]] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Ayanamsa the chart was cast with: the request's `ayanamsa` (until 2026-10 this always read \"lahiri\").")
-    __properties: ClassVar[List[str]] = ["lagna_sign", "lagna_sign_id", "lagna_sign_label", "lagna_lord", "lagna_lord_id", "lagna_lord_label", "fifth_sign", "fifth_sign_id", "fifth_sign_label", "fifth_lord", "fifth_lord_id", "fifth_lord_label", "ninth_sign", "ninth_sign_id", "ninth_sign_label", "ninth_lord", "ninth_lord_id", "ninth_lord_label", "yogakaraka", "yogakaraka_id", "yogakaraka_label", "contraindicated_lords", "contraindicated_lord_ids", "contraindicated_lord_labels", "ayanamsa"]
+    __properties: ClassVar[List[str]] = ["node_type", "lagna_sign", "lagna_sign_id", "lagna_sign_label", "lagna_lord", "lagna_lord_id", "lagna_lord_label", "fifth_sign", "fifth_sign_id", "fifth_sign_label", "fifth_lord", "fifth_lord_id", "fifth_lord_label", "ninth_sign", "ninth_sign_id", "ninth_sign_label", "ninth_lord", "ninth_lord_id", "ninth_lord_label", "yogakaraka", "yogakaraka_id", "yogakaraka_label", "contraindicated_lords", "contraindicated_lord_ids", "contraindicated_lord_labels", "ayanamsa"]
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -191,6 +202,7 @@ class NatalCrystalContext(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "lagna_sign": obj.get("lagna_sign"),
             "lagna_sign_id": obj.get("lagna_sign_id"),
             "lagna_sign_label": obj.get("lagna_sign_label"),

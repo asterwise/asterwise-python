@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from asterwise.models.lal_kitab_ascendant import LalKitabAscendant
 from asterwise.models.lal_kitab_not_remediable import LalKitabNotRemediable
@@ -32,6 +32,7 @@ class LalKitabRemediesResponse(BaseModel):
     """
     LalKitabRemediesResponse
     """ # noqa: E501
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node used for Rahu and Ketu in this answer: \"mean\" or \"true\" (the request's node_type).")
     system: StrictStr
     ayanamsa: StrictStr
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="False when no birth time was given: a sunrise chart is used, so the lagna and every house are approximate.")
@@ -44,7 +45,17 @@ class LalKitabRemediesResponse(BaseModel):
     remedy_rules: Optional[List[StrictStr]] = Field(default=None, description="Lal Kitab 1952 pp.151-156: how to do remedies (daylight only, a missed day restarts, a blood relative may do them, and more).")
     marriage_remedies: Optional[Dict[str, Any]] = Field(default=None, description="Lal Kitab 1952 pp.156-159: remedies done at a wedding. `note`, then `items`: one per remediable planet, the Venus 6, Venus 4 and Mercury 12 placements, the silver / blanket / dogs remedy with the chart `conditions` that call for it, and a general gold gift.")
     sources: List[StrictStr]
-    __properties: ClassVar[List[str]] = ["system", "ayanamsa", "birth_time_provided", "ascendant", "remedies", "not_remediable", "rin_remedies", "rule", "remedy_period", "remedy_rules", "marriage_remedies", "sources"]
+    __properties: ClassVar[List[str]] = ["node_type", "system", "ayanamsa", "birth_time_provided", "ascendant", "remedies", "not_remediable", "rin_remedies", "rule", "remedy_period", "remedy_rules", "marriage_remedies", "sources"]
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -121,6 +132,7 @@ class LalKitabRemediesResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "system": obj.get("system"),
             "ayanamsa": obj.get("ayanamsa"),
             "birth_time_provided": obj.get("birth_time_provided") if obj.get("birth_time_provided") is not None else True,

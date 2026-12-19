@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**node_type** | **str** | Lunar node used for Rahu and Ketu in this answer: \&quot;mean\&quot; or \&quot;true\&quot; (the request&#39;s node_type). | [optional] [default to 'mean']
 **lagna_sign** | **str** | Ascendant sign (English). | 
 **lagna_sign_id** | **str** |  | [optional] 
 **lagna_sign_label** | **str** |  | [optional] 

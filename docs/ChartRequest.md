@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **timezone** | **str** |  | [optional] 
 **utc_offset** | **str** |  | [optional] 
 **ayanamsa** | **str** | Sidereal ayanamsa mode used in calculations | [optional] [default to 'lahiri']
+**node_type** | **str** | Lunar node for Rahu and Ketu: \&quot;mean\&quot; (the mean node, the default) or \&quot;true\&quot; (the true, osculating node). Ketu is always exactly opposite Rahu. One value applies to every calculation in the request. | [optional] [default to 'mean']
 **vargas** | **List[str]** |  | [optional] 
 **styles** | **List[str]** | Chart styles for &#x60;vargas&#x60;: north (diamond), south (fixed-sign grid), east (Bengali, fixed signs with Aries at the top middle). Applies to &#x60;vargas&#x60; only: the classic lagna_*/navamsa_* fields are always north and south. | [optional] [default to [north, south]]
 **show_degrees** | **bool** | Show each graha&#39;s degree and minutes in its sign (and the Lagna degree). | [optional] [default to True]

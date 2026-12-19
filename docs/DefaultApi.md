@@ -151,7 +151,7 @@ with asterwise.ApiClient(configuration) as api_client:
     timezone = 'timezone_example' # str | IANA timezone, e.g. Asia/Kolkata. (optional)
     time = 'time_example' # str | Optional local time HH:MM; without it the day is the sunrise-to-sunrise day beginning on the date. (optional)
     ayanamsa = lahiri # str | Ayanamsa system: lahiri (default), raman, kp, or tropical for a zero offset, as on every other chart endpoint (optional) (default to lahiri)
-    day = sunrise # str | civil also returns civil_day: the windows between local midnight and midnight. (optional) (default to sunrise)
+    day = sunrise # str | civil also returns civil_day: the windows, tithis, nakshatras, yogas and karanas between local midnight and midnight. (optional) (default to sunrise)
 
     try:
         # Panchanga (GET)
@@ -176,7 +176,7 @@ Name | Type | Description  | Notes
  **timezone** | **str**| IANA timezone, e.g. Asia/Kolkata. | [optional] 
  **time** | **str**| Optional local time HH:MM; without it the day is the sunrise-to-sunrise day beginning on the date. | [optional] 
  **ayanamsa** | **str**| Ayanamsa system: lahiri (default), raman, kp, or tropical for a zero offset, as on every other chart endpoint | [optional] [default to lahiri]
- **day** | **str**| civil also returns civil_day: the windows between local midnight and midnight. | [optional] [default to sunrise]
+ **day** | **str**| civil also returns civil_day: the windows, tithis, nakshatras, yogas and karanas between local midnight and midnight. | [optional] [default to sunrise]
 
 ### Return type
 

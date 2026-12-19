@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from asterwise.models.varsha_pati import VarshaPati
 from asterwise.models.varshaphal_muntha import VarshaphalMuntha
@@ -31,6 +31,7 @@ class VarshaphalResponse(BaseModel):
     """
     VarshaphalResponse
     """ # noqa: E501
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node used for Rahu and Ketu in this answer: \"mean\" or \"true\" (the request's node_type).")
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="Always true: this endpoint requires the birth time and has no sunrise fallback, so house, Ascendant and Moon-dependent results use the time you sent.")
     target_year: StrictInt
     ayanamsa: StrictStr
@@ -59,7 +60,17 @@ class VarshaphalResponse(BaseModel):
     pancha_vargeeya_bala: Dict[str, Union[StrictFloat, StrictInt]]
     tajika_aspects: List[Optional[Dict[str, Any]]]
     tajika_planet_pairs: List[Optional[Dict[str, Any]]] = Field(description="Pairs of the seven grahas (no Rahu/Ketu) in Tajika aspect by sign: same sign (conjunction), 3rd/11th (mitra), 4th/10th (vikrama), 5th/9th (labha), 7th (shatru). Keys: planet_a, planet_b, house_a, house_b (whole-sign houses from the Varsha lagna), diff_ab, diff_ba, aspect_ab, aspect_ba, faster_planet (by true daily motion at the solar return, as Tajika Neelakanthi's commentators require), orb_degrees (gap between their degrees within sign), orb_limit (mean of the two Deeptamsas), is_ithsala (the gap is closing by the two planets' true motions, within orb_limit; with both direct, the faster planet is behind), ithsala_type ('poorna' within 1 degree, 'vartamana' otherwise, null when not ithsala), is_vakra (an ithsala with a retrograde planet: vakra-ithasala), is_musaripha (within orb_limit but the gap is opening).")
-    __properties: ClassVar[List[str]] = ["birth_time_provided", "target_year", "ayanamsa", "solar_return_utc", "solar_return_jd", "natal_sun_longitude", "natal_lagna", "natal_lagna_id", "natal_lagna_label", "natal_lagna_index", "year_lord", "year_lord_id", "year_lord_label", "vara_lord", "vara_lord_id", "vara_lord_label", "muntha", "planets", "varshaphal_ascendant_longitude", "varshaphal_ascendant_sign", "varshaphal_ascendant_sign_id", "varshaphal_ascendant_sign_label", "varshaphal_ascendant_sign_index", "varsha_pati", "pancha_adhikaris", "pancha_vargeeya_bala", "tajika_aspects", "tajika_planet_pairs"]
+    __properties: ClassVar[List[str]] = ["node_type", "birth_time_provided", "target_year", "ayanamsa", "solar_return_utc", "solar_return_jd", "natal_sun_longitude", "natal_lagna", "natal_lagna_id", "natal_lagna_label", "natal_lagna_index", "year_lord", "year_lord_id", "year_lord_label", "vara_lord", "vara_lord_id", "vara_lord_label", "muntha", "planets", "varshaphal_ascendant_longitude", "varshaphal_ascendant_sign", "varshaphal_ascendant_sign_id", "varshaphal_ascendant_sign_label", "varshaphal_ascendant_sign_index", "varsha_pati", "pancha_adhikaris", "pancha_vargeeya_bala", "tajika_aspects", "tajika_planet_pairs"]
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -185,6 +196,7 @@ class VarshaphalResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "birth_time_provided": obj.get("birth_time_provided") if obj.get("birth_time_provided") is not None else True,
             "target_year": obj.get("target_year"),
             "ayanamsa": obj.get("ayanamsa"),

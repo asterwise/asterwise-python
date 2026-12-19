@@ -19,14 +19,18 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from asterwise.models.civil_day_karana import CivilDayKarana
+from asterwise.models.civil_day_nakshatra import CivilDayNakshatra
+from asterwise.models.civil_day_tithi import CivilDayTithi
+from asterwise.models.civil_day_yoga import CivilDayYoga
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class CivilDay(BaseModel):
     """
-    Windows of the calendar day (local midnight to midnight), for apps that think in civil days.
+    The calendar day (local midnight to midnight), for apps that think in civil days.
     """ # noqa: E501
     var_date: StrictStr = Field(description="Civil date, YYYY-MM-DD.", alias="date")
     start: StrictStr = Field(description="Local midnight that opens the day. ISO 8601 local time with UTC offset, e.g. 2026-11-06T10:31:09+05:30.")
@@ -34,7 +38,11 @@ class CivilDay(BaseModel):
     start_utc: StrictStr
     end_utc: StrictStr
     timings: Dict[str, List[Dict[str, Any]]] = Field(description="Every timing window (same names as timings, plus horas) that overlaps this civil day, drawn from the panchanga day beginning the previous sunrise and the one beginning this sunrise. Always a list per name: a night window can occur twice in one civil day (just after and just before midnight).")
-    __properties: ClassVar[List[str]] = ["date", "start", "end", "start_utc", "end_utc", "timings"]
+    tithis: Optional[List[CivilDayTithi]] = None
+    nakshatras: Optional[List[CivilDayNakshatra]] = None
+    yogas: Optional[List[CivilDayYoga]] = None
+    karanas: Optional[List[CivilDayKarana]] = None
+    __properties: ClassVar[List[str]] = ["date", "start", "end", "start_utc", "end_utc", "timings", "tithis", "nakshatras", "yogas", "karanas"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +83,54 @@ class CivilDay(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in tithis (list)
+        _items = []
+        if self.tithis:
+            for _item_tithis in self.tithis:
+                if _item_tithis:
+                    _items.append(_item_tithis.to_dict())
+            _dict['tithis'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in nakshatras (list)
+        _items = []
+        if self.nakshatras:
+            for _item_nakshatras in self.nakshatras:
+                if _item_nakshatras:
+                    _items.append(_item_nakshatras.to_dict())
+            _dict['nakshatras'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in yogas (list)
+        _items = []
+        if self.yogas:
+            for _item_yogas in self.yogas:
+                if _item_yogas:
+                    _items.append(_item_yogas.to_dict())
+            _dict['yogas'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in karanas (list)
+        _items = []
+        if self.karanas:
+            for _item_karanas in self.karanas:
+                if _item_karanas:
+                    _items.append(_item_karanas.to_dict())
+            _dict['karanas'] = _items
+        # set to None if tithis (nullable) is None
+        # and model_fields_set contains the field
+        if self.tithis is None and "tithis" in self.model_fields_set:
+            _dict['tithis'] = None
+
+        # set to None if nakshatras (nullable) is None
+        # and model_fields_set contains the field
+        if self.nakshatras is None and "nakshatras" in self.model_fields_set:
+            _dict['nakshatras'] = None
+
+        # set to None if yogas (nullable) is None
+        # and model_fields_set contains the field
+        if self.yogas is None and "yogas" in self.model_fields_set:
+            _dict['yogas'] = None
+
+        # set to None if karanas (nullable) is None
+        # and model_fields_set contains the field
+        if self.karanas is None and "karanas" in self.model_fields_set:
+            _dict['karanas'] = None
+
         return _dict
 
     @classmethod
@@ -92,7 +148,11 @@ class CivilDay(BaseModel):
             "end": obj.get("end"),
             "start_utc": obj.get("start_utc"),
             "end_utc": obj.get("end_utc"),
-            "timings": obj.get("timings")
+            "timings": obj.get("timings"),
+            "tithis": [CivilDayTithi.from_dict(_item) for _item in obj["tithis"]] if obj.get("tithis") is not None else None,
+            "nakshatras": [CivilDayNakshatra.from_dict(_item) for _item in obj["nakshatras"]] if obj.get("nakshatras") is not None else None,
+            "yogas": [CivilDayYoga.from_dict(_item) for _item in obj["yogas"]] if obj.get("yogas") is not None else None,
+            "karanas": [CivilDayKarana.from_dict(_item) for _item in obj["karanas"]] if obj.get("karanas") is not None else None
         })
         return _obj
 

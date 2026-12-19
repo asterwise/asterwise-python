@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from asterwise.models.lal_kitab_ascendant import LalKitabAscendant
 from typing import Optional, Set
@@ -29,6 +29,7 @@ class LalKitabAnnualChartResponse(BaseModel):
     """
     LalKitabAnnualChartResponse
     """ # noqa: E501
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node used for Rahu and Ketu in this answer: \"mean\" or \"true\" (the request's node_type).")
     system: StrictStr
     ayanamsa: StrictStr
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="False when no birth time was given: a sunrise chart is used, so every house is approximate.")
@@ -46,7 +47,17 @@ class LalKitabAnnualChartResponse(BaseModel):
     grace_days: Dict[str, Any] = Field(description="Lal Kitab 1952 p.36: a bad planet's effect can last up to 40 days after this year ends and a good one's can start up to 40 days before it begins. Dates of the year (`year_from`, `year_to` = last day), `good_effects_may_start` (null in year 1), `bad_effects_may_last_until`, and the remedy period in days.")
     cycle: Dict[str, Any] = Field(description="The 35-year cycle (1952 pp.39-40, p.215): the `planet` ruling this year, the `sub_periods` of its round that fall in this year (planet and months from the birthday), and the `round` (1-4).")
     sources: List[StrictStr]
-    __properties: ClassVar[List[str]] = ["system", "ayanamsa", "birth_time_provided", "age", "ascendant", "planets", "houses", "effect_month", "deceit_planets", "deceit_planet_ids", "deceit_planet_labels", "house_10_returning", "house_10_returning_ids", "house_10_returning_labels", "grace_days", "cycle", "sources"]
+    __properties: ClassVar[List[str]] = ["node_type", "system", "ayanamsa", "birth_time_provided", "age", "ascendant", "planets", "houses", "effect_month", "deceit_planets", "deceit_planet_ids", "deceit_planet_labels", "house_10_returning", "house_10_returning_ids", "house_10_returning_labels", "grace_days", "cycle", "sources"]
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -122,6 +133,7 @@ class LalKitabAnnualChartResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "system": obj.get("system"),
             "ayanamsa": obj.get("ayanamsa"),
             "birth_time_provided": obj.get("birth_time_provided") if obj.get("birth_time_provided") is not None else True,

@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**node_type** | **str** | Lunar node used for Rahu and Ketu in this answer: \&quot;mean\&quot; or \&quot;true\&quot; (the request&#39;s node_type). | [optional] [default to 'mean']
 **planets** | [**List[PlanetPosition]**](PlanetPosition.md) | Computed planetary positions | 
 **houses** | [**List[HouseData]**](HouseData.md) | Computed house cusp placements | 
 **ascendant** | **float** | Ascendant longitude in degrees | 

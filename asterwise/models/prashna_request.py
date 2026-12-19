@@ -36,7 +36,8 @@ class PrashnaRequest(BaseModel):
     target_time: Optional[StrictStr] = None
     target_timezone: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Ayanamsa system: lahiri (default), raman, kp, or tropical for a zero offset, as on every other chart endpoint")
-    __properties: ClassVar[List[str]] = ["latitude", "longitude", "question", "target_date", "target_time", "target_timezone", "ayanamsa"]
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node for Rahu and Ketu: \"mean\" (the mean node, the default) or \"true\" (the true, osculating node). Ketu is always exactly opposite Rahu. One value applies to every calculation in the request.")
+    __properties: ClassVar[List[str]] = ["latitude", "longitude", "question", "target_date", "target_time", "target_timezone", "ayanamsa", "node_type"]
 
     @field_validator('question')
     def question_validate_enum(cls, value):
@@ -53,6 +54,16 @@ class PrashnaRequest(BaseModel):
 
         if value not in set(['lahiri', 'raman', 'kp', 'tropical']):
             raise ValueError("must be one of enum values ('lahiri', 'raman', 'kp', 'tropical')")
+        return value
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
         return value
 
     model_config = ConfigDict(
@@ -127,7 +138,8 @@ class PrashnaRequest(BaseModel):
             "target_date": obj.get("target_date"),
             "target_time": obj.get("target_time"),
             "target_timezone": obj.get("target_timezone"),
-            "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri'
+            "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean'
         })
         return _obj
 

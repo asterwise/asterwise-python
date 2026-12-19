@@ -30,12 +30,23 @@ class TransitsResponse(BaseModel):
     """
     TransitsResponse
     """ # noqa: E501
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node used for Rahu and Ketu in this answer: \"mean\" or \"true\" (the request's node_type).")
     zodiac: Optional[StrictStr] = Field(default='sidereal', description="Zodiac used for every event: sidereal (Vedic, default) or tropical (Western).")
     zodiac_label: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Ayanamsa used: lahiri (default), raman, kp, or tropical (no ayanamsa).")
     ingresses: List[IngressEvent] = Field(description="All sign ingress events in the requested date range, Moon sign changes included. Covers all 9 Vedic planets: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu (Rahu/Ketu are the mean nodes).")
     stations: List[StationEvent] = Field(description="All retrograde and direct station events in the requested date range. Only the 7 classical planets (Sun through Saturn) have stations. Rahu and Ketu are always excluded from this list.")
-    __properties: ClassVar[List[str]] = ["zodiac", "zodiac_label", "ayanamsa", "ingresses", "stations"]
+    __properties: ClassVar[List[str]] = ["node_type", "zodiac", "zodiac_label", "ayanamsa", "ingresses", "stations"]
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
+        return value
 
     @field_validator('zodiac')
     def zodiac_validate_enum(cls, value):
@@ -117,6 +128,7 @@ class TransitsResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "zodiac": obj.get("zodiac") if obj.get("zodiac") is not None else 'sidereal',
             "zodiac_label": obj.get("zodiac_label"),
             "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',

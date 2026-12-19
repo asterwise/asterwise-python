@@ -1,6 +1,6 @@
 # CivilDay
 
-Windows of the calendar day (local midnight to midnight), for apps that think in civil days.
+The calendar day (local midnight to midnight), for apps that think in civil days.
 
 ## Properties
 
@@ -12,6 +12,10 @@ Name | Type | Description | Notes
 **start_utc** | **str** |  | 
 **end_utc** | **str** |  | 
 **timings** | **Dict[str, List[Dict[str, object]]]** | Every timing window (same names as timings, plus horas) that overlaps this civil day, drawn from the panchanga day beginning the previous sunrise and the one beginning this sunrise. Always a list per name: a night window can occur twice in one civil day (just after and just before midnight). | 
+**tithis** | [**List[CivilDayTithi]**](CivilDayTithi.md) |  | [optional] 
+**nakshatras** | [**List[CivilDayNakshatra]**](CivilDayNakshatra.md) |  | [optional] 
+**yogas** | [**List[CivilDayYoga]**](CivilDayYoga.md) |  | [optional] 
+**karanas** | [**List[CivilDayKarana]**](CivilDayKarana.md) |  | [optional] 
 
 ## Example
 

@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from asterwise.models.bhava_madhya_entry import BhavaMadhyaEntry
@@ -35,6 +35,7 @@ class NatalResponse(BaseModel):
     """
     NatalResponse
     """ # noqa: E501
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node used for Rahu and Ketu in this answer: \"mean\" or \"true\" (the request's node_type).")
     planets: List[PlanetPosition] = Field(description="Computed planetary positions")
     houses: List[HouseData] = Field(description="Computed house cusp placements")
     ascendant: Union[StrictFloat, StrictInt] = Field(description="Ascendant longitude in degrees")
@@ -70,7 +71,17 @@ class NatalResponse(BaseModel):
     moon_tropical_sign: Optional[StrictStr] = None
     moon_tropical_sign_id: Optional[StrictStr] = None
     moon_tropical_sign_label: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["planets", "houses", "ascendant", "ascendant_sign", "ascendant_sign_id", "ascendant_sign_label", "ayanamsa_value", "ayanamsa_used", "birth_moment", "birth_time_provided", "interpretation", "ascendant_sign_interpretation", "moon_sign", "moon_sign_id", "moon_sign_label", "moon_nakshatra", "moon_nakshatra_id", "moon_nakshatra_label", "moon_sign_interpretation", "moon_nakshatra_interpretation", "avakahada", "bhava_madhya", "bhava_sandhi", "graha_drishti", "rashi_drishti", "arudha_padas", "upapada_lagna", "ascendant_tropical_longitude", "ascendant_tropical_sign", "ascendant_tropical_sign_id", "ascendant_tropical_sign_label", "ascendant_tropical_sign_index", "moon_tropical_sign", "moon_tropical_sign_id", "moon_tropical_sign_label"]
+    __properties: ClassVar[List[str]] = ["node_type", "planets", "houses", "ascendant", "ascendant_sign", "ascendant_sign_id", "ascendant_sign_label", "ayanamsa_value", "ayanamsa_used", "birth_moment", "birth_time_provided", "interpretation", "ascendant_sign_interpretation", "moon_sign", "moon_sign_id", "moon_sign_label", "moon_nakshatra", "moon_nakshatra_id", "moon_nakshatra_label", "moon_sign_interpretation", "moon_nakshatra_interpretation", "avakahada", "bhava_madhya", "bhava_sandhi", "graha_drishti", "rashi_drishti", "arudha_padas", "upapada_lagna", "ascendant_tropical_longitude", "ascendant_tropical_sign", "ascendant_tropical_sign_id", "ascendant_tropical_sign_label", "ascendant_tropical_sign_index", "moon_tropical_sign", "moon_tropical_sign_id", "moon_tropical_sign_label"]
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -304,6 +315,7 @@ class NatalResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "planets": [PlanetPosition.from_dict(_item) for _item in obj["planets"]] if obj.get("planets") is not None else None,
             "houses": [HouseData.from_dict(_item) for _item in obj["houses"]] if obj.get("houses") is not None else None,
             "ascendant": obj.get("ascendant"),

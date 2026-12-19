@@ -38,13 +38,14 @@ class WesternDailyFactorsRequest(BaseModel):
     timezone: Optional[StrictStr] = None
     utc_offset: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Ignored on Western endpoints: positions are always tropical (no ayanamsa). Accepted so one birth object can be sent to Vedic and Western endpoints alike.")
+    node_type: Optional[StrictStr] = Field(default='mean', description="Ignored on Western endpoints: Western answers name their nodes themselves (north_node_mean, north_node_true). Accepted so one birth object can be sent to Vedic and Western endpoints alike.")
     house_system: Optional[StrictStr] = Field(default='placidus', description="Natal house system for the natal_house of each transiting planet.")
     target_date: Optional[StrictStr] = None
     target_time: Optional[Annotated[str, Field(strict=True)]] = None
     target_timezone: Optional[StrictStr] = None
     target_latitude: Optional[Union[Annotated[float, Field(le=90.0, strict=True, ge=-90.0)], Annotated[int, Field(le=90, strict=True, ge=-90)]]] = None
     target_longitude: Optional[Union[Annotated[float, Field(le=180.0, strict=True, ge=-180.0)], Annotated[int, Field(le=180, strict=True, ge=-180)]]] = None
-    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "house_system", "target_date", "target_time", "target_timezone", "target_latitude", "target_longitude"]
+    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "house_system", "target_date", "target_time", "target_timezone", "target_latitude", "target_longitude"]
 
     @field_validator('ayanamsa')
     def ayanamsa_validate_enum(cls, value):
@@ -54,6 +55,16 @@ class WesternDailyFactorsRequest(BaseModel):
 
         if value not in set(['lahiri', 'raman', 'kp', 'tropical']):
             raise ValueError("must be one of enum values ('lahiri', 'raman', 'kp', 'tropical')")
+        return value
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
         return value
 
     @field_validator('house_system')
@@ -191,6 +202,7 @@ class WesternDailyFactorsRequest(BaseModel):
             "timezone": obj.get("timezone"),
             "utc_offset": obj.get("utc_offset"),
             "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "house_system": obj.get("house_system") if obj.get("house_system") is not None else 'placidus',
             "target_date": obj.get("target_date"),
             "target_time": obj.get("target_time"),

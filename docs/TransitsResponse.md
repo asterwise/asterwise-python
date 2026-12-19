@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**node_type** | **str** | Lunar node used for Rahu and Ketu in this answer: \&quot;mean\&quot; or \&quot;true\&quot; (the request&#39;s node_type). | [optional] [default to 'mean']
 **zodiac** | **str** | Zodiac used for every event: sidereal (Vedic, default) or tropical (Western). | [optional] [default to 'sidereal']
 **zodiac_label** | **str** |  | [optional] 
 **ayanamsa** | **str** | Ayanamsa used: lahiri (default), raman, kp, or tropical (no ayanamsa). | [optional] [default to 'lahiri']

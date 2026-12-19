@@ -182,6 +182,10 @@ from asterwise.models.chart_response import ChartResponse
 from asterwise.models.choghadiya_period import ChoghadiyaPeriod
 from asterwise.models.choghadiya_response import ChoghadiyaResponse
 from asterwise.models.civil_day import CivilDay
+from asterwise.models.civil_day_karana import CivilDayKarana
+from asterwise.models.civil_day_nakshatra import CivilDayNakshatra
+from asterwise.models.civil_day_tithi import CivilDayTithi
+from asterwise.models.civil_day_yoga import CivilDayYoga
 from asterwise.models.classical_source import ClassicalSource
 from asterwise.models.compatibility_person_input import CompatibilityPersonInput
 from asterwise.models.compatibility_request import CompatibilityRequest

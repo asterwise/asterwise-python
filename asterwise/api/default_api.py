@@ -412,7 +412,7 @@ class DefaultApi:
         timezone: Annotated[Optional[StrictStr], Field(description="IANA timezone, e.g. Asia/Kolkata.")] = None,
         time: Annotated[Optional[StrictStr], Field(description="Optional local time HH:MM; without it the day is the sunrise-to-sunrise day beginning on the date.")] = None,
         ayanamsa: Annotated[Optional[StrictStr], Field(description="Ayanamsa system: lahiri (default), raman, kp, or tropical for a zero offset, as on every other chart endpoint")] = None,
-        day: Annotated[Optional[StrictStr], Field(description="civil also returns civil_day: the windows between local midnight and midnight.")] = None,
+        day: Annotated[Optional[StrictStr], Field(description="civil also returns civil_day: the windows, tithis, nakshatras, yogas and karanas between local midnight and midnight.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -444,7 +444,7 @@ class DefaultApi:
         :type time: str
         :param ayanamsa: Ayanamsa system: lahiri (default), raman, kp, or tropical for a zero offset, as on every other chart endpoint
         :type ayanamsa: str
-        :param day: civil also returns civil_day: the windows between local midnight and midnight.
+        :param day: civil also returns civil_day: the windows, tithis, nakshatras, yogas and karanas between local midnight and midnight.
         :type day: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -516,7 +516,7 @@ class DefaultApi:
         timezone: Annotated[Optional[StrictStr], Field(description="IANA timezone, e.g. Asia/Kolkata.")] = None,
         time: Annotated[Optional[StrictStr], Field(description="Optional local time HH:MM; without it the day is the sunrise-to-sunrise day beginning on the date.")] = None,
         ayanamsa: Annotated[Optional[StrictStr], Field(description="Ayanamsa system: lahiri (default), raman, kp, or tropical for a zero offset, as on every other chart endpoint")] = None,
-        day: Annotated[Optional[StrictStr], Field(description="civil also returns civil_day: the windows between local midnight and midnight.")] = None,
+        day: Annotated[Optional[StrictStr], Field(description="civil also returns civil_day: the windows, tithis, nakshatras, yogas and karanas between local midnight and midnight.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -548,7 +548,7 @@ class DefaultApi:
         :type time: str
         :param ayanamsa: Ayanamsa system: lahiri (default), raman, kp, or tropical for a zero offset, as on every other chart endpoint
         :type ayanamsa: str
-        :param day: civil also returns civil_day: the windows between local midnight and midnight.
+        :param day: civil also returns civil_day: the windows, tithis, nakshatras, yogas and karanas between local midnight and midnight.
         :type day: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -620,7 +620,7 @@ class DefaultApi:
         timezone: Annotated[Optional[StrictStr], Field(description="IANA timezone, e.g. Asia/Kolkata.")] = None,
         time: Annotated[Optional[StrictStr], Field(description="Optional local time HH:MM; without it the day is the sunrise-to-sunrise day beginning on the date.")] = None,
         ayanamsa: Annotated[Optional[StrictStr], Field(description="Ayanamsa system: lahiri (default), raman, kp, or tropical for a zero offset, as on every other chart endpoint")] = None,
-        day: Annotated[Optional[StrictStr], Field(description="civil also returns civil_day: the windows between local midnight and midnight.")] = None,
+        day: Annotated[Optional[StrictStr], Field(description="civil also returns civil_day: the windows, tithis, nakshatras, yogas and karanas between local midnight and midnight.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -652,7 +652,7 @@ class DefaultApi:
         :type time: str
         :param ayanamsa: Ayanamsa system: lahiri (default), raman, kp, or tropical for a zero offset, as on every other chart endpoint
         :type ayanamsa: str
-        :param day: civil also returns civil_day: the windows between local midnight and midnight.
+        :param day: civil also returns civil_day: the windows, tithis, nakshatras, yogas and karanas between local midnight and midnight.
         :type day: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

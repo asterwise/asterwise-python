@@ -39,6 +39,7 @@ class WesternChartRequest(BaseModel):
     timezone: Optional[StrictStr] = None
     utc_offset: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Ignored on Western endpoints: positions are always tropical (no ayanamsa). Accepted so one birth object can be sent to Vedic and Western endpoints alike.")
+    node_type: Optional[StrictStr] = Field(default='mean', description="Ignored on Western endpoints: Western answers name their nodes themselves (north_node_mean, north_node_true). Accepted so one birth object can be sent to Vedic and Western endpoints alike.")
     house_system: Optional[StrictStr] = Field(default='placidus', description="House system for Western natal chart. Placidus is the modern default. Koch is the second most popular. Equal and Whole Sign are sign-based systems.")
     node: Optional[StrictStr] = Field(default='true', description="Which lunar nodes to draw: true (osculating) or mean.")
     show_points: Optional[StrictBool] = Field(default=True, description="Draw the lunar nodes, Chiron and Black Moon Lilith (mean).")
@@ -50,7 +51,7 @@ class WesternChartRequest(BaseModel):
     colors: Optional[WesternChartColors] = None
     transparent: Optional[StrictBool] = Field(default=False, description="No background or sign fills.")
     show_details: Optional[StrictBool] = Field(default=False, description="Print the name (when sent), birth date, time and place under the title.")
-    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "house_system", "node", "show_points", "show_aspects", "minor_aspects", "glyphs", "show_degrees", "theme", "colors", "transparent", "show_details"]
+    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "house_system", "node", "show_points", "show_aspects", "minor_aspects", "glyphs", "show_degrees", "theme", "colors", "transparent", "show_details"]
 
     @field_validator('ayanamsa')
     def ayanamsa_validate_enum(cls, value):
@@ -60,6 +61,16 @@ class WesternChartRequest(BaseModel):
 
         if value not in set(['lahiri', 'raman', 'kp', 'tropical']):
             raise ValueError("must be one of enum values ('lahiri', 'raman', 'kp', 'tropical')")
+        return value
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
         return value
 
     @field_validator('house_system')
@@ -200,6 +211,7 @@ class WesternChartRequest(BaseModel):
             "timezone": obj.get("timezone"),
             "utc_offset": obj.get("utc_offset"),
             "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "house_system": obj.get("house_system") if obj.get("house_system") is not None else 'placidus',
             "node": obj.get("node") if obj.get("node") is not None else 'true',
             "show_points": obj.get("show_points") if obj.get("show_points") is not None else True,

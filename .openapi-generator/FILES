@@ -188,6 +188,10 @@ asterwise/models/chart_response.py
 asterwise/models/choghadiya_period.py
 asterwise/models/choghadiya_response.py
 asterwise/models/civil_day.py
+asterwise/models/civil_day_karana.py
+asterwise/models/civil_day_nakshatra.py
+asterwise/models/civil_day_tithi.py
+asterwise/models/civil_day_yoga.py
 asterwise/models/classical_source.py
 asterwise/models/compatibility_person_input.py
 asterwise/models/compatibility_request.py
@@ -701,6 +705,10 @@ docs/ChartResponse.md
 docs/ChoghadiyaPeriod.md
 docs/ChoghadiyaResponse.md
 docs/CivilDay.md
+docs/CivilDayKarana.md
+docs/CivilDayNakshatra.md
+docs/CivilDayTithi.md
+docs/CivilDayYoga.md
 docs/ClassicalSource.md
 docs/CompatibilityPersonInput.md
 docs/CompatibilityRequest.md
@@ -1057,3 +1065,7 @@ docs/YoginiResponse.md
 docs/ZodiacCompatibilityResponse.md
 git_push.sh
 test/__init__.py
+test/test_civil_day_karana.py
+test/test_civil_day_nakshatra.py
+test/test_civil_day_tithi.py
+test/test_civil_day_yoga.py

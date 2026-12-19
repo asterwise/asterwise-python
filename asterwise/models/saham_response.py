@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from asterwise.models.saham_entry import SahamEntry
 from typing import Optional, Set
@@ -29,6 +29,7 @@ class SahamResponse(BaseModel):
     """
     SahamResponse
     """ # noqa: E501
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node used for Rahu and Ketu in this answer: \"mean\" or \"true\" (the request's node_type).")
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="Always true: this endpoint requires the birth time and has no sunrise fallback, so house, Ascendant and Moon-dependent results use the time you sent.")
     target_year: StrictInt
     ayanamsa: StrictStr
@@ -37,7 +38,17 @@ class SahamResponse(BaseModel):
     varshaphal_ascendant_longitude: Union[StrictFloat, StrictInt]
     total: StrictInt
     sahams: List[SahamEntry]
-    __properties: ClassVar[List[str]] = ["birth_time_provided", "target_year", "ayanamsa", "solar_return_utc", "is_day_return", "varshaphal_ascendant_longitude", "total", "sahams"]
+    __properties: ClassVar[List[str]] = ["node_type", "birth_time_provided", "target_year", "ayanamsa", "solar_return_utc", "is_day_return", "varshaphal_ascendant_longitude", "total", "sahams"]
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,6 +108,7 @@ class SahamResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "birth_time_provided": obj.get("birth_time_provided") if obj.get("birth_time_provided") is not None else True,
             "target_year": obj.get("target_year"),
             "ayanamsa": obj.get("ayanamsa"),

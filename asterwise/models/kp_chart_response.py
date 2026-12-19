@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from asterwise.models.kp_lagna import KPLagna
 from asterwise.models.kp_planet import KPPlanet
@@ -30,13 +30,24 @@ class KPChartResponse(BaseModel):
     """
     KPChartResponse
     """ # noqa: E501
+    node_type: Optional[StrictStr] = Field(default='mean', description="Lunar node used for Rahu and Ketu in this answer: \"mean\" or \"true\" (the request's node_type).")
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="Always true: this endpoint requires the birth time and has no sunrise fallback, so house, Ascendant and Moon-dependent results use the time you sent.")
     ayanamsa: StrictStr
     house_basis: StrictStr = Field(description="How planet `house` is assigned. Always 'placidus_cusp_to_cusp' (KP occupancy between consecutive sidereal Placidus cusps).")
     lagna: KPLagna
     planets: Dict[str, KPPlanet]
     house_cusps: Dict[str, Optional[Dict[str, Any]]]
-    __properties: ClassVar[List[str]] = ["birth_time_provided", "ayanamsa", "house_basis", "lagna", "planets", "house_cusps"]
+    __properties: ClassVar[List[str]] = ["node_type", "birth_time_provided", "ayanamsa", "house_basis", "lagna", "planets", "house_cusps"]
+
+    @field_validator('node_type')
+    def node_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mean', 'true']):
+            raise ValueError("must be one of enum values ('mean', 'true')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -99,6 +110,7 @@ class KPChartResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
             "birth_time_provided": obj.get("birth_time_provided") if obj.get("birth_time_provided") is not None else True,
             "ayanamsa": obj.get("ayanamsa"),
             "house_basis": obj.get("house_basis"),

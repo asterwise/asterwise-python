@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.22.0"
+__version__ = "0.23.0"
 
 # Define package exports
 __all__ = [
@@ -212,6 +212,10 @@ __all__ = [
     "ChoghadiyaPeriod",
     "ChoghadiyaResponse",
     "CivilDay",
+    "CivilDayKarana",
+    "CivilDayNakshatra",
+    "CivilDayTithi",
+    "CivilDayYoga",
     "ClassicalSource",
     "CompatibilityPersonInput",
     "CompatibilityRequest",
@@ -752,6 +756,10 @@ from asterwise.models.chart_response import ChartResponse as ChartResponse
 from asterwise.models.choghadiya_period import ChoghadiyaPeriod as ChoghadiyaPeriod
 from asterwise.models.choghadiya_response import ChoghadiyaResponse as ChoghadiyaResponse
 from asterwise.models.civil_day import CivilDay as CivilDay
+from asterwise.models.civil_day_karana import CivilDayKarana as CivilDayKarana
+from asterwise.models.civil_day_nakshatra import CivilDayNakshatra as CivilDayNakshatra
+from asterwise.models.civil_day_tithi import CivilDayTithi as CivilDayTithi
+from asterwise.models.civil_day_yoga import CivilDayYoga as CivilDayYoga
 from asterwise.models.classical_source import ClassicalSource as ClassicalSource
 from asterwise.models.compatibility_person_input import CompatibilityPersonInput as CompatibilityPersonInput
 from asterwise.models.compatibility_request import CompatibilityRequest as CompatibilityRequest
