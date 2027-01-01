@@ -68,7 +68,7 @@ Get a free API key at [asterwise.com](https://asterwise.com).
 - **Rajju and Vedha beside the score** in matchmaking, with the classical sign-lord exception applied, never folded into the points
 - **HMAC-signed responses** for auditability
 - **Panchanga as printed panchangs show it**: every tithi, nakshatra, yoga and karana of the day with start and end times, the festival and vrat calendar, and muhurta search with exact ISO times
-- **Typed responses**: every method returns a model generated from the OpenAPI document (`.to_dict()` gives a plain dict)
+- **Typed responses**: every method returns a model generated from the OpenAPI document (`.to_dict()` gives a plain dict); [short answers](#short-answers-for-ai-and-voice-apps) come as a dict
 - **MCP server** with **120 tools** for Claude and Cursor integration
 
 ## Examples
@@ -97,6 +97,39 @@ with asterwise.ApiClient(configuration) as client:
         asterwise.SpreadRequest(question="What should I focus on this month?")
     )
 ```
+
+## Short answers for AI and voice apps
+
+AI models charge for every character they read. Set `compact=True` on a Western
+astrology request and the answer keeps every fact and every row, but says each
+thing once.
+
+```python
+import json
+from asterwise import WesternAstrologyApi, WesternEventsRequest
+
+with asterwise.ApiClient(configuration) as client:
+    month = WesternAstrologyApi(client).western_events(
+        WesternEventsRequest(
+            date="1985-11-12",
+            time="06:45",
+            location="Mumbai, India",
+            from_date="2027-01-01",
+            days=31,
+            planets=["Jupiter", "Saturn"],
+            kinds=["aspect_exact", "station"],
+            compact=True,
+        )
+    )
+    for_your_model = json.dumps(month.data, ensure_ascii=False)
+```
+
+- With `compact=True` you get a `CompactAnswer`. Its `data` is a plain dict, exactly as the API sent it.
+- Without it you get the full, typed answer.
+- `planets`, `kinds` and `max_orb` ask for fewer rows. They work with both.
+- The methods keep the full answer as their return type. If you use a type checker, write `cast(CompactAnswer, ...)` around a short one.
+
+[Which calls have it and how to read a short answer](https://docs.asterwise.com/reference/compact-answers/)
 
 ## Check your usage
 

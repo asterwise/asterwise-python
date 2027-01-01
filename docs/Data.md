@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **niyama** | [**AshtottariNiyama**](AshtottariNiyama.md) |  | 
 **birth_time_provided** | **bool** | Whether a precise birth time was provided (see the applicable answer). | [optional] [default to True]
 **applicable** | **bool** | False when Ashtottari Dasha does not apply to this chart | [optional] [default to False]
-**reason** | **str** | Explanation of why the system does not apply | [optional] [default to 'Ashtottari Dasha applies only when Rahu is in a Kendra (1, 4, 7, 10) or Trikona (1, 5, 9) counted from the sign of the Lagna lord, and Rahu is not in the Lagna itself (BPHS Ch.46 v.17)']
+**reason** | **str** | Explanation of why the system does not apply | [optional] [default to 'Ashtottari Dasha applies only when Rahu is in a Kendra (1, 4, 7, 10) or Trikona (1, 5, 9) counted from the sign of the Lagna lord, and Rahu is not in the Lagna itself']
 
 ## Example
 

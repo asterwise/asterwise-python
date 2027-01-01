@@ -28,11 +28,11 @@ class PitruCombination(BaseModel):
     """
     PitruCombination
     """ # noqa: E501
-    combination: StrictStr = Field(description="Name, e.g. 'Pitru Shapa (BPHS 83.24)'.")
+    combination: StrictStr = Field(description="Name, e.g. 'Pitru Shapa combination 83.24'.")
     verse: Optional[StrictStr] = None
     description: StrictStr = Field(description="What formed the combination in this chart.")
     factors: List[StrictStr] = Field(description="The chart factors that met the combination's conditions.")
-    weight: StrictInt = Field(description="Always 1: each BPHS 83 combination counts once (BPHS gives no weighting).")
+    weight: StrictInt = Field(description="Always 1: each combination counts once (the text gives no weighting).")
     __properties: ClassVar[List[str]] = ["combination", "verse", "description", "factors", "weight"]
 
     model_config = ConfigDict(

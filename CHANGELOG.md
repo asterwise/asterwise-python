@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## 0.25.0 — 2027-01-02
+
+Generated from the API as deployed on 2027-01-02. Everything new is
+optional, so existing code keeps working.
+
+### Added
+
+- **Short answers for AI and voice apps.** `compact` on 13 Western calls:
+  events, daily, weekly and monthly transits, natal chart, solar, lunar and
+  planetary returns, synastry, composite, secondary progressions, solar arc
+  and eclipses. With `compact=True` the answer is the new `CompactAnswer`,
+  whose `data` is a plain dict with the same facts, each said once. See
+  [Compact answers](https://docs.asterwise.com/reference/compact-answers/).
+- **Fewer rows.** `planets` on events and transits, `kinds` on events, and
+  `max_orb` (in degrees) on charts, returns, synastry, composite, transits
+  and eclipses. They work with full and short answers.
+- `TwoChartsRequest` for `western_synastry` and `western_composite`, with
+  `compact` and `max_orb`.
+
+### Changed
+
+- `western_synastry` and `western_composite` take `TwoChartsRequest` or
+  `TwoPersonRequest`. The name of the argument is still
+  `two_person_request`.
+- Field descriptions follow the texts of the API.
+
 ## 0.24.0 — 2027-01-01
 
 Generated from the API as deployed on 2027-01-01. Everything new is

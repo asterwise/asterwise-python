@@ -47,7 +47,7 @@ class WesternChartRequest(BaseModel):
     minor_aspects: Optional[StrictBool] = Field(default=False, description="Also draw semisextile, semisquare, sesquiquadrate and quincunx lines (dashed).")
     glyphs: Optional[StrictStr] = Field(default='symbols', description="symbols (☉ ♈ …) or letters (Su, Ar …) for fonts without astrological symbols.")
     show_degrees: Optional[StrictBool] = Field(default=True, description="Degree and minute under each glyph.")
-    theme: Optional[StrictStr] = Field(default='light', description="Colour preset.")
+    theme: Optional[StrictStr] = Field(default='light', description="Color preset.")
     colors: Optional[WesternChartColors] = None
     transparent: Optional[StrictBool] = Field(default=False, description="No background or sign fills.")
     show_details: Optional[StrictBool] = Field(default=False, description="Print the name (when sent), birth date, time and place under the title.")

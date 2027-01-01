@@ -133,6 +133,35 @@ for chart in charts:
         chart.clear()
         chart.update(about, anyOf=[kept, {"type": "null"}])
 
+# With `compact` an answer leaves fields out and does not fit its model: it is
+# read into CompactAnswer, the same envelope with `data` as a plain dict.
+# answer_in_two_sizes makes the methods choose between the two.
+schemas = spec["components"]["schemas"]
+envelope = json.loads(json.dumps(schemas["ApiResponse_RangeEventsResponse_"]))
+envelope["title"] = "CompactAnswer"
+envelope["description"] = "The answer to a request with `compact` set to true. See https://docs.asterwise.com/reference/compact-answers/."
+envelope["properties"]["data"] = {
+    "type": "object",
+    "additionalProperties": True,
+    "title": "Data",
+    "description": "The short answer, exactly as the API sent it",
+}
+if "CompactAnswer" in schemas:
+    raise SystemExit("ERR: the API has its own CompactAnswer now")
+schemas["CompactAnswer"] = envelope
+
+# Synastry and composite took TwoPersonRequest up to 0.24.0. The name of their
+# argument stays, so two_person_request=... keeps working.
+renamed = 0
+for methods in spec["paths"].values():
+    for op in methods.values():
+        body = op.get("requestBody", {}).get("content", {}).get("application/json", {}).get("schema", {})
+        if body.get("$ref") == "#/components/schemas/TwoChartsRequest":
+            op["x-codegen-request-body-name"] = "two_person_request"
+            renamed += 1
+if renamed != 2:
+    raise SystemExit(f"ERR: {renamed} calls take TwoChartsRequest, expected 2 (synastry and composite)")
+
 with open(dest_path, "w", encoding="utf-8") as f:
     json.dump(spec, f)
 
@@ -257,6 +286,58 @@ print("==> Matching requests take a person as birth details or as a nakshatra")
 PY3
 }
 
+# Calls that can give a short answer (see prepare_sdk_spec): every method whose
+# request has a `compact` field picks the model of its answer with
+# asterwise/compact.py. Synastry and composite also take the TwoPersonRequest
+# of earlier versions.
+answer_in_two_sizes() {
+    python3 - "${REPO_ROOT}/asterwise" <<'PY4'
+import re
+import sys
+from pathlib import Path
+
+package = Path(sys.argv[1])
+short = {
+    re.search(r"(?m)^class (\w+)\(", text)[1]
+    for text in (path.read_text(encoding="utf-8") for path in (package / "models").glob("*_request.py"))
+    if re.search(r"(?m)^    compact: ", text)
+}
+if not short:
+    raise SystemExit("ERR: no request has a compact field")
+
+changed = 0
+for path in (package / "api").glob("*_api.py"):
+    parts = re.split(r"(?m)^(?=    def )", path.read_text(encoding="utf-8"))
+    for i, part in enumerate(parts):
+        argument = re.search(r"(?m)^        (\w+): (\w+),$", part)
+        if not argument or argument[2] not in short or "_response_types_map" not in part:
+            continue
+        name, model = argument.groups()
+        part, answers = re.subn(r"(?m)^(            '200': )(\"ApiResponse\w+\"),$", rf"\1answer_model({name}, \2),", part)
+        part, returns = re.subn(
+            r"(?m)^        :return: Returns the result object\.$",
+            "        :return: Returns the result object. With compact=True it is a\n"
+            "                 CompactAnswer, and its data is a plain dict.",
+            part,
+        )
+        if (answers, returns) != (1, 1):
+            raise SystemExit(f"ERR: {path.name}, {name}: {answers} answer models and {returns} return lines, expected 1 and 1")
+        if model == "TwoChartsRequest":
+            part = part.replace(f"{name}: {model},", f"{name}: Union[{model}, TwoPersonRequest],", 1)
+            part = part.replace(f":type {name}: {model}", f":type {name}: {model} or TwoPersonRequest", 1)
+        parts[i] = part
+        changed += 1
+    text = "".join(parts)
+    if "answer_model(" in text:
+        first = re.search(r"(?m)^from asterwise\.models\.", text).start()
+        text = text[:first] + "from asterwise.compact import answer_model\n" + text[first:]
+        path.write_text(text, encoding="utf-8")
+if changed % 3:
+    raise SystemExit(f"ERR: {changed} methods changed, expected three forms of each call")
+print(f"==> {changed // 3} calls read a short answer into CompactAnswer")
+PY4
+}
+
 # Optional dry-run mode
 if [[ "${1:-}" == "--check" ]]; then
     echo "==> Dry-run mode: regenerating to /tmp/asterwise-py-check and diffing"
@@ -279,6 +360,7 @@ echo "==> Regenerating in place..."
 run_generator .
 export_usage_api
 accept_either_person
+answer_in_two_sizes
 
 echo ""
 echo "==> Regeneration complete."

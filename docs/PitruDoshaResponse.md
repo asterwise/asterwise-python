@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **present** | **bool** |  | 
 **severity** | **str** |  | [optional] 
 **severity_note** | **str** |  | [optional] 
-**combinations_triggered** | **List[str]** | Names of the BPHS Ch.83 combinations that formed; details in combinations_detail. | 
+**combinations_triggered** | **List[str]** | Names of the combinations that formed; details in combinations_detail. | 
 **combinations_detail** | [**List[PitruCombination]**](PitruCombination.md) | One entry per formed combination, in the order of combinations_triggered. | [optional] 
 **combinations_count** | **int** |  | 
 **sun_analysis** | [**PitruSunAnalysis**](PitruSunAnalysis.md) |  | 
 **ninth_lord_analysis** | [**PitruNinthLordAnalysis**](PitruNinthLordAnalysis.md) |  | 
 **all_factors** | **List[str]** | Chart factors of the formed verse combinations only. | 
-**indicators** | **List[str]** | General Sun and 9th-lord conditions (debilitated, in house 6/8/12, joined or aspected by a malefic). Context only: they are not a BPHS 83 combination and never make the dosha present. | [optional] 
+**indicators** | **List[str]** | General Sun and 9th-lord conditions (debilitated, in house 6/8/12, joined or aspected by a malefic). Context only: they are not a combination and never make the dosha present. | [optional] 
 **cancellations** | **List[str]** |  | 
 **interpretation** | **str** |  | 
 **classical_symptoms** | **List[str]** |  | 

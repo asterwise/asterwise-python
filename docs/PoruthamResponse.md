@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **compatibility_level** | **str** |  | 
 **compatibility_level_id** | **str** |  | [optional] 
 **compatibility_level_label** | **str** |  | [optional] 
-**rajju_veto** | **bool** | True when the two Moon nakshatras share a Rajju group and the book&#39;s sign-lord exception does not set it aside (Kalaprakasika pp. 75–76). | 
-**vedha_veto** | **bool** | True when the two Moon nakshatras are a Vedha pair and the book&#39;s sign-lord exception does not set it aside (Kalaprakasika p. 76). | 
+**rajju_veto** | **bool** | True when the two Moon nakshatras share a Rajju group and the book&#39;s sign-lord exception does not set it aside (Kalaprakasika). | 
+**vedha_veto** | **bool** | True when the two Moon nakshatras are a Vedha pair and the book&#39;s sign-lord exception does not set it aside (Kalaprakasika). | 
 **hard_veto** | **bool** | True when rajju_veto or vedha_veto is true. The verdict is then Prohibited, as Kalaprakasika advises against such a match; other books allow more exceptions. The name is kept so existing code keeps working. | 
 **minimum_poruthams_met** | **bool** |  | [optional] 
 **breakdown** | **Dict[str, object]** |  | [optional] 

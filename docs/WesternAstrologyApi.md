@@ -400,7 +400,7 @@ Midpoint composite chart for two people using modern Western midpoint technique.
 ```python
 import asterwise
 from asterwise.models.api_response_composite_response import ApiResponseCompositeResponse
-from asterwise.models.two_person_request import TwoPersonRequest
+from asterwise.models.two_charts_request import TwoChartsRequest
 from asterwise.rest import ApiException
 from pprint import pprint
 
@@ -424,7 +424,7 @@ configuration = asterwise.Configuration(
 with asterwise.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = asterwise.WesternAstrologyApi(api_client)
-    two_person_request = asterwise.TwoPersonRequest() # TwoPersonRequest | 
+    two_person_request = asterwise.TwoChartsRequest() # TwoChartsRequest | 
 
     try:
         # Western Composite Chart
@@ -442,7 +442,7 @@ with asterwise.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **two_person_request** | [**TwoPersonRequest**](TwoPersonRequest.md)|  | 
+ **two_person_request** | [**TwoChartsRequest**](TwoChartsRequest.md)|  | 
 
 ### Return type
 
@@ -1986,7 +1986,7 @@ Aspect grid between two natal charts using the tropical zodiac. Returns all inte
 ```python
 import asterwise
 from asterwise.models.api_response_synastry_response import ApiResponseSynastryResponse
-from asterwise.models.two_person_request import TwoPersonRequest
+from asterwise.models.two_charts_request import TwoChartsRequest
 from asterwise.rest import ApiException
 from pprint import pprint
 
@@ -2010,7 +2010,7 @@ configuration = asterwise.Configuration(
 with asterwise.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = asterwise.WesternAstrologyApi(api_client)
-    two_person_request = asterwise.TwoPersonRequest() # TwoPersonRequest | 
+    two_person_request = asterwise.TwoChartsRequest() # TwoChartsRequest | 
 
     try:
         # Western Synastry
@@ -2028,7 +2028,7 @@ with asterwise.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **two_person_request** | [**TwoPersonRequest**](TwoPersonRequest.md)|  | 
+ **two_person_request** | [**TwoChartsRequest**](TwoChartsRequest.md)|  | 
 
 ### Return type
 
@@ -2329,7 +2329,7 @@ Name | Type | Description  | Notes
 
 Void-of-course Moon
 
-Void-of-course Moon periods in a date range (UTC). Rule used: the traditional one — the Moon is void from its last exact Ptolemaic aspect (conjunction, sextile, square, trine, opposition) to the Sun, Mercury, Venus, Mars, Jupiter or Saturn until it enters the next sign (William Lilly, Christian Astrology, 1647, p. 112). Outer planets are not counted. Each period gives start and end in UTC, the last aspect, the sign the Moon is in and the sign it enters next. Range limit 92 days.
+Void-of-course Moon periods in a date range (UTC). Rule used: the traditional one — the Moon is void from its last exact Ptolemaic aspect (conjunction, sextile, square, trine, opposition) to the Sun, Mercury, Venus, Mars, Jupiter or Saturn until it enters the next sign (William Lilly, Christian Astrology, 1647). Outer planets are not counted. Each period gives start and end in UTC, the last aspect, the sign the Moon is in and the sign it enters next. Range limit 92 days.
 
 ### Example
 

@@ -31,7 +31,7 @@ class CrystalEntry(BaseModel):
     label: Optional[StrictStr] = None
     slug: StrictStr = Field(description="URL-safe identifier, e.g. 'amethyst', 'blue-sapphire'.")
     name: StrictStr = Field(description="Display name of the crystal.")
-    colors: List[StrictStr] = Field(description="Primary colours of this crystal.")
+    colors: List[StrictStr] = Field(description="Primary colors of this crystal.")
     hardness_mohs: Union[StrictFloat, StrictInt] = Field(description="Hardness on the Mohs scale (1-10).")
     chakras: List[StrictStr] = Field(description="Associated chakras.")
     chakra_ids: Optional[List[StrictStr]] = None

@@ -312,7 +312,7 @@ Name | Type | Description  | Notes
 
 Generate Kundali chart SVG
 
-Generate Vedic astrological chart SVGs. Always returns North Indian and South Indian charts for Lagna (D1) and Navamsa (D9), as SVG strings. Each planet shows abbreviation, degree°minutes', and its marks. North Indian charts number each house with its sign (Mesha = 1), as tradition does; South Indian charts show house numbers counted from the Lagna, and East Indian charts show sign names only. Send `vargas` (any of D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45, D60) and `styles` (north, south, east) to also get those divisional charts in `vargas`. Marks: R (Vakri) and ↑/↓ (exalted/debilitated in that chart's sign, BPHS Ch. 3) on every drawing; C (Asta) and V (Vargottama) on D1 and D9 only. Options: show_degrees, theme (light/dark), colors, transparent, show_details (name, date, time, place). The response contains SVG strings for each chart style. To render them:
+Generate Vedic astrological chart SVGs. Always returns North Indian and South Indian charts for Lagna (D1) and Navamsa (D9), as SVG strings. Each planet shows abbreviation, degree°minutes', and its marks. North Indian charts number each house with its sign (Mesha = 1), as tradition does; South Indian charts show house numbers counted from the Lagna, and East Indian charts show sign names only. Send `vargas` (any of D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45, D60) and `styles` (north, south, east) to also get those divisional charts in `vargas`. Marks: R (Vakri) and ↑/↓ (exalted/debilitated in that chart's sign) on every drawing; C (Asta) and V (Vargottama) on D1 and D9 only. Options: show_degrees, theme (light/dark), colors, transparent, show_details (name, date, time, place). The response contains SVG strings for each chart style. To render them:
 
 1. In browser: create an HTML file,
    paste the SVG string directly
@@ -514,7 +514,7 @@ Name | Type | Description  | Notes
 
 Dasha-Transit Correlation
 
-Correlates active Vimshottari Dasha lords (maha, antar, pratyantar) with current planetary transits. Returns conjunction and aspect correlations scored by strength, and highlights periods of significance. Aspects are Vedic graha drishti cast by the transiting planet (BPHS Ch.26): every planet aspects its 7th sign, Jupiter also its 5th and 9th, Saturn its 3rd and 10th, Mars its 4th and 8th. Each correlation gives `aspect_house` (the natal dasha lord's sign counted from the transiting planet, 1 = same sign) and `drishti` ('7th', '3rd', ...; absent for a conjunction). `aspect_type` is conjunction, opposition, trine (Jupiter 5th/9th), square (Saturn 10th, Mars 4th) or special (Saturn 3rd, Mars 8th). Request JSON follows BirthInput plus optional `target_date`, `target_time`, `target_timezone` for the analysis moment: `name`, `date`, `time`, `location` or `latitude`/`longitude`/`timezone`, `ayanamsa`.
+Correlates active Vimshottari Dasha lords (maha, antar, pratyantar) with current planetary transits. Returns conjunction and aspect correlations scored by strength, and highlights periods of significance. Aspects are Vedic graha drishti cast by the transiting planet: every planet aspects its 7th sign, Jupiter also its 5th and 9th, Saturn its 3rd and 10th, Mars its 4th and 8th. Each correlation gives `aspect_house` (the natal dasha lord's sign counted from the transiting planet, 1 = same sign) and `drishti` ('7th', '3rd', ...; absent for a conjunction). `aspect_type` is conjunction, opposition, trine (Jupiter 5th/9th), square (Saturn 10th, Mars 4th) or special (Saturn 3rd, Mars 8th). Request JSON follows BirthInput plus optional `target_date`, `target_time`, `target_timezone` for the analysis moment: `name`, `date`, `time`, `location` or `latitude`/`longitude`/`timezone`, `ayanamsa`.
 
 ### Example
 
@@ -602,7 +602,7 @@ Name | Type | Description  | Notes
 
 Calculate dosha report
 
-Detect the Vedic doshas in a natal chart, with cancellations. Covered: Mangal, Kaal Sarp (with its named type), Kaal Amrit, Gandmool, Grahan, Guru Chandal, Kemadruma, Shrapit, Shani, Paap Kartari, Pitru and Gulika. A conjunction is the same sign; no degree orb decides a dosha. Aspects are full Parashari graha drishti counted from the aspecting planet's sign (Mars 4/7/8, Jupiter 5/7/9, Saturn 3/7/10, Rahu 7); house lords are whole sign from the lagna. Mangal Dosha is checked from the Lagna, Moon and Venus: `present` is after cancellation, `details.present_by_placement` is Mars's placement alone, and `details.cancellations` lists only real cancellations. Kemadruma follows BPHS 37.11 (`details.formed`, then cancellations). Pitru Dosha is present only when a BPHS 83.20–83.30 father's-curse combination forms; general Sun / 9th-lord conditions are listed as `details.indicators`. Gulika follows BPHS 3.66–67 for day and night births. With an unknown birth time, buckets that depend on the Lagna carry `needs_birth_time: true`.
+Detect the Vedic doshas in a natal chart, with cancellations. Covered: Mangal, Kaal Sarp (with its named type), Kaal Amrit, Gandmool, Grahan, Guru Chandal, Kemadruma, Shrapit, Shani, Paap Kartari, Pitru and Gulika. A conjunction is the same sign; no degree orb decides a dosha. Aspects are full Parashari graha drishti counted from the aspecting planet's sign (Mars 4/7/8, Jupiter 5/7/9, Saturn 3/7/10, Rahu 7); house lords are whole sign from the lagna. Mangal Dosha is checked from the Lagna, Moon and Venus: `present` is after cancellation, `details.present_by_placement` is Mars's placement alone, and `details.cancellations` lists only real cancellations. Kemadruma follows the classical verse (`details.formed`, then cancellations). Pitru Dosha is present only when a classical father's-curse combination forms; general Sun / 9th-lord conditions are listed as `details.indicators`. Gulika follows the classical rule for day and night births. With an unknown birth time, buckets that depend on the Lagna carry `needs_birth_time: true`.
 
 ### Example
 
@@ -1306,7 +1306,7 @@ Name | Type | Description  | Notes
 
 Kerala Porutham — 10-Porutham Compatibility
 
-Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). A failed Rajju or Vedha makes the verdict Prohibited, as the book advises against such a match, unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
+Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika. A failed Rajju or Vedha makes the verdict Prohibited, as the book advises against such a match, unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
 ### Example
 
@@ -1394,7 +1394,7 @@ Name | Type | Description  | Notes
 
 Thirumana Porutham (12 Poruthams)
 
-Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. For a counted Rajju it adds a group code (rajju_severity: 5=Siro to 1=Pada; the book names one effect per group and does not rank them). The 10 follow Kalaprakasika (1917). A failed Rajju or Vedha counts against the match (hard_veto) unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
+Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. For a counted Rajju it adds a group code (rajju_severity: 5=Siro to 1=Pada; the book names one effect per group and does not rank them). The 10 follow Kalaprakasika. A failed Rajju or Vedha counts against the match (hard_veto) unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
 ### Example
 
@@ -2564,7 +2564,7 @@ Name | Type | Description  | Notes
 
 Pitru Dosha (Pitru Shapa)
 
-Detects Pitru Dosha (Pitru Shapa, the father's curse) from the eleven combinations of BPHS 83.20–83.30, each read literally. `present` is true only when at least one combination forms; `combinations_detail` names the verse and the chart factors. Conjunction is the same sign; aspects are full Parashari graha drishti (Mars 4/7/8, Jupiter 5/7/9, Saturn 3/7/10, Rahu 7); malefics are the chart's natural malefics (Sun, Mars, Saturn, Rahu, Ketu, a waning Moon, a Mercury joined by a malefic). House lords are whole sign from the lagna. General Sun and 9th-lord conditions are listed as `indicators` and never make the dosha present. BPHS gives no grading, so `severity` is null and `combinations_count` says how many combinations formed. Remedies are those of BPHS 83.31–83.32. The same rule fills the pitru_dosha bucket of /v1/astro/dosha.
+Detects Pitru Dosha (Pitru Shapa, the father's curse) from the eleven classical combinations, each read literally. `present` is true only when at least one combination forms; `combinations_detail` names the verse and the chart factors. Conjunction is the same sign; aspects are full Parashari graha drishti (Mars 4/7/8, Jupiter 5/7/9, Saturn 3/7/10, Rahu 7); malefics are the chart's natural malefics (Sun, Mars, Saturn, Rahu, Ketu, a waning Moon, a Mercury joined by a malefic). House lords are whole sign from the lagna. General Sun and 9th-lord conditions are listed as `indicators` and never make the dosha present. The text gives no grading, so `severity` is null and `combinations_count` says how many combinations formed. Remedies are those of the same text. The same rule fills the pitru_dosha bucket of /v1/astro/dosha.
 
 ### Example
 
@@ -2826,7 +2826,7 @@ Name | Type | Description  | Notes
 
 Personalised Remedies
 
-Prescribes personalised Vedic remedies based on planetary dignity in the natal chart. Prioritises debilitated planets, planets in enemy signs, dusthana lords (6th/8th/12th house rulers), planets placed in those houses, and combust planets; is_dusthana_lord, in_dusthana_house and is_combust say which. Returns mantras, gemstones, colours, fasting days, and daily actions. Request JSON follows BirthInput: `name`, `date`, `time`, `location` or `latitude`/`longitude`/`timezone`, `ayanamsa`. Plus `top_n` (1–9) to cap how many planets receive remedy rows.
+Prescribes personalised Vedic remedies based on planetary dignity in the natal chart. Prioritises debilitated planets, planets in enemy signs, dusthana lords (6th/8th/12th house rulers), planets placed in those houses, and combust planets; is_dusthana_lord, in_dusthana_house and is_combust say which. Returns mantras, gemstones, colors, fasting days, and daily actions. Request JSON follows BirthInput: `name`, `date`, `time`, `location` or `latitude`/`longitude`/`timezone`, `ayanamsa`. Plus `top_n` (1–9) to cap how many planets receive remedy rows.
 
 ### Example
 

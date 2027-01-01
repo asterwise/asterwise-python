@@ -187,6 +187,7 @@ from asterwise.models.civil_day_nakshatra import CivilDayNakshatra
 from asterwise.models.civil_day_tithi import CivilDayTithi
 from asterwise.models.civil_day_yoga import CivilDayYoga
 from asterwise.models.classical_source import ClassicalSource
+from asterwise.models.compact_answer import CompactAnswer
 from asterwise.models.compatibility_person_input import CompatibilityPersonInput
 from asterwise.models.compatibility_request import CompatibilityRequest
 from asterwise.models.composite_aspect_schema import CompositeAspectSchema
@@ -469,6 +470,7 @@ from asterwise.models.transit_nakshatra_tara import TransitNakshatraTara
 from asterwise.models.transit_planet_row_schema import TransitPlanetRowSchema
 from asterwise.models.transits_request import TransitsRequest
 from asterwise.models.transits_response import TransitsResponse
+from asterwise.models.two_charts_request import TwoChartsRequest
 from asterwise.models.two_person_request import TwoPersonRequest
 from asterwise.models.upapada_lagna import UpapadaLagna
 from asterwise.models.vara_data import VaraData

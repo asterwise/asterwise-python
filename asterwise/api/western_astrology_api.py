@@ -19,6 +19,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr
 from typing import Optional, Union
 from typing_extensions import Annotated
+from asterwise.compact import answer_model
 from asterwise.models.api_response_composite_response import ApiResponseCompositeResponse
 from asterwise.models.api_response_daily_transit_response import ApiResponseDailyTransitResponse
 from asterwise.models.api_response_eclipses_response import ApiResponseEclipsesResponse
@@ -50,6 +51,7 @@ from asterwise.models.planetary_return_request import PlanetaryReturnRequest
 from asterwise.models.profections_request import ProfectionsRequest
 from asterwise.models.progression_request import ProgressionRequest
 from asterwise.models.solar_return_request import SolarReturnRequest
+from asterwise.models.two_charts_request import TwoChartsRequest
 from asterwise.models.two_person_request import TwoPersonRequest
 from asterwise.models.void_of_course_request import VoidOfCourseRequest
 from asterwise.models.western_aspects_request import WesternAspectsRequest
@@ -1292,7 +1294,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_composite(
         self,
-        two_person_request: TwoPersonRequest,
+        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1311,7 +1313,7 @@ class WesternAstrologyApi:
         Midpoint composite chart for two people using modern Western midpoint technique. Each composite planet is the midpoint of the two natal positions, and the composite Ascendant the midpoint of the two natal Ascendants (the midpoint method; no MC or houses are returned). Returns composite planets with dignities and internal aspects.
 
         :param two_person_request: (required)
-        :type two_person_request: TwoPersonRequest
+        :type two_person_request: TwoChartsRequest or TwoPersonRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1331,7 +1333,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_composite_serialize(
@@ -1343,7 +1346,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseCompositeResponse",
+            '200': answer_model(two_person_request, "ApiResponseCompositeResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -1368,7 +1371,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_composite_with_http_info(
         self,
-        two_person_request: TwoPersonRequest,
+        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1387,7 +1390,7 @@ class WesternAstrologyApi:
         Midpoint composite chart for two people using modern Western midpoint technique. Each composite planet is the midpoint of the two natal positions, and the composite Ascendant the midpoint of the two natal Ascendants (the midpoint method; no MC or houses are returned). Returns composite planets with dignities and internal aspects.
 
         :param two_person_request: (required)
-        :type two_person_request: TwoPersonRequest
+        :type two_person_request: TwoChartsRequest or TwoPersonRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1407,7 +1410,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_composite_serialize(
@@ -1419,7 +1423,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseCompositeResponse",
+            '200': answer_model(two_person_request, "ApiResponseCompositeResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -1444,7 +1448,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_composite_without_preload_content(
         self,
-        two_person_request: TwoPersonRequest,
+        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1463,7 +1467,7 @@ class WesternAstrologyApi:
         Midpoint composite chart for two people using modern Western midpoint technique. Each composite planet is the midpoint of the two natal positions, and the composite Ascendant the midpoint of the two natal Ascendants (the midpoint method; no MC or houses are returned). Returns composite planets with dignities and internal aspects.
 
         :param two_person_request: (required)
-        :type two_person_request: TwoPersonRequest
+        :type two_person_request: TwoChartsRequest or TwoPersonRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1483,7 +1487,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_composite_serialize(
@@ -1495,7 +1500,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseCompositeResponse",
+            '200': answer_model(two_person_request, "ApiResponseCompositeResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -2592,7 +2597,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_eclipses_serialize(
@@ -2604,7 +2610,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseEclipsesResponse",
+            '200': answer_model(eclipses_request, "ApiResponseEclipsesResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -2668,7 +2674,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_eclipses_serialize(
@@ -2680,7 +2687,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseEclipsesResponse",
+            '200': answer_model(eclipses_request, "ApiResponseEclipsesResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -2744,7 +2751,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_eclipses_serialize(
@@ -2756,7 +2764,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseEclipsesResponse",
+            '200': answer_model(eclipses_request, "ApiResponseEclipsesResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -2893,7 +2901,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_events_serialize(
@@ -2905,7 +2914,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseRangeEventsResponse",
+            '200': answer_model(western_events_request, "ApiResponseRangeEventsResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -2969,7 +2978,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_events_serialize(
@@ -2981,7 +2991,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseRangeEventsResponse",
+            '200': answer_model(western_events_request, "ApiResponseRangeEventsResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -3045,7 +3055,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_events_serialize(
@@ -3057,7 +3068,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseRangeEventsResponse",
+            '200': answer_model(western_events_request, "ApiResponseRangeEventsResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -3495,7 +3506,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_lunar_return_serialize(
@@ -3507,7 +3519,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseReturnChartResponse",
+            '200': answer_model(lunar_return_request, "ApiResponseReturnChartResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -3571,7 +3583,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_lunar_return_serialize(
@@ -3583,7 +3596,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseReturnChartResponse",
+            '200': answer_model(lunar_return_request, "ApiResponseReturnChartResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -3647,7 +3660,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_lunar_return_serialize(
@@ -3659,7 +3673,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseReturnChartResponse",
+            '200': answer_model(lunar_return_request, "ApiResponseReturnChartResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -4393,7 +4407,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_natal_chart_serialize(
@@ -4405,7 +4420,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseWesternNatalResponse",
+            '200': answer_model(western_natal_request, "ApiResponseWesternNatalResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -4469,7 +4484,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_natal_chart_serialize(
@@ -4481,7 +4497,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseWesternNatalResponse",
+            '200': answer_model(western_natal_request, "ApiResponseWesternNatalResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -4545,7 +4561,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_natal_chart_serialize(
@@ -4557,7 +4574,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseWesternNatalResponse",
+            '200': answer_model(western_natal_request, "ApiResponseWesternNatalResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -4995,7 +5012,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_planetary_return_serialize(
@@ -5007,7 +5025,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseReturnChartResponse",
+            '200': answer_model(planetary_return_request, "ApiResponseReturnChartResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -5071,7 +5089,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_planetary_return_serialize(
@@ -5083,7 +5102,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseReturnChartResponse",
+            '200': answer_model(planetary_return_request, "ApiResponseReturnChartResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -5147,7 +5166,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_planetary_return_serialize(
@@ -5159,7 +5179,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseReturnChartResponse",
+            '200': answer_model(planetary_return_request, "ApiResponseReturnChartResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -5597,7 +5617,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_progressions_secondary_serialize(
@@ -5609,7 +5630,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseSecondaryProgressionResponse",
+            '200': answer_model(progression_request, "ApiResponseSecondaryProgressionResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -5673,7 +5694,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_progressions_secondary_serialize(
@@ -5685,7 +5707,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseSecondaryProgressionResponse",
+            '200': answer_model(progression_request, "ApiResponseSecondaryProgressionResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -5749,7 +5771,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_progressions_secondary_serialize(
@@ -5761,7 +5784,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseSecondaryProgressionResponse",
+            '200': answer_model(progression_request, "ApiResponseSecondaryProgressionResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -5898,7 +5921,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_progressions_solar_arc_serialize(
@@ -5910,7 +5934,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseSolarArcResponse",
+            '200': answer_model(progression_request, "ApiResponseSolarArcResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -5974,7 +5998,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_progressions_solar_arc_serialize(
@@ -5986,7 +6011,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseSolarArcResponse",
+            '200': answer_model(progression_request, "ApiResponseSolarArcResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -6050,7 +6075,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_progressions_solar_arc_serialize(
@@ -6062,7 +6088,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseSolarArcResponse",
+            '200': answer_model(progression_request, "ApiResponseSolarArcResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -6472,7 +6498,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_solar_return_serialize(
@@ -6484,7 +6511,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseReturnChartResponse",
+            '200': answer_model(solar_return_request, "ApiResponseReturnChartResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -6548,7 +6575,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_solar_return_serialize(
@@ -6560,7 +6588,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseReturnChartResponse",
+            '200': answer_model(solar_return_request, "ApiResponseReturnChartResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -6624,7 +6652,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_solar_return_serialize(
@@ -6636,7 +6665,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseReturnChartResponse",
+            '200': answer_model(solar_return_request, "ApiResponseReturnChartResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -6734,7 +6763,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_synastry(
         self,
-        two_person_request: TwoPersonRequest,
+        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6753,7 +6782,7 @@ class WesternAstrologyApi:
         Aspect grid between two natal charts using the tropical zodiac. Returns all inter-chart aspects using standard modern Western orbs. Useful for relationship compatibility analysis.
 
         :param two_person_request: (required)
-        :type two_person_request: TwoPersonRequest
+        :type two_person_request: TwoChartsRequest or TwoPersonRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6773,7 +6802,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_synastry_serialize(
@@ -6785,7 +6815,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseSynastryResponse",
+            '200': answer_model(two_person_request, "ApiResponseSynastryResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -6810,7 +6840,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_synastry_with_http_info(
         self,
-        two_person_request: TwoPersonRequest,
+        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6829,7 +6859,7 @@ class WesternAstrologyApi:
         Aspect grid between two natal charts using the tropical zodiac. Returns all inter-chart aspects using standard modern Western orbs. Useful for relationship compatibility analysis.
 
         :param two_person_request: (required)
-        :type two_person_request: TwoPersonRequest
+        :type two_person_request: TwoChartsRequest or TwoPersonRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6849,7 +6879,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_synastry_serialize(
@@ -6861,7 +6892,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseSynastryResponse",
+            '200': answer_model(two_person_request, "ApiResponseSynastryResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -6886,7 +6917,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_synastry_without_preload_content(
         self,
-        two_person_request: TwoPersonRequest,
+        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6905,7 +6936,7 @@ class WesternAstrologyApi:
         Aspect grid between two natal charts using the tropical zodiac. Returns all inter-chart aspects using standard modern Western orbs. Useful for relationship compatibility analysis.
 
         :param two_person_request: (required)
-        :type two_person_request: TwoPersonRequest
+        :type two_person_request: TwoChartsRequest or TwoPersonRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6925,7 +6956,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_synastry_serialize(
@@ -6937,7 +6969,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseSynastryResponse",
+            '200': answer_model(two_person_request, "ApiResponseSynastryResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -7074,7 +7106,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_transits_daily_serialize(
@@ -7086,7 +7119,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseDailyTransitResponse",
+            '200': answer_model(western_transit_request, "ApiResponseDailyTransitResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -7150,7 +7183,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_transits_daily_serialize(
@@ -7162,7 +7196,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseDailyTransitResponse",
+            '200': answer_model(western_transit_request, "ApiResponseDailyTransitResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -7226,7 +7260,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_transits_daily_serialize(
@@ -7238,7 +7273,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseDailyTransitResponse",
+            '200': answer_model(western_transit_request, "ApiResponseDailyTransitResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -7375,7 +7410,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_transits_monthly_serialize(
@@ -7387,7 +7423,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseMonthlyTransitResponse",
+            '200': answer_model(western_transit_request, "ApiResponseMonthlyTransitResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -7451,7 +7487,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_transits_monthly_serialize(
@@ -7463,7 +7500,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseMonthlyTransitResponse",
+            '200': answer_model(western_transit_request, "ApiResponseMonthlyTransitResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -7527,7 +7564,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_transits_monthly_serialize(
@@ -7539,7 +7577,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseMonthlyTransitResponse",
+            '200': answer_model(western_transit_request, "ApiResponseMonthlyTransitResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -7676,7 +7714,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_transits_weekly_serialize(
@@ -7688,7 +7727,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseWeeklyTransitResponse",
+            '200': answer_model(western_transit_request, "ApiResponseWeeklyTransitResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -7752,7 +7791,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_transits_weekly_serialize(
@@ -7764,7 +7804,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseWeeklyTransitResponse",
+            '200': answer_model(western_transit_request, "ApiResponseWeeklyTransitResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -7828,7 +7868,8 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: Returns the result object. With compact=True it is a
+                 CompactAnswer, and its data is a plain dict.
         """ # noqa: E501
 
         _param = self._western_transits_weekly_serialize(
@@ -7840,7 +7881,7 @@ class WesternAstrologyApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ApiResponseWeeklyTransitResponse",
+            '200': answer_model(western_transit_request, "ApiResponseWeeklyTransitResponse"),
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -7954,7 +7995,7 @@ class WesternAstrologyApi:
     ) -> ApiResponseVoidOfCourseResponse:
         """Void-of-course Moon
 
-        Void-of-course Moon periods in a date range (UTC). Rule used: the traditional one — the Moon is void from its last exact Ptolemaic aspect (conjunction, sextile, square, trine, opposition) to the Sun, Mercury, Venus, Mars, Jupiter or Saturn until it enters the next sign (William Lilly, Christian Astrology, 1647, p. 112). Outer planets are not counted. Each period gives start and end in UTC, the last aspect, the sign the Moon is in and the sign it enters next. Range limit 92 days.
+        Void-of-course Moon periods in a date range (UTC). Rule used: the traditional one — the Moon is void from its last exact Ptolemaic aspect (conjunction, sextile, square, trine, opposition) to the Sun, Mercury, Venus, Mars, Jupiter or Saturn until it enters the next sign (William Lilly, Christian Astrology, 1647). Outer planets are not counted. Each period gives start and end in UTC, the last aspect, the sign the Moon is in and the sign it enters next. Range limit 92 days.
 
         :param void_of_course_request: (required)
         :type void_of_course_request: VoidOfCourseRequest
@@ -8030,7 +8071,7 @@ class WesternAstrologyApi:
     ) -> ApiResponse[ApiResponseVoidOfCourseResponse]:
         """Void-of-course Moon
 
-        Void-of-course Moon periods in a date range (UTC). Rule used: the traditional one — the Moon is void from its last exact Ptolemaic aspect (conjunction, sextile, square, trine, opposition) to the Sun, Mercury, Venus, Mars, Jupiter or Saturn until it enters the next sign (William Lilly, Christian Astrology, 1647, p. 112). Outer planets are not counted. Each period gives start and end in UTC, the last aspect, the sign the Moon is in and the sign it enters next. Range limit 92 days.
+        Void-of-course Moon periods in a date range (UTC). Rule used: the traditional one — the Moon is void from its last exact Ptolemaic aspect (conjunction, sextile, square, trine, opposition) to the Sun, Mercury, Venus, Mars, Jupiter or Saturn until it enters the next sign (William Lilly, Christian Astrology, 1647). Outer planets are not counted. Each period gives start and end in UTC, the last aspect, the sign the Moon is in and the sign it enters next. Range limit 92 days.
 
         :param void_of_course_request: (required)
         :type void_of_course_request: VoidOfCourseRequest
@@ -8106,7 +8147,7 @@ class WesternAstrologyApi:
     ) -> RESTResponseType:
         """Void-of-course Moon
 
-        Void-of-course Moon periods in a date range (UTC). Rule used: the traditional one — the Moon is void from its last exact Ptolemaic aspect (conjunction, sextile, square, trine, opposition) to the Sun, Mercury, Venus, Mars, Jupiter or Saturn until it enters the next sign (William Lilly, Christian Astrology, 1647, p. 112). Outer planets are not counted. Each period gives start and end in UTC, the last aspect, the sign the Moon is in and the sign it enters next. Range limit 92 days.
+        Void-of-course Moon periods in a date range (UTC). Rule used: the traditional one — the Moon is void from its last exact Ptolemaic aspect (conjunction, sextile, square, trine, opposition) to the Sun, Mercury, Venus, Mars, Jupiter or Saturn until it enters the next sign (William Lilly, Christian Astrology, 1647). Outer planets are not counted. Each period gives start and end in UTC, the last aspect, the sign the Moon is in and the sign it enters next. Range limit 92 days.
 
         :param void_of_course_request: (required)
         :type void_of_course_request: VoidOfCourseRequest

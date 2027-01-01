@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.24.0"
+__version__ = "0.25.0"
 
 # Define package exports
 __all__ = [
@@ -217,6 +217,7 @@ __all__ = [
     "CivilDayTithi",
     "CivilDayYoga",
     "ClassicalSource",
+    "CompactAnswer",
     "CompatibilityPersonInput",
     "CompatibilityRequest",
     "CompositeAspectSchema",
@@ -499,6 +500,7 @@ __all__ = [
     "TransitPlanetRowSchema",
     "TransitsRequest",
     "TransitsResponse",
+    "TwoChartsRequest",
     "TwoPersonRequest",
     "UpapadaLagna",
     "VaraData",
@@ -764,6 +766,7 @@ from asterwise.models.civil_day_nakshatra import CivilDayNakshatra as CivilDayNa
 from asterwise.models.civil_day_tithi import CivilDayTithi as CivilDayTithi
 from asterwise.models.civil_day_yoga import CivilDayYoga as CivilDayYoga
 from asterwise.models.classical_source import ClassicalSource as ClassicalSource
+from asterwise.models.compact_answer import CompactAnswer as CompactAnswer
 from asterwise.models.compatibility_person_input import CompatibilityPersonInput as CompatibilityPersonInput
 from asterwise.models.compatibility_request import CompatibilityRequest as CompatibilityRequest
 from asterwise.models.composite_aspect_schema import CompositeAspectSchema as CompositeAspectSchema
@@ -1046,6 +1049,7 @@ from asterwise.models.transit_nakshatra_tara import TransitNakshatraTara as Tran
 from asterwise.models.transit_planet_row_schema import TransitPlanetRowSchema as TransitPlanetRowSchema
 from asterwise.models.transits_request import TransitsRequest as TransitsRequest
 from asterwise.models.transits_response import TransitsResponse as TransitsResponse
+from asterwise.models.two_charts_request import TwoChartsRequest as TwoChartsRequest
 from asterwise.models.two_person_request import TwoPersonRequest as TwoPersonRequest
 from asterwise.models.upapada_lagna import UpapadaLagna as UpapadaLagna
 from asterwise.models.vara_data import VaraData as VaraData

@@ -1,6 +1,6 @@
 # WesternEssentialDignities
 
-William Lilly's essential dignities (Christian Astrology, 1647, p.104 table).
+William Lilly's essential dignities (Christian Astrology, 1647).
 
 ## Properties
 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **peregrine** | **bool** | True when the planet has none of the five dignities (domicile, exaltation, triplicity, term, face) — Lilly&#39;s peregrine, scored -5. A planet in detriment or fall with no dignity is also peregrine. | 
 **total** | **int** | Sum of all points above plus -5 when peregrine. Dignities add up (Mercury in Virgo: 5 + 4 &#x3D; 9 before term/face), as do debilities (Mercury in Pisces: -5 - 4). Range -14 to +11. | 
 **applicable** | **bool** | False for Uranus, Neptune and Pluto: Lilly&#39;s scheme covers only the seven classical planets, so every score is 0 and peregrine is false. | 
-**system** | **str** | Scoring system: William Lilly, Christian Astrology (1647) — table of essential dignities p.104, weights pp.101–103, debilities p.115. Mutual reception and the lunar nodes are not scored. | [optional] [default to 'lilly']
+**system** | **str** | Scoring system: William Lilly, Christian Astrology (1647): his table of essential dignities and his weights. Mutual reception and the lunar nodes are not scored. | [optional] [default to 'lilly']
 
 ## Example
 

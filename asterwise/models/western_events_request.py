@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -42,8 +42,11 @@ class WesternEventsRequest(BaseModel):
     utc_offset: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Ignored on Western endpoints: positions are always tropical (no ayanamsa). Accepted so one birth object can be sent to Vedic and Western endpoints alike.")
     node_type: Optional[StrictStr] = Field(default='mean', description="Ignored on Western endpoints: Western answers name their nodes themselves (north_node_mean, north_node_true). Accepted so one birth object can be sent to Vedic and Western endpoints alike.")
+    compact: Optional[StrictBool] = Field(default=False, description="Set true for a shorter answer with the same facts, made for AI and voice apps that pay for every character they read. Repeated text is said once and fixed ids that only repeat a name are left out. See https://docs.asterwise.com/reference/compact-answers/. Default: the full answer.")
     house_system: Optional[StrictStr] = Field(default='placidus', description="Natal house system for the Ascendant and MC.")
-    __properties: ClassVar[List[str]] = ["from_date", "days", "target_timezone", "location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "house_system"]
+    planets: Optional[Annotated[List[StrictStr], Field(min_length=1)]] = None
+    kinds: Optional[Annotated[List[StrictStr], Field(min_length=1)]] = None
+    __properties: ClassVar[List[str]] = ["from_date", "days", "target_timezone", "location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "compact", "house_system", "planets", "kinds"]
 
     @field_validator('ayanamsa')
     def ayanamsa_validate_enum(cls, value):
@@ -73,6 +76,28 @@ class WesternEventsRequest(BaseModel):
 
         if value not in set(['placidus', 'koch', 'equal', 'whole_sign']):
             raise ValueError("must be one of enum values ('placidus', 'koch', 'equal', 'whole_sign')")
+        return value
+
+    @field_validator('planets')
+    def planets_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        for i in value:
+            if i not in set(['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']):
+                raise ValueError("each list item must be one of ('Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto')")
+        return value
+
+    @field_validator('kinds')
+    def kinds_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        for i in value:
+            if i not in set(['aspect_exact', 'ingress', 'moon_sign', 'station', 'void_of_course', 'moon_phase', 'eclipse', 'profection_year']):
+                raise ValueError("each list item must be one of ('aspect_exact', 'ingress', 'moon_sign', 'station', 'void_of_course', 'moon_phase', 'eclipse', 'profection_year')")
         return value
 
     model_config = ConfigDict(
@@ -154,6 +179,16 @@ class WesternEventsRequest(BaseModel):
         if self.utc_offset is None and "utc_offset" in self.model_fields_set:
             _dict['utc_offset'] = None
 
+        # set to None if planets (nullable) is None
+        # and model_fields_set contains the field
+        if self.planets is None and "planets" in self.model_fields_set:
+            _dict['planets'] = None
+
+        # set to None if kinds (nullable) is None
+        # and model_fields_set contains the field
+        if self.kinds is None and "kinds" in self.model_fields_set:
+            _dict['kinds'] = None
+
         return _dict
 
     @classmethod
@@ -179,7 +214,10 @@ class WesternEventsRequest(BaseModel):
             "utc_offset": obj.get("utc_offset"),
             "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
             "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
-            "house_system": obj.get("house_system") if obj.get("house_system") is not None else 'placidus'
+            "compact": obj.get("compact") if obj.get("compact") is not None else False,
+            "house_system": obj.get("house_system") if obj.get("house_system") is not None else 'placidus',
+            "planets": obj.get("planets"),
+            "kinds": obj.get("kinds")
         })
         return _obj
 

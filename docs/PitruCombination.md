@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**combination** | **str** | Name, e.g. &#39;Pitru Shapa (BPHS 83.24)&#39;. | 
+**combination** | **str** | Name, e.g. &#39;Pitru Shapa combination 83.24&#39;. | 
 **verse** | **str** |  | [optional] 
 **description** | **str** | What formed the combination in this chart. | 
 **factors** | **List[str]** | The chart factors that met the combination&#39;s conditions. | 
-**weight** | **int** | Always 1: each BPHS 83 combination counts once (BPHS gives no weighting). | 
+**weight** | **int** | Always 1: each combination counts once (the text gives no weighting). | 
 
 ## Example
 

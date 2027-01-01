@@ -1,6 +1,6 @@
 # UpapadaLagna
 
-Upapada Lagna (#142): Arudha of 12th house plus 2nd-from-Upapada analysis.
+Upapada Lagna: Arudha of 12th house plus 2nd-from-Upapada analysis.
 
 ## Properties
 

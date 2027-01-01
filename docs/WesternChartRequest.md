@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **minor_aspects** | **bool** | Also draw semisextile, semisquare, sesquiquadrate and quincunx lines (dashed). | [optional] [default to False]
 **glyphs** | **str** | symbols (☉ ♈ …) or letters (Su, Ar …) for fonts without astrological symbols. | [optional] [default to 'symbols']
 **show_degrees** | **bool** | Degree and minute under each glyph. | [optional] [default to True]
-**theme** | **str** | Colour preset. | [optional] [default to 'light']
+**theme** | **str** | Color preset. | [optional] [default to 'light']
 **colors** | [**WesternChartColors**](WesternChartColors.md) |  | [optional] 
 **transparent** | **bool** | No background or sign fills. | [optional] [default to False]
 **show_details** | **bool** | Print the name (when sent), birth date, time and place under the title. | [optional] [default to False]

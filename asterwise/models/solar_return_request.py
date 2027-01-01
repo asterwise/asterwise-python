@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -39,8 +39,10 @@ class SolarReturnRequest(BaseModel):
     utc_offset: Optional[StrictStr] = None
     ayanamsa: Optional[StrictStr] = Field(default='lahiri', description="Ignored on Western endpoints: positions are always tropical (no ayanamsa). Accepted so one birth object can be sent to Vedic and Western endpoints alike.")
     node_type: Optional[StrictStr] = Field(default='mean', description="Ignored on Western endpoints: Western answers name their nodes themselves (north_node_mean, north_node_true). Accepted so one birth object can be sent to Vedic and Western endpoints alike.")
+    compact: Optional[StrictBool] = Field(default=False, description="Set true for a shorter answer with the same facts, made for AI and voice apps that pay for every character they read. Repeated text is said once and fixed ids that only repeat a name are left out. See https://docs.asterwise.com/reference/compact-answers/. Default: the full answer.")
+    max_orb: Optional[Union[Annotated[float, Field(le=15.0, strict=True, ge=0.0)], Annotated[int, Field(le=15, strict=True, ge=0)]]] = None
     year: StrictInt = Field(description="Year for the solar return (e.g. 2026)")
-    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "year"]
+    __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "compact", "max_orb", "year"]
 
     @field_validator('ayanamsa')
     def ayanamsa_validate_enum(cls, value):
@@ -131,6 +133,11 @@ class SolarReturnRequest(BaseModel):
         if self.utc_offset is None and "utc_offset" in self.model_fields_set:
             _dict['utc_offset'] = None
 
+        # set to None if max_orb (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_orb is None and "max_orb" in self.model_fields_set:
+            _dict['max_orb'] = None
+
         return _dict
 
     @classmethod
@@ -153,6 +160,8 @@ class SolarReturnRequest(BaseModel):
             "utc_offset": obj.get("utc_offset"),
             "ayanamsa": obj.get("ayanamsa") if obj.get("ayanamsa") is not None else 'lahiri',
             "node_type": obj.get("node_type") if obj.get("node_type") is not None else 'mean',
+            "compact": obj.get("compact") if obj.get("compact") is not None else False,
+            "max_orb": obj.get("max_orb"),
             "year": obj.get("year")
         })
         return _obj

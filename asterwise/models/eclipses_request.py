@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from asterwise.models.birth_input import BirthInput
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,11 +30,13 @@ class EclipsesRequest(BaseModel):
     """
     EclipsesRequest
     """ # noqa: E501
+    compact: Optional[StrictBool] = Field(default=False, description="Set true for a shorter answer with the same facts, made for AI and voice apps that pay for every character they read. Repeated text is said once and fixed ids that only repeat a name are left out. See https://docs.asterwise.com/reference/compact-answers/. Default: the full answer.")
+    max_orb: Optional[Union[Annotated[float, Field(le=15.0, strict=True, ge=0.0)], Annotated[int, Field(le=15, strict=True, ge=0)]]] = None
     from_date: StrictStr = Field(description="First day of the range (YYYY-MM-DD, UTC).")
     to_date: StrictStr = Field(description="Last day of the range (YYYY-MM-DD, UTC, inclusive). At most 10 years after from_date.")
     birth: Optional[BirthInput] = None
     house_system: Optional[StrictStr] = Field(default='placidus', description="House system used to compute the natal Ascendant and MC.")
-    __properties: ClassVar[List[str]] = ["from_date", "to_date", "birth", "house_system"]
+    __properties: ClassVar[List[str]] = ["compact", "max_orb", "from_date", "to_date", "birth", "house_system"]
 
     @field_validator('house_system')
     def house_system_validate_enum(cls, value):
@@ -87,6 +90,11 @@ class EclipsesRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of birth
         if self.birth:
             _dict['birth'] = self.birth.to_dict()
+        # set to None if max_orb (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_orb is None and "max_orb" in self.model_fields_set:
+            _dict['max_orb'] = None
+
         # set to None if birth (nullable) is None
         # and model_fields_set contains the field
         if self.birth is None and "birth" in self.model_fields_set:
@@ -104,6 +112,8 @@ class EclipsesRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "compact": obj.get("compact") if obj.get("compact") is not None else False,
+            "max_orb": obj.get("max_orb"),
             "from_date": obj.get("from_date"),
             "to_date": obj.get("to_date"),
             "birth": BirthInput.from_dict(obj["birth"]) if obj.get("birth") is not None else None,

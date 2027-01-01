@@ -193,6 +193,7 @@ asterwise/models/civil_day_nakshatra.py
 asterwise/models/civil_day_tithi.py
 asterwise/models/civil_day_yoga.py
 asterwise/models/classical_source.py
+asterwise/models/compact_answer.py
 asterwise/models/compatibility_person_input.py
 asterwise/models/compatibility_request.py
 asterwise/models/composite_aspect_schema.py
@@ -475,6 +476,7 @@ asterwise/models/transit_nakshatra_tara.py
 asterwise/models/transit_planet_row_schema.py
 asterwise/models/transits_request.py
 asterwise/models/transits_response.py
+asterwise/models/two_charts_request.py
 asterwise/models/two_person_request.py
 asterwise/models/upapada_lagna.py
 asterwise/models/vara_data.py
@@ -713,6 +715,7 @@ docs/CivilDayNakshatra.md
 docs/CivilDayTithi.md
 docs/CivilDayYoga.md
 docs/ClassicalSource.md
+docs/CompactAnswer.md
 docs/CompatibilityPersonInput.md
 docs/CompatibilityRequest.md
 docs/CompositeAspectSchema.md
@@ -1004,6 +1007,7 @@ docs/TransitNakshatraTara.md
 docs/TransitPlanetRowSchema.md
 docs/TransitsRequest.md
 docs/TransitsResponse.md
+docs/TwoChartsRequest.md
 docs/TwoPersonRequest.md
 docs/UpapadaLagna.md
 docs/UtilitiesApi.md

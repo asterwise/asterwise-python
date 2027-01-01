@@ -43,9 +43,9 @@ class ChartRequest(BaseModel):
     vargas: Optional[Annotated[List[StrictStr], Field(min_length=1, max_length=16)]] = None
     styles: Optional[Annotated[List[StrictStr], Field(min_length=1, max_length=3)]] = Field(default=None, description="Chart styles for `vargas`: north (diamond), south (fixed-sign grid), east (Bengali, fixed signs with Aries at the top middle). Applies to `vargas` only: the classic lagna_*/navamsa_* fields are always north and south.")
     show_degrees: Optional[StrictBool] = Field(default=True, description="Show each graha's degree and minutes in its sign (and the Lagna degree).")
-    theme: Optional[StrictStr] = Field(default='light', description="Colour preset.")
+    theme: Optional[StrictStr] = Field(default='light', description="Color preset.")
     colors: Optional[ChartColors] = None
-    transparent: Optional[StrictBool] = Field(default=False, description="No background fill, so the chart sits on your own page colour.")
+    transparent: Optional[StrictBool] = Field(default=False, description="No background fill, so the chart sits on your own page color.")
     show_details: Optional[StrictBool] = Field(default=False, description="Print the name (when sent), birth date, time and place under the title; cut to 80 characters.")
     __properties: ClassVar[List[str]] = ["location", "name", "date", "time", "latitude", "longitude", "timezone", "utc_offset", "ayanamsa", "node_type", "vargas", "styles", "show_degrees", "theme", "colors", "transparent", "show_details"]
 

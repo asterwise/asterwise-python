@@ -39,7 +39,7 @@ better results.
   Points in trinal houses are equalised. Per-planet objects keyed by sign name.
 
 - **bhinna_after_ekadhipatya** — BAV after both Trikona and Ekadhipatya Shodana 
-  (lordship reduction, BPHS Ch.70; a sign counts as occupied only when one of the 
+  (lordship reduction; a sign counts as occupied only when one of the 
   seven grahas is in it). The most refined per-planet table, keyed by sign name.
 
 - **sarva** — Sarva Ashtakavarga (SAV): the raw sum across all 7 planets. 
@@ -156,7 +156,7 @@ Computes Ashtottari Dasha periods for a given birth chart.
 Ashtottari Dasha is a 108-year dasha cycle using 8 planets (excluding Ketu).
 It is considered applicable only for specific charts where Rahu occupies a
 Kendra (1, 4, 7, 10) or Trikona (1, 5, 9) counted from the sign of the Lagna
-lord, but not the Lagna itself (BPHS Ch.46 v.17). For a Scorpio or Aquarius
+lord, but not the Lagna itself. For a Scorpio or Aquarius
 Lagna the stronger co-lord is used.
 
 **Applicability check:**
@@ -165,10 +165,9 @@ If the condition above is not met, the response will contain
 `applicable: false` and a reason string instead of dasha periods.
 
 Every response carries `niyama` with both classical conditions:
-`rahu_condition` (BPHS Ch.46 v.17, the one applied, as P.V.R. Narasimha Rao
-applies it) and `paksha_condition` (BPHS Ch.46 v.23: a day
+`rahu_condition` (the one applied) and `paksha_condition` (a day
 birth in Krishna paksha or a night birth in Shukla paksha), with
-`birth_period` and `paksha`. The v.23 rule is reported, not applied; when it
+`birth_period` and `paksha`. The `paksha_condition` is reported, not applied; when it
 alone is met the reason says so. It is null when the birth time is unknown or
 the Sun does not rise or set at the latitude.
 

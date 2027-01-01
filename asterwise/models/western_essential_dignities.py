@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class WesternEssentialDignities(BaseModel):
     """
-    William Lilly's essential dignities (Christian Astrology, 1647, p.104 table).
+    William Lilly's essential dignities (Christian Astrology, 1647).
     """ # noqa: E501
     domicile: StrictInt = Field(description="5 if the planet is in one of its own signs (houses), else 0")
     exaltation: StrictInt = Field(description="4 if the planet is in its exaltation sign (anywhere in the sign), else 0")
@@ -38,7 +38,7 @@ class WesternEssentialDignities(BaseModel):
     peregrine: StrictBool = Field(description="True when the planet has none of the five dignities (domicile, exaltation, triplicity, term, face) — Lilly's peregrine, scored -5. A planet in detriment or fall with no dignity is also peregrine.")
     total: StrictInt = Field(description="Sum of all points above plus -5 when peregrine. Dignities add up (Mercury in Virgo: 5 + 4 = 9 before term/face), as do debilities (Mercury in Pisces: -5 - 4). Range -14 to +11.")
     applicable: StrictBool = Field(description="False for Uranus, Neptune and Pluto: Lilly's scheme covers only the seven classical planets, so every score is 0 and peregrine is false.")
-    system: Optional[StrictStr] = Field(default='lilly', description="Scoring system: William Lilly, Christian Astrology (1647) — table of essential dignities p.104, weights pp.101–103, debilities p.115. Mutual reception and the lunar nodes are not scored.")
+    system: Optional[StrictStr] = Field(default='lilly', description="Scoring system: William Lilly, Christian Astrology (1647): his table of essential dignities and his weights. Mutual reception and the lunar nodes are not scored.")
     __properties: ClassVar[List[str]] = ["domicile", "exaltation", "triplicity", "term", "face", "detriment", "fall", "peregrine", "total", "applicable", "system"]
 
     @field_validator('system')

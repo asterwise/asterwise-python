@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class UpapadaLagna(BaseModel):
     """
-    Upapada Lagna (#142): Arudha of 12th house plus 2nd-from-Upapada analysis.
+    Upapada Lagna: Arudha of 12th house plus 2nd-from-Upapada analysis.
     """ # noqa: E501
     sign_index: StrictInt = Field(description="Upapada Lagna sign index 0–11")
     sign_name: StrictStr = Field(description="Sanskrit sign name of Upapada Lagna")

@@ -28,7 +28,7 @@ class AshtottariNiyama(BaseModel):
     """
     AshtottariNiyama
     """ # noqa: E501
-    rahu_condition: StrictBool = Field(description="BPHS Ch.46 v.17: Rahu in a Kendra or Trikona from the sign of the Lagna lord, not in the Lagna. This is the condition `applicable` follows.")
+    rahu_condition: StrictBool = Field(description="Rahu in a Kendra or Trikona from the sign of the Lagna lord, not in the Lagna. This is the condition `applicable` follows.")
     paksha_condition: Optional[StrictBool] = None
     birth_period: Optional[StrictStr] = None
     birth_period_label: Optional[StrictStr] = None

@@ -5,6 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**compact** | **bool** | Set true for a shorter answer with the same facts, made for AI and voice apps that pay for every character they read. Repeated text is said once and fixed ids that only repeat a name are left out. See https://docs.asterwise.com/reference/compact-answers/. Default: the full answer. | [optional] [default to False]
+**max_orb** | **float** |  | [optional] 
 **from_date** | **str** | First day of the range (YYYY-MM-DD, UTC). | 
 **to_date** | **str** | Last day of the range (YYYY-MM-DD, UTC, inclusive). At most 10 years after from_date. | 
 **birth** | [**BirthInput**](BirthInput.md) |  | [optional] 

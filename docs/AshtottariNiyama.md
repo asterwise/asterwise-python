@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**rahu_condition** | **bool** | BPHS Ch.46 v.17: Rahu in a Kendra or Trikona from the sign of the Lagna lord, not in the Lagna. This is the condition &#x60;applicable&#x60; follows. | 
+**rahu_condition** | **bool** | Rahu in a Kendra or Trikona from the sign of the Lagna lord, not in the Lagna. This is the condition &#x60;applicable&#x60; follows. | 
 **paksha_condition** | **bool** |  | [optional] 
 **birth_period** | **str** |  | [optional] 
 **birth_period_label** | **str** |  | [optional] 

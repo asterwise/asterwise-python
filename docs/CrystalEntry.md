@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **label** | **str** |  | [optional] 
 **slug** | **str** | URL-safe identifier, e.g. &#39;amethyst&#39;, &#39;blue-sapphire&#39;. | 
 **name** | **str** | Display name of the crystal. | 
-**colors** | **List[str]** | Primary colours of this crystal. | 
+**colors** | **List[str]** | Primary colors of this crystal. | 
 **hardness_mohs** | **float** | Hardness on the Mohs scale (1-10). | 
 **chakras** | **List[str]** | Associated chakras. | 
 **chakra_ids** | **List[str]** |  | [optional] 

@@ -30,7 +30,7 @@ class AshtottariNotApplicableResponse(BaseModel):
     AshtottariNotApplicableResponse
     """ # noqa: E501
     applicable: Optional[StrictBool] = Field(default=False, description="False when Ashtottari Dasha does not apply to this chart")
-    reason: Optional[StrictStr] = Field(default='Ashtottari Dasha applies only when Rahu is in a Kendra (1, 4, 7, 10) or Trikona (1, 5, 9) counted from the sign of the Lagna lord, and Rahu is not in the Lagna itself (BPHS Ch.46 v.17)', description="Explanation of why the system does not apply")
+    reason: Optional[StrictStr] = Field(default='Ashtottari Dasha applies only when Rahu is in a Kendra (1, 4, 7, 10) or Trikona (1, 5, 9) counted from the sign of the Lagna lord, and Rahu is not in the Lagna itself', description="Explanation of why the system does not apply")
     niyama: Optional[AshtottariNiyama] = None
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="Whether a precise birth time was provided (see the applicable answer).")
     __properties: ClassVar[List[str]] = ["applicable", "reason", "niyama", "birth_time_provided"]
@@ -95,7 +95,7 @@ class AshtottariNotApplicableResponse(BaseModel):
 
         _obj = cls.model_validate({
             "applicable": obj.get("applicable") if obj.get("applicable") is not None else False,
-            "reason": obj.get("reason") if obj.get("reason") is not None else 'Ashtottari Dasha applies only when Rahu is in a Kendra (1, 4, 7, 10) or Trikona (1, 5, 9) counted from the sign of the Lagna lord, and Rahu is not in the Lagna itself (BPHS Ch.46 v.17)',
+            "reason": obj.get("reason") if obj.get("reason") is not None else 'Ashtottari Dasha applies only when Rahu is in a Kendra (1, 4, 7, 10) or Trikona (1, 5, 9) counted from the sign of the Lagna lord, and Rahu is not in the Lagna itself',
             "niyama": AshtottariNiyama.from_dict(obj["niyama"]) if obj.get("niyama") is not None else None,
             "birth_time_provided": obj.get("birth_time_provided") if obj.get("birth_time_provided") is not None else True
         })
