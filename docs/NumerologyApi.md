@@ -1352,7 +1352,7 @@ Name | Type | Description  | Notes
 
 Generate lucky numbers
 
-Generates a deterministic lucky number set from `name` and `date` in the JSON body (BirthInput-aligned), with optional `count` (1-20, default 6). Returns lucky numbers with supporting numerology context.
+Generates a deterministic lucky number set from a name and birth date in the JSON body, with an optional count (1-20, default 6). Returns lucky numbers with supporting numerology context.
 
 ### Example
 
@@ -1970,7 +1970,7 @@ Name | Type | Description  | Notes
 
 Generate numerology profile
 
-Builds a complete numerology profile from name and birth date (BirthInput-aligned: `name`, `date`). Returns core numbers, interpretations, cycles, and supportive metadata.
+Builds a complete numerology profile from a name and birth date: Life Path, Expression, Soul Urge, Personality and Birthday numbers. Returns core numbers, interpretations, cycles, and supportive metadata.
 
 ### Example
 

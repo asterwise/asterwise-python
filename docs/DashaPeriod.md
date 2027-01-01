@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **dasha_start_date** | **str** |  | [optional] 
 **balance_years** | **float** |  | [optional] 
 **modern_summary** | **str** |  | [optional] 
+**outlook** | **str** |  | [optional] 
+**outlook_label** | **str** |  | [optional] 
 
 ## Example
 

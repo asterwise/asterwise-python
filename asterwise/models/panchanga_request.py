@@ -31,7 +31,7 @@ class PanchangaRequest(BaseModel):
     """ # noqa: E501
     location: Optional[StrictStr] = None
     name: Optional[StrictStr] = None
-    var_date: StrictStr = Field(description="Birth date in YYYY-MM-DD format", alias="date")
+    var_date: StrictStr = Field(description="Date of the panchanga, YYYY-MM-DD (local civil date at the place).", alias="date")
     time: Optional[StrictStr] = None
     latitude: Optional[Union[Annotated[float, Field(le=90.0, strict=True, ge=-90.0)], Annotated[int, Field(le=90, strict=True, ge=-90)]]] = None
     longitude: Optional[Union[Annotated[float, Field(le=180.0, strict=True, ge=-180.0)], Annotated[int, Field(le=180, strict=True, ge=-180)]]] = None

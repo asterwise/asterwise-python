@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from asterwise.models.place_used import PlaceUsed
 from asterwise.models.tarot_card_schema import TarotCardSchema
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,7 +34,8 @@ class ApiResponseListTarotCardSchema(BaseModel):
     message: Optional[StrictStr] = Field(default='success', description="Human-readable status message")
     data: List[TarotCardSchema] = Field(description="The endpoint response payload")
     key_labels: Optional[Dict[str, StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["success", "message", "data", "key_labels"]
+    places_used: Optional[List[PlaceUsed]] = None
+    __properties: ClassVar[List[str]] = ["success", "message", "data", "key_labels", "places_used"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,10 +83,22 @@ class ApiResponseListTarotCardSchema(BaseModel):
                 if _item_data:
                     _items.append(_item_data.to_dict())
             _dict['data'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in places_used (list)
+        _items = []
+        if self.places_used:
+            for _item_places_used in self.places_used:
+                if _item_places_used:
+                    _items.append(_item_places_used.to_dict())
+            _dict['places_used'] = _items
         # set to None if key_labels (nullable) is None
         # and model_fields_set contains the field
         if self.key_labels is None and "key_labels" in self.model_fields_set:
             _dict['key_labels'] = None
+
+        # set to None if places_used (nullable) is None
+        # and model_fields_set contains the field
+        if self.places_used is None and "places_used" in self.model_fields_set:
+            _dict['places_used'] = None
 
         return _dict
 
@@ -101,7 +115,8 @@ class ApiResponseListTarotCardSchema(BaseModel):
             "success": obj.get("success") if obj.get("success") is not None else True,
             "message": obj.get("message") if obj.get("message") is not None else 'success',
             "data": [TarotCardSchema.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
-            "key_labels": obj.get("key_labels")
+            "key_labels": obj.get("key_labels"),
+            "places_used": [PlaceUsed.from_dict(_item) for _item in obj["places_used"]] if obj.get("places_used") is not None else None
         })
         return _obj
 

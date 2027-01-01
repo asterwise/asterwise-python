@@ -29,6 +29,7 @@ class MatchmakingResponse(BaseModel):
     MatchmakingResponse
     """ # noqa: E501
     total_score: Union[StrictFloat, StrictInt] = Field(description="Overall Guna Milan score out of 36")
+    total_score_max: Optional[Union[StrictFloat, StrictInt]] = None
     breakdown: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = None
     kootas: Optional[Dict[str, Optional[Union[StrictFloat, StrictInt]]]] = Field(default=None, description="Per-koota score, keyed by fixed id: varna, vashya, tara, yoni, graha_maitri, gana, bhakoot, nadi. doshas.bhakoot_dosha_type_id is the fixed id of doshas.bhakoot_dosha_type when that is present.")
     compatibility_level: StrictStr = Field(description="Verdict on the published Ashtakoota bands: Excellent, Very Good, Ordinary or Not Recommended. Nadi 0 is never recommended; Bhakoot 0 is never Excellent.")
@@ -42,7 +43,7 @@ class MatchmakingResponse(BaseModel):
     supplementary_checks: Optional[Dict[str, Any]] = None
     compatibility_narrative: Optional[Dict[str, Any]] = None
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="Whether a precise birth time was provided for both persons. False when either person's birth time was not supplied or treated as unknown.")
-    __properties: ClassVar[List[str]] = ["total_score", "breakdown", "kootas", "compatibility_level", "compatibility_level_id", "compatibility_level_label", "doshas", "dosha_cancellations", "analysis", "classical_vetoes", "mangal_compatibility", "supplementary_checks", "compatibility_narrative", "birth_time_provided"]
+    __properties: ClassVar[List[str]] = ["total_score", "total_score_max", "breakdown", "kootas", "compatibility_level", "compatibility_level_id", "compatibility_level_label", "doshas", "dosha_cancellations", "analysis", "classical_vetoes", "mangal_compatibility", "supplementary_checks", "compatibility_narrative", "birth_time_provided"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +84,11 @@ class MatchmakingResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if total_score_max (nullable) is None
+        # and model_fields_set contains the field
+        if self.total_score_max is None and "total_score_max" in self.model_fields_set:
+            _dict['total_score_max'] = None
+
         # set to None if breakdown (nullable) is None
         # and model_fields_set contains the field
         if self.breakdown is None and "breakdown" in self.model_fields_set:
@@ -131,6 +137,7 @@ class MatchmakingResponse(BaseModel):
 
         _obj = cls.model_validate({
             "total_score": obj.get("total_score"),
+            "total_score_max": obj.get("total_score_max"),
             "breakdown": obj.get("breakdown"),
             "kootas": obj.get("kootas"),
             "compatibility_level": obj.get("compatibility_level"),

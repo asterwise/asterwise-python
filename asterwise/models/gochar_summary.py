@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,16 +28,17 @@ class GocharSummary(BaseModel):
     """
     GocharSummary
     """ # noqa: E501
+    overview: Optional[StrictStr] = None
     favorable_count: StrictInt
     unfavorable_count: StrictInt
     vedha_blocked_count: StrictInt
-    overall_score: StrictInt
+    overall_score: StrictInt = Field(description="A simple sum from 0 to 100, for sorting and comparing: it starts at 50, adds 10 for each favorable planet and takes off 8 for each unfavorable one and 5 for each obstructed one, adds 3 for each Ashtakavarga point above 4, and takes off 15 during Sade Sati and 10 during Chandra Ashtama. It can reach 100 while some planets still ask for effort: for one planet use transit_outlook, for the day use overview.")
     sade_sati_active: StrictBool
     sade_sati_phase: Optional[StrictStr]
     sade_sati_phase_label: Optional[StrictStr] = None
     sade_sati_interpretation: Optional[Dict[str, Any]] = None
     chandra_ashtama_active: StrictBool
-    __properties: ClassVar[List[str]] = ["favorable_count", "unfavorable_count", "vedha_blocked_count", "overall_score", "sade_sati_active", "sade_sati_phase", "sade_sati_phase_label", "sade_sati_interpretation", "chandra_ashtama_active"]
+    __properties: ClassVar[List[str]] = ["overview", "favorable_count", "unfavorable_count", "vedha_blocked_count", "overall_score", "sade_sati_active", "sade_sati_phase", "sade_sati_phase_label", "sade_sati_interpretation", "chandra_ashtama_active"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +79,11 @@ class GocharSummary(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if overview (nullable) is None
+        # and model_fields_set contains the field
+        if self.overview is None and "overview" in self.model_fields_set:
+            _dict['overview'] = None
+
         # set to None if sade_sati_phase (nullable) is None
         # and model_fields_set contains the field
         if self.sade_sati_phase is None and "sade_sati_phase" in self.model_fields_set:
@@ -105,6 +111,7 @@ class GocharSummary(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "overview": obj.get("overview"),
             "favorable_count": obj.get("favorable_count"),
             "unfavorable_count": obj.get("unfavorable_count"),
             "vedha_blocked_count": obj.get("vedha_blocked_count"),

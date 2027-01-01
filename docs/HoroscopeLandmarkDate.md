@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **var_date** | **str** | Landmark date (YYYY-MM-DD) | 
 **event** | **str** |  | 
-**tone** | **str** | Either favorable or challenging | 
+**tone** | **str** | favorable, mixed or challenging | 
 
 ## Example
 

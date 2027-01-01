@@ -104,7 +104,7 @@ Name | Type | Description  | Notes
 
 Western daily horoscope
 
-Returns today's pre-generated Western daily horoscope for the given Sun sign (tropical).
+Returns today's pre-generated Western daily horoscope for the given Sun sign (tropical). Content is computed from Western transit data and generated using AI.
 
 ### Example
 
@@ -191,7 +191,7 @@ Name | Type | Description  | Notes
 
 Western monthly horoscope
 
-Returns this month's pre-generated Western monthly horoscope for the given Sun sign.
+Returns this month's pre-generated Western monthly horoscope for the given Sun sign. Content is computed from Western transit data and generated using AI.
 
 ### Example
 
@@ -278,7 +278,7 @@ Name | Type | Description  | Notes
 
 Western weekly horoscope
 
-Returns this week's pre-generated Western weekly horoscope for the given Sun sign.
+Returns this week's pre-generated Western weekly horoscope for the given Sun sign. Content is computed from Western transit data and generated using AI.
 
 ### Example
 
@@ -365,7 +365,7 @@ Name | Type | Description  | Notes
 
 Western yearly horoscope
 
-Returns this year's pre-generated Western yearly horoscope for the given Sun sign.
+Returns this year's pre-generated Western yearly horoscope for the given Sun sign. Content is computed from Western transit data and generated using AI.
 
 ### Example
 

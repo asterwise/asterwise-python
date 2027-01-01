@@ -13,9 +13,9 @@ Name | Type | Description | Notes
 **compatibility_level** | **str** |  | 
 **compatibility_level_id** | **str** |  | [optional] 
 **compatibility_level_label** | **str** |  | [optional] 
-**rajju_veto** | **bool** |  | 
-**vedha_veto** | **bool** |  | 
-**hard_veto** | **bool** |  | 
+**rajju_veto** | **bool** | True when the two Moon nakshatras share a Rajju group and the book&#39;s sign-lord exception does not set it aside (Kalaprakasika pp. 75–76). | 
+**vedha_veto** | **bool** | True when the two Moon nakshatras are a Vedha pair and the book&#39;s sign-lord exception does not set it aside (Kalaprakasika p. 76). | 
+**hard_veto** | **bool** | True when rajju_veto or vedha_veto is true. The verdict is then Prohibited, as Kalaprakasika advises against such a match; other books allow more exceptions. The name is kept so existing code keeps working. | 
 **minimum_poruthams_met** | **bool** |  | [optional] 
 **breakdown** | **Dict[str, object]** |  | [optional] 
 **poruthams** | **Dict[str, object]** | Each porutham&#39;s result, keyed by fixed id: dina, gana, mahendra, stree_deergha, yoni, rasi, rasi_adhipati, rajju, vedha, vashya. | [optional] 

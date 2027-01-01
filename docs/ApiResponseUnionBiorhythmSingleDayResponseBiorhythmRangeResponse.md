@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **message** | **str** | Human-readable status message | [optional] [default to 'success']
 **data** | [**Data1**](Data1.md) |  | 
 **key_labels** | **Dict[str, str]** |  | [optional] 
+**places_used** | [**List[PlaceUsed]**](PlaceUsed.md) |  | [optional] 
 
 ## Example
 

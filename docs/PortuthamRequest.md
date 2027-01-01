@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**person1** | [**BirthInput**](BirthInput.md) | Groom (boy) birth details. In classical Kerala Jyotish, person1 is the groom. | 
-**person2** | [**BirthInput**](BirthInput.md) | Bride (girl) birth details. In classical Kerala Jyotish, person2 is the bride. | 
+**person1** | [**BirthInput**](BirthInput.md) or [**NakshatraPersonInput**](NakshatraPersonInput.md) | Groom (boy) birth details. In classical Kerala Jyotish, person1 is the groom. Send birth details, or &#x60;nakshatra&#x60; and &#x60;nakshatra_pada&#x60; when the birth time is not known. The two people can be sent in different ways; birth details are used when both are given. | 
+**person2** | [**BirthInput**](BirthInput.md) or [**NakshatraPersonInput**](NakshatraPersonInput.md) | Bride (girl) birth details. In classical Kerala Jyotish, person2 is the bride. Send birth details, or &#x60;nakshatra&#x60; and &#x60;nakshatra_pada&#x60; when the birth time is not known. The two people can be sent in different ways; birth details are used when both are given. | 
 
 ## Example
 

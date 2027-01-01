@@ -175,8 +175,11 @@ the Sun does not rise or set at the latitude.
 **Starting planet and balance:**
 Counting from Ardra, the nakshatras belong to the lords in groups of 4, 3, 4,
 3, 4, 3, 4, 3 (Sun, Moon, Mars, Mercury, Saturn — with Abhijit — Jupiter,
-Rahu, Venus). The balance at birth is the lord's years times the share of its
-whole nakshatra group still ahead of the Moon. The first
+Rahu, Venus). Each nakshatra of a group runs an equal share of the lord's
+years, and Saturn's four are Purva Ashadha, Uttara
+Ashadha's first three padas, Abhijit (276°40′ to 280°53′20″) and the rest of
+Shravana. The balance at birth is the part of the lord's years still ahead of
+the Moon, counted nakshatra by nakshatra. The first
 period starts at birth; its sub-periods are the tail of the full period, and
 it carries `dasha_start_date` and `balance_years`.
 

@@ -61,7 +61,7 @@ class DreamsApi:
     ) -> ApiResponseDreamInterpretResponse:
         """Find the symbols in a dream
 
-        Send a dream as the dreamer tells it, in English, and get its symbols back. Returns every symbol the text names, in the order it names them, each with the situations whose words the text also uses and the full symbol. Found by matching words against names and aliases (singular, plural and common verb forms), longest name first: the same text always gives the same answer, and nothing is generated. It does not read negation (\"there was no snake\" still finds Snake).
+        Send a dream as the dreamer tells it, in English, and get back the dream symbols it names, with their meanings and the situations it matches. Returns every symbol the text names, in the order it names them, each with the situations whose words the text also uses and the full symbol. Found by matching words against names and aliases (singular, plural and common verb forms), longest name first: the same text always gives the same answer, and nothing is generated. It does not read negation (\"there was no snake\" still finds Snake).
 
         :param dream_interpret_request: (required)
         :type dream_interpret_request: DreamInterpretRequest
@@ -137,7 +137,7 @@ class DreamsApi:
     ) -> ApiResponse[ApiResponseDreamInterpretResponse]:
         """Find the symbols in a dream
 
-        Send a dream as the dreamer tells it, in English, and get its symbols back. Returns every symbol the text names, in the order it names them, each with the situations whose words the text also uses and the full symbol. Found by matching words against names and aliases (singular, plural and common verb forms), longest name first: the same text always gives the same answer, and nothing is generated. It does not read negation (\"there was no snake\" still finds Snake).
+        Send a dream as the dreamer tells it, in English, and get back the dream symbols it names, with their meanings and the situations it matches. Returns every symbol the text names, in the order it names them, each with the situations whose words the text also uses and the full symbol. Found by matching words against names and aliases (singular, plural and common verb forms), longest name first: the same text always gives the same answer, and nothing is generated. It does not read negation (\"there was no snake\" still finds Snake).
 
         :param dream_interpret_request: (required)
         :type dream_interpret_request: DreamInterpretRequest
@@ -213,7 +213,7 @@ class DreamsApi:
     ) -> RESTResponseType:
         """Find the symbols in a dream
 
-        Send a dream as the dreamer tells it, in English, and get its symbols back. Returns every symbol the text names, in the order it names them, each with the situations whose words the text also uses and the full symbol. Found by matching words against names and aliases (singular, plural and common verb forms), longest name first: the same text always gives the same answer, and nothing is generated. It does not read negation (\"there was no snake\" still finds Snake).
+        Send a dream as the dreamer tells it, in English, and get back the dream symbols it names, with their meanings and the situations it matches. Returns every symbol the text names, in the order it names them, each with the situations whose words the text also uses and the full symbol. Found by matching words against names and aliases (singular, plural and common verb forms), longest name first: the same text always gives the same answer, and nothing is generated. It does not read negation (\"there was no snake\" still finds Snake).
 
         :param dream_interpret_request: (required)
         :type dream_interpret_request: DreamInterpretRequest

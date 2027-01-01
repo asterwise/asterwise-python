@@ -28,22 +28,22 @@ class DivisionalResponse(BaseModel):
     """
     DivisionalResponse
     """ # noqa: E501
-    d1: Dict[str, Any] = Field(description="Rashi — the natal chart itself", alias="D1")
-    d2: Dict[str, Any] = Field(description="Hora — wealth and financial potential", alias="D2")
-    d3: Dict[str, Any] = Field(description="Drekkana — siblings and courage", alias="D3")
-    d4: Dict[str, Any] = Field(description="Chaturthamsha — property and fixed assets", alias="D4")
-    d7: Dict[str, Any] = Field(description="Saptamsha — children and creative output", alias="D7")
-    d9: Dict[str, Any] = Field(description="Navamsha — spouse, dharma, and deeper soul purpose. A primary divisional chart.", alias="D9")
-    d10: Dict[str, Any] = Field(description="Dashamsha — career and professional life", alias="D10")
-    d12: Dict[str, Any] = Field(description="Dwadashamsha — parents and ancestral karma", alias="D12")
-    d16: Dict[str, Any] = Field(description="Shodashamsha — vehicles and comforts", alias="D16")
-    d20: Dict[str, Any] = Field(description="Vimshamsha — spiritual life and upasana", alias="D20")
-    d24: Dict[str, Any] = Field(description="Chaturvimshamsha — education and learning", alias="D24")
-    d27: Dict[str, Any] = Field(description="Bhamsha — strength and physical vitality", alias="D27")
-    d30: Dict[str, Any] = Field(description="Trimshamsha — misfortunes and evils. Unequal portions per BPHS: odd signs Mars 5° → Aries, Saturn 5° → Aquarius, Jupiter 8° → Sagittarius, Mercury 7° → Gemini, Venus 5° → Libra; even signs reversed into the lords' even signs (Taurus, Virgo, Pisces, Capricorn, Scorpio). Every body is placed, Sun and Moon included.", alias="D30")
-    d40: Dict[str, Any] = Field(description="Khavedamsha — auspicious and inauspicious effects", alias="D40")
-    d45: Dict[str, Any] = Field(description="Akshavedamsha — all matters of life", alias="D45")
-    d60: Dict[str, Any] = Field(description="Shashtyamsha — all matters, most subtle divisional chart. 60 parts of 0°30', counted from the planet's own sign (BPHS).", alias="D60")
+    d1: Optional[Dict[str, Any]] = Field(alias="D1")
+    d2: Optional[Dict[str, Any]] = Field(alias="D2")
+    d3: Optional[Dict[str, Any]] = Field(alias="D3")
+    d4: Optional[Dict[str, Any]] = Field(alias="D4")
+    d7: Optional[Dict[str, Any]] = Field(alias="D7")
+    d9: Optional[Dict[str, Any]] = Field(alias="D9")
+    d10: Optional[Dict[str, Any]] = Field(alias="D10")
+    d12: Optional[Dict[str, Any]] = Field(alias="D12")
+    d16: Optional[Dict[str, Any]] = Field(alias="D16")
+    d20: Optional[Dict[str, Any]] = Field(alias="D20")
+    d24: Optional[Dict[str, Any]] = Field(alias="D24")
+    d27: Optional[Dict[str, Any]] = Field(alias="D27")
+    d30: Optional[Dict[str, Any]] = Field(alias="D30")
+    d40: Optional[Dict[str, Any]] = Field(alias="D40")
+    d45: Optional[Dict[str, Any]] = Field(alias="D45")
+    d60: Optional[Dict[str, Any]] = Field(alias="D60")
     houses: Optional[Dict[str, Any]] = None
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="Whether a precise birth time was provided. False when birth time was not supplied or treated as unknown — calculations using this field will have lagna-dependent accuracy limits.")
     __properties: ClassVar[List[str]] = ["D1", "D2", "D3", "D4", "D7", "D9", "D10", "D12", "D16", "D20", "D24", "D27", "D30", "D40", "D45", "D60", "houses", "birth_time_provided"]
@@ -87,6 +87,86 @@ class DivisionalResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if d1 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d1 is None and "d1" in self.model_fields_set:
+            _dict['D1'] = None
+
+        # set to None if d2 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d2 is None and "d2" in self.model_fields_set:
+            _dict['D2'] = None
+
+        # set to None if d3 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d3 is None and "d3" in self.model_fields_set:
+            _dict['D3'] = None
+
+        # set to None if d4 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d4 is None and "d4" in self.model_fields_set:
+            _dict['D4'] = None
+
+        # set to None if d7 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d7 is None and "d7" in self.model_fields_set:
+            _dict['D7'] = None
+
+        # set to None if d9 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d9 is None and "d9" in self.model_fields_set:
+            _dict['D9'] = None
+
+        # set to None if d10 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d10 is None and "d10" in self.model_fields_set:
+            _dict['D10'] = None
+
+        # set to None if d12 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d12 is None and "d12" in self.model_fields_set:
+            _dict['D12'] = None
+
+        # set to None if d16 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d16 is None and "d16" in self.model_fields_set:
+            _dict['D16'] = None
+
+        # set to None if d20 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d20 is None and "d20" in self.model_fields_set:
+            _dict['D20'] = None
+
+        # set to None if d24 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d24 is None and "d24" in self.model_fields_set:
+            _dict['D24'] = None
+
+        # set to None if d27 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d27 is None and "d27" in self.model_fields_set:
+            _dict['D27'] = None
+
+        # set to None if d30 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d30 is None and "d30" in self.model_fields_set:
+            _dict['D30'] = None
+
+        # set to None if d40 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d40 is None and "d40" in self.model_fields_set:
+            _dict['D40'] = None
+
+        # set to None if d45 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d45 is None and "d45" in self.model_fields_set:
+            _dict['D45'] = None
+
+        # set to None if d60 (nullable) is None
+        # and model_fields_set contains the field
+        if self.d60 is None and "d60" in self.model_fields_set:
+            _dict['D60'] = None
+
         # set to None if houses (nullable) is None
         # and model_fields_set contains the field
         if self.houses is None and "houses" in self.model_fields_set:

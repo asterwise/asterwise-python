@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 Daily horoscope
 
-Returns today's pre-generated daily horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI. Returns 404 if today's horoscope has not been generated yet.
+Returns today's pre-generated daily horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI. If today's horoscope is not ready yet (for example just after midnight IST), the answer is yesterday's; `period_key` says which day it covers. Returns 404 only when neither day has been generated.
 
 ### Example
 
@@ -102,7 +102,7 @@ Name | Type | Description  | Notes
 
 Monthly horoscope
 
-Returns this month's pre-generated monthly horoscope for the given Moon sign.
+Returns this month's pre-generated monthly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
 ### Example
 
@@ -189,7 +189,7 @@ Name | Type | Description  | Notes
 
 Weekly horoscope
 
-Returns this week's pre-generated weekly horoscope for the given Moon sign.
+Returns this week's pre-generated weekly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
 ### Example
 
@@ -276,7 +276,7 @@ Name | Type | Description  | Notes
 
 Yearly horoscope
 
-Returns this year's pre-generated yearly horoscope for the given Moon sign.
+Returns this year's pre-generated yearly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
 ### Example
 

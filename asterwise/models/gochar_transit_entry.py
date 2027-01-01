@@ -51,23 +51,29 @@ class GocharTransitEntry(BaseModel):
     house_from_lagna: StrictInt
     is_favorable_from_moon: StrictBool
     is_favorable_from_lagna: StrictBool
-    bindu_override: Optional[StrictBool] = Field(default=False, description="True when the bindus in ashtakavarga_score decided is_favorable_from_moon and is_favorable_from_lagna (5 or more: favourable; 3 or fewer: unfavourable) instead of the house from the Moon or Lagna (Phaladeepika 26.41: more bindus give good results even in the 6th, 8th or 12th; 23.11: 0-3 bindus give death, loss, expense, fear). False when the score is 4 or unavailable and the house rule stands.")
-    vedha_active: StrictBool
+    bindu_override: Optional[StrictBool] = Field(default=False, description="True when the bindus in ashtakavarga_score decided is_favorable_from_moon and is_favorable_from_lagna (5 or more: favorable; 3 or fewer: unfavorable) instead of the house from the Moon or Lagna. By the old rule many bindus give good results even in the 6th, 8th or 12th house, and few hold them back even in a good one. False when the score is 4 or unavailable and the house rule stands.")
+    sign_until: Optional[StrictStr] = None
+    sign_returns_on: Optional[StrictStr] = None
+    transit_outlook: Optional[StrictStr] = None
+    transit_outlook_label: Optional[StrictStr] = None
+    helped_by: Optional[List[StrictStr]] = Field(default=None, description="The facts that speak for this transit, the weightiest first. Can be empty.")
+    held_back_by: Optional[List[StrictStr]] = Field(default=None, description="The facts that speak against this transit, the weightiest first. Can be empty.")
+    vedha_active: StrictBool = Field(description="True when another planet stands in the obstructing (vedha) house. Vedha takes away from a good result, so it is looked for only while quality is favorable.")
     vedha_blocking_planet: Optional[StrictStr]
     vedha_blocking_planet_id: Optional[StrictStr] = None
     vedha_blocking_planet_label: Optional[StrictStr] = None
     ashtakavarga_score: Optional[StrictInt]
     ashtakavarga_score_reduced: Optional[StrictInt] = None
     favorable_reason: Optional[StrictStr] = None
-    interpretation: StrictStr = Field(description="Reading that agrees with is_favorable_from_moon. Normally the classical text for this house from the Moon; when the bindus reverse the house rule it is favorable_reason, and the house text is in house_rule_interpretation.")
-    themes: List[StrictStr] = Field(description="Theme tags for the house from the Moon. Empty when the bindus reverse the house rule; the house tags are then only in house_rule_themes.")
+    interpretation: StrictStr = Field(description="The reading for this chart on this day: where the planet is and until when, the good side, the side that asks for care, or both (by transit_outlook), and one step to take. The line of the old texts for the house is in house_rule_interpretation.")
+    themes: List[StrictStr] = Field(description="The areas of life of this house from the Moon, in a few words.")
     quality: StrictStr = Field(description="Final verdict, 'favorable' or 'unfavorable'. Always matches is_favorable_from_moon, bindu override included.")
     quality_label: Optional[StrictStr] = None
     house_rule_quality: Optional[StrictStr] = None
     house_rule_quality_label: Optional[StrictStr] = None
     house_rule_interpretation: Optional[StrictStr] = None
-    house_rule_themes: Optional[List[StrictStr]] = Field(default=None, description="Theme tags for this house from the Moon alone.")
-    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "transit_sign", "transit_sign_id", "transit_sign_label", "transit_sign_index", "transit_degree", "transit_tropical_longitude", "transit_tropical_sign", "transit_tropical_sign_id", "transit_tropical_sign_label", "transit_tropical_sign_index", "is_retrograde", "nakshatra", "nakshatra_id", "nakshatra_label", "nakshatra_pada", "house_from_moon", "house_from_lagna", "is_favorable_from_moon", "is_favorable_from_lagna", "bindu_override", "vedha_active", "vedha_blocking_planet", "vedha_blocking_planet_id", "vedha_blocking_planet_label", "ashtakavarga_score", "ashtakavarga_score_reduced", "favorable_reason", "interpretation", "themes", "quality", "quality_label", "house_rule_quality", "house_rule_quality_label", "house_rule_interpretation", "house_rule_themes"]
+    house_rule_themes: Optional[List[StrictStr]] = Field(default=None, description="The same areas of life as in themes. Kept for existing callers.")
+    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "transit_sign", "transit_sign_id", "transit_sign_label", "transit_sign_index", "transit_degree", "transit_tropical_longitude", "transit_tropical_sign", "transit_tropical_sign_id", "transit_tropical_sign_label", "transit_tropical_sign_index", "is_retrograde", "nakshatra", "nakshatra_id", "nakshatra_label", "nakshatra_pada", "house_from_moon", "house_from_lagna", "is_favorable_from_moon", "is_favorable_from_lagna", "bindu_override", "sign_until", "sign_returns_on", "transit_outlook", "transit_outlook_label", "helped_by", "held_back_by", "vedha_active", "vedha_blocking_planet", "vedha_blocking_planet_id", "vedha_blocking_planet_label", "ashtakavarga_score", "ashtakavarga_score_reduced", "favorable_reason", "interpretation", "themes", "quality", "quality_label", "house_rule_quality", "house_rule_quality_label", "house_rule_interpretation", "house_rule_themes"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -173,6 +179,26 @@ class GocharTransitEntry(BaseModel):
         if self.nakshatra_pada is None and "nakshatra_pada" in self.model_fields_set:
             _dict['nakshatra_pada'] = None
 
+        # set to None if sign_until (nullable) is None
+        # and model_fields_set contains the field
+        if self.sign_until is None and "sign_until" in self.model_fields_set:
+            _dict['sign_until'] = None
+
+        # set to None if sign_returns_on (nullable) is None
+        # and model_fields_set contains the field
+        if self.sign_returns_on is None and "sign_returns_on" in self.model_fields_set:
+            _dict['sign_returns_on'] = None
+
+        # set to None if transit_outlook (nullable) is None
+        # and model_fields_set contains the field
+        if self.transit_outlook is None and "transit_outlook" in self.model_fields_set:
+            _dict['transit_outlook'] = None
+
+        # set to None if transit_outlook_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.transit_outlook_label is None and "transit_outlook_label" in self.model_fields_set:
+            _dict['transit_outlook_label'] = None
+
         # set to None if vedha_blocking_planet (nullable) is None
         # and model_fields_set contains the field
         if self.vedha_blocking_planet is None and "vedha_blocking_planet" in self.model_fields_set:
@@ -258,6 +284,12 @@ class GocharTransitEntry(BaseModel):
             "is_favorable_from_moon": obj.get("is_favorable_from_moon"),
             "is_favorable_from_lagna": obj.get("is_favorable_from_lagna"),
             "bindu_override": obj.get("bindu_override") if obj.get("bindu_override") is not None else False,
+            "sign_until": obj.get("sign_until"),
+            "sign_returns_on": obj.get("sign_returns_on"),
+            "transit_outlook": obj.get("transit_outlook"),
+            "transit_outlook_label": obj.get("transit_outlook_label"),
+            "helped_by": obj.get("helped_by"),
+            "held_back_by": obj.get("held_back_by"),
             "vedha_active": obj.get("vedha_active"),
             "vedha_blocking_planet": obj.get("vedha_blocking_planet"),
             "vedha_blocking_planet_id": obj.get("vedha_blocking_planet_id"),

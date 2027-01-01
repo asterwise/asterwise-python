@@ -20,7 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from asterwise.models.birth_input import BirthInput
+from asterwise.person import EitherPerson, person_from_dict
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class DashakootRequest(BaseModel):
     """
     DashakootRequest
     """ # noqa: E501
-    person1: BirthInput = Field(description="Groom (boy) birth details. In classical Vedic matchmaking, person1 is always the groom. Tara and Stree Deergha are computed from person2 (bride) nakshatra to person1 (groom).")
-    person2: BirthInput = Field(description="Bride (girl) birth details. In classical Vedic matchmaking, person2 is always the bride. Tara and Stree Deergha are computed from person2 (bride) nakshatra to person1 (groom).")
+    person1: EitherPerson = Field(description="Groom (boy) birth details. In classical Vedic matchmaking, person1 is always the groom. Tara and Stree Deergha are computed from person2 (bride) nakshatra to person1 (groom). Send birth details, or `nakshatra` and `nakshatra_pada` when the birth time is not known. The two people can be sent in different ways; birth details are used when both are given.")
+    person2: EitherPerson = Field(description="Bride (girl) birth details. In classical Vedic matchmaking, person2 is always the bride. Tara and Stree Deergha are computed from person2 (bride) nakshatra to person1 (groom). Send birth details, or `nakshatra` and `nakshatra_pada` when the birth time is not known. The two people can be sent in different ways; birth details are used when both are given.")
     __properties: ClassVar[List[str]] = ["person1", "person2"]
 
     model_config = ConfigDict(
@@ -90,8 +90,8 @@ class DashakootRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "person1": BirthInput.from_dict(obj["person1"]) if obj.get("person1") is not None else None,
-            "person2": BirthInput.from_dict(obj["person2"]) if obj.get("person2") is not None else None
+            "person1": person_from_dict(obj["person1"]) if obj.get("person1") is not None else None,
+            "person2": person_from_dict(obj["person2"]) if obj.get("person2") is not None else None
         })
         return _obj
 

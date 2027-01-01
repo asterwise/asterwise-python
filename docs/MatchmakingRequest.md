@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**person1** | [**BirthInput**](BirthInput.md) | First person&#39;s birth input profile. In classical Vedic matchmaking, person1 is the groom (boy). | 
-**person2** | [**BirthInput**](BirthInput.md) | Second person&#39;s birth input profile. In classical Vedic matchmaking, person2 is the bride (girl). | 
+**person1** | [**BirthInput**](BirthInput.md) or [**NakshatraPersonInput**](NakshatraPersonInput.md) | First person. In classical Vedic matchmaking, person1 is the groom (boy). Send birth details, or &#x60;nakshatra&#x60; and &#x60;nakshatra_pada&#x60; when the birth time is not known. The two people can be sent in different ways; birth details are used when both are given. | 
+**person2** | [**BirthInput**](BirthInput.md) or [**NakshatraPersonInput**](NakshatraPersonInput.md) | Second person. In classical Vedic matchmaking, person2 is the bride (girl). Send birth details, or &#x60;nakshatra&#x60; and &#x60;nakshatra_pada&#x60; when the birth time is not known. The two people can be sent in different ways; birth details are used when both are given. | 
 
 ## Example
 

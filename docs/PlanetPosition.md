@@ -13,6 +13,14 @@ Name | Type | Description | Notes
 **sign_label** | **str** |  | [optional] 
 **sign_num** | **int** | Zero-based zodiac sign index | 
 **degree** | **float** | Sidereal longitude in degrees | 
+**degree_in_sign** | **float** |  | [optional] 
+**sign_lord** | **str** |  | [optional] 
+**sign_lord_id** | **str** |  | [optional] 
+**sign_lord_label** | **str** |  | [optional] 
+**nakshatra_lord** | **str** |  | [optional] 
+**nakshatra_lord_id** | **str** |  | [optional] 
+**nakshatra_lord_label** | **str** |  | [optional] 
+**speed** | **float** |  | [optional] 
 **nakshatra** | **str** | Nakshatra name for planetary placement | 
 **nakshatra_id** | **str** |  | [optional] 
 **nakshatra_label** | **str** |  | [optional] 

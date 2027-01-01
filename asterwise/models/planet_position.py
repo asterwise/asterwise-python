@@ -37,6 +37,14 @@ class PlanetPosition(BaseModel):
     sign_label: Optional[StrictStr] = None
     sign_num: Annotated[int, Field(le=11, strict=True, ge=0)] = Field(description="Zero-based zodiac sign index")
     degree: Union[StrictFloat, StrictInt] = Field(description="Sidereal longitude in degrees")
+    degree_in_sign: Optional[Union[Annotated[float, Field(lt=30.0, strict=True, ge=0.0)], Annotated[int, Field(lt=30, strict=True, ge=0)]]] = None
+    sign_lord: Optional[StrictStr] = None
+    sign_lord_id: Optional[StrictStr] = None
+    sign_lord_label: Optional[StrictStr] = None
+    nakshatra_lord: Optional[StrictStr] = None
+    nakshatra_lord_id: Optional[StrictStr] = None
+    nakshatra_lord_label: Optional[StrictStr] = None
+    speed: Optional[Union[StrictFloat, StrictInt]] = None
     nakshatra: StrictStr = Field(description="Nakshatra name for planetary placement")
     nakshatra_id: Optional[StrictStr] = None
     nakshatra_label: Optional[StrictStr] = None
@@ -53,7 +61,7 @@ class PlanetPosition(BaseModel):
     tropical_sign_id: Optional[StrictStr] = None
     tropical_sign_label: Optional[StrictStr] = None
     tropical_sign_index: Optional[Annotated[int, Field(le=11, strict=True, ge=0)]] = None
-    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "sign", "sign_id", "sign_label", "sign_num", "degree", "nakshatra", "nakshatra_id", "nakshatra_label", "nakshatra_pada", "is_retrograde", "is_combust", "is_deep_combust", "house", "rasi_house", "bhava_chalit_house", "house_system_note", "tropical_longitude", "tropical_sign", "tropical_sign_id", "tropical_sign_label", "tropical_sign_index"]
+    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "sign", "sign_id", "sign_label", "sign_num", "degree", "degree_in_sign", "sign_lord", "sign_lord_id", "sign_lord_label", "nakshatra_lord", "nakshatra_lord_id", "nakshatra_lord_label", "speed", "nakshatra", "nakshatra_id", "nakshatra_label", "nakshatra_pada", "is_retrograde", "is_combust", "is_deep_combust", "house", "rasi_house", "bhava_chalit_house", "house_system_note", "tropical_longitude", "tropical_sign", "tropical_sign_id", "tropical_sign_label", "tropical_sign_index"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -113,6 +121,46 @@ class PlanetPosition(BaseModel):
         # and model_fields_set contains the field
         if self.sign_label is None and "sign_label" in self.model_fields_set:
             _dict['sign_label'] = None
+
+        # set to None if degree_in_sign (nullable) is None
+        # and model_fields_set contains the field
+        if self.degree_in_sign is None and "degree_in_sign" in self.model_fields_set:
+            _dict['degree_in_sign'] = None
+
+        # set to None if sign_lord (nullable) is None
+        # and model_fields_set contains the field
+        if self.sign_lord is None and "sign_lord" in self.model_fields_set:
+            _dict['sign_lord'] = None
+
+        # set to None if sign_lord_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.sign_lord_id is None and "sign_lord_id" in self.model_fields_set:
+            _dict['sign_lord_id'] = None
+
+        # set to None if sign_lord_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.sign_lord_label is None and "sign_lord_label" in self.model_fields_set:
+            _dict['sign_lord_label'] = None
+
+        # set to None if nakshatra_lord (nullable) is None
+        # and model_fields_set contains the field
+        if self.nakshatra_lord is None and "nakshatra_lord" in self.model_fields_set:
+            _dict['nakshatra_lord'] = None
+
+        # set to None if nakshatra_lord_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.nakshatra_lord_id is None and "nakshatra_lord_id" in self.model_fields_set:
+            _dict['nakshatra_lord_id'] = None
+
+        # set to None if nakshatra_lord_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.nakshatra_lord_label is None and "nakshatra_lord_label" in self.model_fields_set:
+            _dict['nakshatra_lord_label'] = None
+
+        # set to None if speed (nullable) is None
+        # and model_fields_set contains the field
+        if self.speed is None and "speed" in self.model_fields_set:
+            _dict['speed'] = None
 
         # set to None if nakshatra_id (nullable) is None
         # and model_fields_set contains the field
@@ -184,6 +232,14 @@ class PlanetPosition(BaseModel):
             "sign_label": obj.get("sign_label"),
             "sign_num": obj.get("sign_num"),
             "degree": obj.get("degree"),
+            "degree_in_sign": obj.get("degree_in_sign"),
+            "sign_lord": obj.get("sign_lord"),
+            "sign_lord_id": obj.get("sign_lord_id"),
+            "sign_lord_label": obj.get("sign_lord_label"),
+            "nakshatra_lord": obj.get("nakshatra_lord"),
+            "nakshatra_lord_id": obj.get("nakshatra_lord_id"),
+            "nakshatra_lord_label": obj.get("nakshatra_lord_label"),
+            "speed": obj.get("speed"),
             "nakshatra": obj.get("nakshatra"),
             "nakshatra_id": obj.get("nakshatra_id"),
             "nakshatra_label": obj.get("nakshatra_label"),

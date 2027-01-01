@@ -61,7 +61,7 @@ class UtilitiesApi:
     ) -> ApiResponseGeocodeResponse:
         """Geocode a Place to Coordinates and Timezone
 
-        Resolve a city or place name to coordinates and timezone.  Returns up to `limit` matches (default 5, at most 10). When a query is ambiguous (e.g. 'Fatehabad' exists in multiple states), multiple results are returned so the developer can present a disambiguation UI or use the first result. Repeat matches for one place (same city, state and country within 5 km) are listed once.  Examples: ?q=Mumbai, ?q=Rome Italy, ?q=New York USA, ?q=London UK  Pass state/country for precise results: ?q=Fatehabad,Haryana or ?q=Fatehabad&country=in
+        Resolve a city or place name to coordinates and timezone.  Returns up to `limit` matches (default 5, at most 10). When a query is ambiguous (e.g. 'Fatehabad' exists in multiple states), multiple results are returned so the developer can present a disambiguation UI or use the first result. Repeat matches for one place (same city, state and country within 5 km) are listed once.  Examples: ?q=Mumbai, ?q=Rome Italy, ?q=New York USA, ?q=London UK  Pass state/country for precise results: ?q=Fatehabad,Haryana or ?q=Fatehabad&country=in  A district or county, or a small state or country, is answered with its main town, and the tip says so. A large state or country (\"Texas\", \"India\") is not one place: the answer is city_not_found, with a city to try as an example.
 
         :param q: City or location name. Use comma for disambiguation: 'Fatehabad,Haryana' (required)
         :type q: str
@@ -145,7 +145,7 @@ class UtilitiesApi:
     ) -> ApiResponse[ApiResponseGeocodeResponse]:
         """Geocode a Place to Coordinates and Timezone
 
-        Resolve a city or place name to coordinates and timezone.  Returns up to `limit` matches (default 5, at most 10). When a query is ambiguous (e.g. 'Fatehabad' exists in multiple states), multiple results are returned so the developer can present a disambiguation UI or use the first result. Repeat matches for one place (same city, state and country within 5 km) are listed once.  Examples: ?q=Mumbai, ?q=Rome Italy, ?q=New York USA, ?q=London UK  Pass state/country for precise results: ?q=Fatehabad,Haryana or ?q=Fatehabad&country=in
+        Resolve a city or place name to coordinates and timezone.  Returns up to `limit` matches (default 5, at most 10). When a query is ambiguous (e.g. 'Fatehabad' exists in multiple states), multiple results are returned so the developer can present a disambiguation UI or use the first result. Repeat matches for one place (same city, state and country within 5 km) are listed once.  Examples: ?q=Mumbai, ?q=Rome Italy, ?q=New York USA, ?q=London UK  Pass state/country for precise results: ?q=Fatehabad,Haryana or ?q=Fatehabad&country=in  A district or county, or a small state or country, is answered with its main town, and the tip says so. A large state or country (\"Texas\", \"India\") is not one place: the answer is city_not_found, with a city to try as an example.
 
         :param q: City or location name. Use comma for disambiguation: 'Fatehabad,Haryana' (required)
         :type q: str
@@ -229,7 +229,7 @@ class UtilitiesApi:
     ) -> RESTResponseType:
         """Geocode a Place to Coordinates and Timezone
 
-        Resolve a city or place name to coordinates and timezone.  Returns up to `limit` matches (default 5, at most 10). When a query is ambiguous (e.g. 'Fatehabad' exists in multiple states), multiple results are returned so the developer can present a disambiguation UI or use the first result. Repeat matches for one place (same city, state and country within 5 km) are listed once.  Examples: ?q=Mumbai, ?q=Rome Italy, ?q=New York USA, ?q=London UK  Pass state/country for precise results: ?q=Fatehabad,Haryana or ?q=Fatehabad&country=in
+        Resolve a city or place name to coordinates and timezone.  Returns up to `limit` matches (default 5, at most 10). When a query is ambiguous (e.g. 'Fatehabad' exists in multiple states), multiple results are returned so the developer can present a disambiguation UI or use the first result. Repeat matches for one place (same city, state and country within 5 km) are listed once.  Examples: ?q=Mumbai, ?q=Rome Italy, ?q=New York USA, ?q=London UK  Pass state/country for precise results: ?q=Fatehabad,Haryana or ?q=Fatehabad&country=in  A district or county, or a small state or country, is answered with its main town, and the tip says so. A large state or country (\"Texas\", \"India\") is not one place: the answer is city_not_found, with a city to try as an example.
 
         :param q: City or location name. Use comma for disambiguation: 'Fatehabad,Haryana' (required)
         :type q: str

@@ -30,7 +30,7 @@ class HoroscopeLandmarkDate(BaseModel):
     """ # noqa: E501
     var_date: StrictStr = Field(description="Landmark date (YYYY-MM-DD)", alias="date")
     event: StrictStr
-    tone: StrictStr = Field(description="Either favorable or challenging")
+    tone: StrictStr = Field(description="favorable, mixed or challenging")
     __properties: ClassVar[List[str]] = ["date", "event", "tone"]
 
     model_config = ConfigDict(

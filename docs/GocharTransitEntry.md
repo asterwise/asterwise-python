@@ -27,22 +27,28 @@ Name | Type | Description | Notes
 **house_from_lagna** | **int** |  | 
 **is_favorable_from_moon** | **bool** |  | 
 **is_favorable_from_lagna** | **bool** |  | 
-**bindu_override** | **bool** | True when the bindus in ashtakavarga_score decided is_favorable_from_moon and is_favorable_from_lagna (5 or more: favourable; 3 or fewer: unfavourable) instead of the house from the Moon or Lagna (Phaladeepika 26.41: more bindus give good results even in the 6th, 8th or 12th; 23.11: 0-3 bindus give death, loss, expense, fear). False when the score is 4 or unavailable and the house rule stands. | [optional] [default to False]
-**vedha_active** | **bool** |  | 
+**bindu_override** | **bool** | True when the bindus in ashtakavarga_score decided is_favorable_from_moon and is_favorable_from_lagna (5 or more: favorable; 3 or fewer: unfavorable) instead of the house from the Moon or Lagna. By the old rule many bindus give good results even in the 6th, 8th or 12th house, and few hold them back even in a good one. False when the score is 4 or unavailable and the house rule stands. | [optional] [default to False]
+**sign_until** | **str** |  | [optional] 
+**sign_returns_on** | **str** |  | [optional] 
+**transit_outlook** | **str** |  | [optional] 
+**transit_outlook_label** | **str** |  | [optional] 
+**helped_by** | **List[str]** | The facts that speak for this transit, the weightiest first. Can be empty. | [optional] 
+**held_back_by** | **List[str]** | The facts that speak against this transit, the weightiest first. Can be empty. | [optional] 
+**vedha_active** | **bool** | True when another planet stands in the obstructing (vedha) house. Vedha takes away from a good result, so it is looked for only while quality is favorable. | 
 **vedha_blocking_planet** | **str** |  | 
 **vedha_blocking_planet_id** | **str** |  | [optional] 
 **vedha_blocking_planet_label** | **str** |  | [optional] 
 **ashtakavarga_score** | **int** |  | 
 **ashtakavarga_score_reduced** | **int** |  | [optional] 
 **favorable_reason** | **str** |  | [optional] 
-**interpretation** | **str** | Reading that agrees with is_favorable_from_moon. Normally the classical text for this house from the Moon; when the bindus reverse the house rule it is favorable_reason, and the house text is in house_rule_interpretation. | 
-**themes** | **List[str]** | Theme tags for the house from the Moon. Empty when the bindus reverse the house rule; the house tags are then only in house_rule_themes. | 
+**interpretation** | **str** | The reading for this chart on this day: where the planet is and until when, the good side, the side that asks for care, or both (by transit_outlook), and one step to take. The line of the old texts for the house is in house_rule_interpretation. | 
+**themes** | **List[str]** | The areas of life of this house from the Moon, in a few words. | 
 **quality** | **str** | Final verdict, &#39;favorable&#39; or &#39;unfavorable&#39;. Always matches is_favorable_from_moon, bindu override included. | 
 **quality_label** | **str** |  | [optional] 
 **house_rule_quality** | **str** |  | [optional] 
 **house_rule_quality_label** | **str** |  | [optional] 
 **house_rule_interpretation** | **str** |  | [optional] 
-**house_rule_themes** | **List[str]** | Theme tags for this house from the Moon alone. | [optional] 
+**house_rule_themes** | **List[str]** | The same areas of life as in themes. Kept for existing callers. | [optional] 
 
 ## Example
 

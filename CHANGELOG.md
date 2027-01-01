@@ -1,5 +1,44 @@
 # CHANGELOG
 
+## 0.24.0 — 2027-01-01
+
+Generated from the API as deployed on 2027-01-01. Everything new is
+optional, so existing code keeps working.
+
+### Added
+
+- **Kundli matching without a birth time.** `MatchmakingRequest`,
+  `DashakootRequest`, `PortuthamRequest` and `ThirumanaPoruthamRequest` take
+  each person as `BirthInput` or as the new `NakshatraPersonInput`, which has
+  `nakshatra` (id, name or number) and `nakshatra_pada`. The two can be mixed
+  in one request.
+  `MatchmakingResponse` has `total_score_max`, sent when the exact degree of
+  the Moon can add points.
+- **Planet details in the birth chart.** `PlanetPosition` has
+  `degree_in_sign`, `sign_lord`, `nakshatra_lord` and `speed`.
+  `NatalResponse` has the same details for the ascendant (`ascendant_*`) and
+  `interpretation_note`.
+- **Dasha readings.** `DashaPeriod` has `outlook` and `outlook_label`.
+- **Transit readings.** `GocharTransitEntry` has `transit_outlook`,
+  `helped_by`, `held_back_by`, `sign_until` and `sign_returns_on`.
+  `GocharSummary` has `overview`.
+- **The place a chart used.** Answers have `places_used`, with the new
+  models `PlaceUsed` and `OtherPlace`. It is filled when the request names a
+  place in `location`.
+
+### Changed
+
+- Field descriptions follow the texts of the API.
+- `person1` and `person2` of the four matching requests are typed as
+  `BirthInput` or `NakshatraPersonInput`, so a type checker can ask which one
+  it is before you read a field. The charts of `DivisionalResponse` are typed
+  as optional for the same reason.
+
+### Fixed
+
+- `divisional_charts` with one `chart_type` returns that chart. The other fields
+  of `DivisionalResponse` are then `None`.
+
 ## 0.23.0 — 2026-12-19
 
 Generated from the API as deployed on 2026-12-19. Everything new is

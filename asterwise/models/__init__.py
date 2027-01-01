@@ -340,6 +340,7 @@ from asterwise.models.my_usage_response import MyUsageResponse
 from asterwise.models.nakshatra import Nakshatra
 from asterwise.models.nakshatra_activities import NakshatraActivities
 from asterwise.models.nakshatra_data import NakshatraData
+from asterwise.models.nakshatra_person_input import NakshatraPersonInput
 from asterwise.models.nakshatra_prediction_request import NakshatraPredictionRequest
 from asterwise.models.nakshatra_prediction_response import NakshatraPredictionResponse
 from asterwise.models.nakshatra_profile_response import NakshatraProfileResponse
@@ -360,6 +361,7 @@ from asterwise.models.number import Number
 from asterwise.models.number_meaning_response import NumberMeaningResponse
 from asterwise.models.numerology_profile_response import NumerologyProfileResponse
 from asterwise.models.numerology_request import NumerologyRequest
+from asterwise.models.other_place import OtherPlace
 from asterwise.models.panchanga_calendar_post_body import PanchangaCalendarPostBody
 from asterwise.models.panchanga_calendar_response import PanchangaCalendarResponse
 from asterwise.models.panchanga_ext_request import PanchangaExtRequest
@@ -380,6 +382,7 @@ from asterwise.models.pitru_dosha_request import PitruDoshaRequest
 from asterwise.models.pitru_dosha_response import PitruDoshaResponse
 from asterwise.models.pitru_ninth_lord_analysis import PitruNinthLordAnalysis
 from asterwise.models.pitru_sun_analysis import PitruSunAnalysis
+from asterwise.models.place_used import PlaceUsed
 from asterwise.models.planet_nature_all_response import PlanetNatureAllResponse
 from asterwise.models.planet_nature_entry import PlanetNatureEntry
 from asterwise.models.planet_nature_single_response import PlanetNatureSingleResponse

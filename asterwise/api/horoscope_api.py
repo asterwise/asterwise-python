@@ -56,7 +56,7 @@ class HoroscopeApi:
     ) -> ApiResponseHoroscopeData:
         """Daily horoscope
 
-        Returns today's pre-generated daily horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI. Returns 404 if today's horoscope has not been generated yet.
+        Returns today's pre-generated daily horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI. If today's horoscope is not ready yet (for example just after midnight IST), the answer is yesterday's; `period_key` says which day it covers. Returns 404 only when neither day has been generated.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -132,7 +132,7 @@ class HoroscopeApi:
     ) -> ApiResponse[ApiResponseHoroscopeData]:
         """Daily horoscope
 
-        Returns today's pre-generated daily horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI. Returns 404 if today's horoscope has not been generated yet.
+        Returns today's pre-generated daily horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI. If today's horoscope is not ready yet (for example just after midnight IST), the answer is yesterday's; `period_key` says which day it covers. Returns 404 only when neither day has been generated.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -208,7 +208,7 @@ class HoroscopeApi:
     ) -> RESTResponseType:
         """Daily horoscope
 
-        Returns today's pre-generated daily horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI. Returns 404 if today's horoscope has not been generated yet.
+        Returns today's pre-generated daily horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI. If today's horoscope is not ready yet (for example just after midnight IST), the answer is yesterday's; `period_key` says which day it covers. Returns 404 only when neither day has been generated.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -344,7 +344,7 @@ class HoroscopeApi:
     ) -> ApiResponseHoroscopeData:
         """Monthly horoscope
 
-        Returns this month's pre-generated monthly horoscope for the given Moon sign.
+        Returns this month's pre-generated monthly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -420,7 +420,7 @@ class HoroscopeApi:
     ) -> ApiResponse[ApiResponseHoroscopeData]:
         """Monthly horoscope
 
-        Returns this month's pre-generated monthly horoscope for the given Moon sign.
+        Returns this month's pre-generated monthly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -496,7 +496,7 @@ class HoroscopeApi:
     ) -> RESTResponseType:
         """Monthly horoscope
 
-        Returns this month's pre-generated monthly horoscope for the given Moon sign.
+        Returns this month's pre-generated monthly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -632,7 +632,7 @@ class HoroscopeApi:
     ) -> ApiResponseHoroscopeData:
         """Weekly horoscope
 
-        Returns this week's pre-generated weekly horoscope for the given Moon sign.
+        Returns this week's pre-generated weekly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -708,7 +708,7 @@ class HoroscopeApi:
     ) -> ApiResponse[ApiResponseHoroscopeData]:
         """Weekly horoscope
 
-        Returns this week's pre-generated weekly horoscope for the given Moon sign.
+        Returns this week's pre-generated weekly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -784,7 +784,7 @@ class HoroscopeApi:
     ) -> RESTResponseType:
         """Weekly horoscope
 
-        Returns this week's pre-generated weekly horoscope for the given Moon sign.
+        Returns this week's pre-generated weekly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -920,7 +920,7 @@ class HoroscopeApi:
     ) -> ApiResponseHoroscopeData:
         """Yearly horoscope
 
-        Returns this year's pre-generated yearly horoscope for the given Moon sign.
+        Returns this year's pre-generated yearly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -996,7 +996,7 @@ class HoroscopeApi:
     ) -> ApiResponse[ApiResponseHoroscopeData]:
         """Yearly horoscope
 
-        Returns this year's pre-generated yearly horoscope for the given Moon sign.
+        Returns this year's pre-generated yearly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
         :param moon_sign: (required)
         :type moon_sign: str
@@ -1072,7 +1072,7 @@ class HoroscopeApi:
     ) -> RESTResponseType:
         """Yearly horoscope
 
-        Returns this year's pre-generated yearly horoscope for the given Moon sign.
+        Returns this year's pre-generated yearly horoscope for the given Moon sign. Content is computed from Vedic transit data and generated using AI.
 
         :param moon_sign: (required)
         :type moon_sign: str

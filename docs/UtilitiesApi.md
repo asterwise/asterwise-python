@@ -26,6 +26,10 @@ Examples: ?q=Mumbai, ?q=Rome Italy, ?q=New York USA, ?q=London UK
 Pass state/country for precise results:
 ?q=Fatehabad,Haryana or ?q=Fatehabad&country=in
 
+A district or county, or a small state or country, is answered with its main town, and
+the tip says so. A large state or country ("Texas", "India") is not one place: the answer
+is city_not_found, with a city to try as an example.
+
 ### Example
 
 * Bearer (API Key) Authentication (BearerAuth):

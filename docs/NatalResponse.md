@@ -12,11 +12,23 @@ Name | Type | Description | Notes
 **ascendant_sign** | **str** | Ascendant sign name | 
 **ascendant_sign_id** | **str** |  | [optional] 
 **ascendant_sign_label** | **str** |  | [optional] 
+**ascendant_degree_in_sign** | **float** |  | [optional] 
+**ascendant_sign_lord** | **str** |  | [optional] 
+**ascendant_sign_lord_id** | **str** |  | [optional] 
+**ascendant_sign_lord_label** | **str** |  | [optional] 
+**ascendant_nakshatra** | **str** |  | [optional] 
+**ascendant_nakshatra_id** | **str** |  | [optional] 
+**ascendant_nakshatra_label** | **str** |  | [optional] 
+**ascendant_nakshatra_pada** | **int** |  | [optional] 
+**ascendant_nakshatra_lord** | **str** |  | [optional] 
+**ascendant_nakshatra_lord_id** | **str** |  | [optional] 
+**ascendant_nakshatra_lord_label** | **str** |  | [optional] 
 **ayanamsa_value** | **float** | Numerical ayanamsa value used in calculations | 
 **ayanamsa_used** | **str** | Ayanamsa mode used for the chart | 
 **birth_moment** | [**BirthMoment**](BirthMoment.md) |  | [optional] 
 **birth_time_provided** | **bool** | Whether a precise birth time was provided. False when birth time was not supplied or treated as unknown — calculations using this field will have lagna-dependent accuracy limits. | [optional] [default to True]
 **interpretation** | **List[Dict[str, object]]** |  | [optional] 
+**interpretation_note** | **str** |  | [optional] 
 **ascendant_sign_interpretation** | **Dict[str, object]** |  | [optional] 
 **moon_sign** | **str** |  | [optional] 
 **moon_sign_id** | **str** |  | [optional] 

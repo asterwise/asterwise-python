@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **total_score** | **float** | Overall Guna Milan score out of 36 | 
+**total_score_max** | **float** |  | [optional] 
 **breakdown** | **Dict[str, float]** |  | [optional] 
 **kootas** | **Dict[str, Optional[float]]** | Per-koota score, keyed by fixed id: varna, vashya, tara, yoni, graha_maitri, gana, bhakoot, nadi. doshas.bhakoot_dosha_type_id is the fixed id of doshas.bhakoot_dosha_type when that is present. | [optional] 
 **compatibility_level** | **str** | Verdict on the published Ashtakoota bands: Excellent, Very Good, Ordinary or Not Recommended. Nadi 0 is never recommended; Bhakoot 0 is never Excellent. | 

@@ -89,6 +89,7 @@ prepare_sdk_spec() {
     curl -sf -H "User-Agent: asterwise-sdk-gen/1.0" "${SPEC_URL}" -o "${raw}"
     python3 - "${raw}" "${dest}" <<'PY'
 import json
+import re
 import sys
 
 raw_path, dest_path = sys.argv[1], sys.argv[2]
@@ -101,6 +102,36 @@ for methods in spec.get("paths", {}).values():
         if isinstance(op, dict) and "tags" in op and "KP" in op["tags"]:
             op["tags"] = ["Kp" if t == "KP" else t for t in op["tags"]]
             patched += 1
+
+# A matching request takes each person as birth details or as a nakshatra and
+# pada. The generator wraps such a choice in a new class (Person11, Person21),
+# and then BirthInput objects are refused: existing code would break. So it is
+# generated as BirthInput, and accept_either_person adds the second way.
+either = {"#/components/schemas/BirthInput", "#/components/schemas/NakshatraPersonInput"}
+people = 0
+for schema in spec["components"]["schemas"].values():
+    for prop in schema.get("properties", {}).values():
+        if {option.get("$ref") for option in prop.get("anyOf", [])} == either:
+            del prop["anyOf"]
+            prop["allOf"] = [{"$ref": "#/components/schemas/BirthInput"}]
+            people += 1
+if "NakshatraPersonInput" in spec["components"]["schemas"]:
+    nakshatra = spec["components"]["schemas"]["NakshatraPersonInput"]["properties"]["nakshatra"]
+    nakshatra.pop("anyOf")
+    nakshatra["type"] = "string"
+if people != 8:
+    raise SystemExit(f"ERR: {people} fields take birth details or a nakshatra, expected 8 (two people in four requests)")
+
+# Asked for one chart_type, the API answers with that chart and null for the rest.
+charts = [p for name, p in spec["components"]["schemas"]["DivisionalResponse"]["properties"].items() if re.fullmatch(r"D\d+", name)]
+if len(charts) != 16:
+    raise SystemExit(f"ERR: {len(charts)} divisional charts, expected 16")
+for chart in charts:
+    if "anyOf" not in chart:
+        about = {k: chart.pop(k) for k in ("title", "description") if k in chart}
+        kept = dict(chart)
+        chart.clear()
+        chart.update(about, anyOf=[kept, {"type": "null"}])
 
 with open(dest_path, "w", encoding="utf-8") as f:
     json.dump(spec, f)
@@ -155,6 +186,77 @@ if "from asterwise.usage_api import" not in text:
 PY2
 }
 
+# The second way to send a person (see prepare_sdk_spec): the type and the rule
+# which way a dict is are hand-written in asterwise/person.py.
+accept_either_person() {
+    python3 - "${REPO_ROOT}/asterwise/models" <<'PY3'
+import re
+import sys
+from pathlib import Path
+
+models = Path(sys.argv[1])
+
+
+def change(text, pattern, new, count):
+    text, found = re.subn(pattern, new, text)
+    if found != count:
+        raise SystemExit(f"ERR: {pattern!r} found {found} times, expected {count}")
+    return text
+
+
+text_of = {path: path.read_text(encoding="utf-8") for path in models.glob("*_request.py")}
+requests = [path for path, text in text_of.items() if re.search(r"(?m)^    person1: BirthInput = Field\(.*`nakshatra_pada`", text)]
+if len(requests) != 4:
+    raise SystemExit(f"ERR: expected 4 matching requests, found {sorted(p.stem for p in requests)}")
+for path in requests:
+    text = text_of[path]
+    text = change(
+        text,
+        r"(?m)^    (person[12]): BirthInput = Field\(",
+        r"    \1: EitherPerson = Field(",
+        2,
+    )
+    text = change(
+        text,
+        r"BirthInput\.from_dict\(obj\[\"(person[12])\"\]\)",
+        r'person_from_dict(obj["\1"])',
+        2,
+    )
+    text = change(
+        text,
+        r"(?m)^from asterwise\.models\.birth_input import BirthInput$",
+        "from asterwise.person import EitherPerson, person_from_dict",
+        1,
+    )
+    path.write_text(text, encoding="utf-8")
+
+    name = re.search(r"(?m)^class (\w+)\(", text)[1]
+    page = models.parent.parent / "docs" / f"{name}.md"
+    page.write_text(
+        change(
+            page.read_text(encoding="utf-8"),
+            r"(?m)^(\*\*person[12]\*\* \| \[\*\*BirthInput\*\*\]\(BirthInput\.md\))",
+            r"\1 or [**NakshatraPersonInput**](NakshatraPersonInput.md)",
+            2,
+        ),
+        encoding="utf-8",
+    )
+
+path = models / "nakshatra_person_input.py"
+text = path.read_text(encoding="utf-8")
+text = change(text, r"(?m)^    nakshatra: StrictStr = ", "    nakshatra: Union[StrictInt, StrictStr] = ", 1)
+text = change(text, r"(?m)^from typing import Optional, Set$", "from typing import Optional, Set, Union", 1)
+text = change(text, r"(?m)^(from pydantic import .*)\bStrictStr$", r"\1StrictInt, StrictStr", 1)
+path.write_text(text, encoding="utf-8")
+page = models.parent.parent / "docs" / "NakshatraPersonInput.md"
+page.write_text(
+    change(page.read_text(encoding="utf-8"), r"(?m)^(\*\*nakshatra\*\* \| )\*\*str\*\*", r"\1**int** or **str**", 1),
+    encoding="utf-8",
+)
+print("==> Matching requests take a person as birth details or as a nakshatra")
+PY3
+}
+
 # Optional dry-run mode
 if [[ "${1:-}" == "--check" ]]; then
     echo "==> Dry-run mode: regenerating to /tmp/asterwise-py-check and diffing"
@@ -176,6 +278,7 @@ fi
 echo "==> Regenerating in place..."
 run_generator .
 export_usage_api
+accept_either_person
 
 echo ""
 echo "==> Regeneration complete."

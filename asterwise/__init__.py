@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.23.0"
+__version__ = "0.24.0"
 
 # Define package exports
 __all__ = [
@@ -370,6 +370,7 @@ __all__ = [
     "Nakshatra",
     "NakshatraActivities",
     "NakshatraData",
+    "NakshatraPersonInput",
     "NakshatraPredictionRequest",
     "NakshatraPredictionResponse",
     "NakshatraProfileResponse",
@@ -390,6 +391,7 @@ __all__ = [
     "NumberMeaningResponse",
     "NumerologyProfileResponse",
     "NumerologyRequest",
+    "OtherPlace",
     "PanchangaCalendarPostBody",
     "PanchangaCalendarResponse",
     "PanchangaExtRequest",
@@ -410,6 +412,7 @@ __all__ = [
     "PitruDoshaResponse",
     "PitruNinthLordAnalysis",
     "PitruSunAnalysis",
+    "PlaceUsed",
     "PlanetNatureAllResponse",
     "PlanetNatureEntry",
     "PlanetNatureSingleResponse",
@@ -914,6 +917,7 @@ from asterwise.models.my_usage_response import MyUsageResponse as MyUsageRespons
 from asterwise.models.nakshatra import Nakshatra as Nakshatra
 from asterwise.models.nakshatra_activities import NakshatraActivities as NakshatraActivities
 from asterwise.models.nakshatra_data import NakshatraData as NakshatraData
+from asterwise.models.nakshatra_person_input import NakshatraPersonInput as NakshatraPersonInput
 from asterwise.models.nakshatra_prediction_request import NakshatraPredictionRequest as NakshatraPredictionRequest
 from asterwise.models.nakshatra_prediction_response import NakshatraPredictionResponse as NakshatraPredictionResponse
 from asterwise.models.nakshatra_profile_response import NakshatraProfileResponse as NakshatraProfileResponse
@@ -934,6 +938,7 @@ from asterwise.models.number import Number as Number
 from asterwise.models.number_meaning_response import NumberMeaningResponse as NumberMeaningResponse
 from asterwise.models.numerology_profile_response import NumerologyProfileResponse as NumerologyProfileResponse
 from asterwise.models.numerology_request import NumerologyRequest as NumerologyRequest
+from asterwise.models.other_place import OtherPlace as OtherPlace
 from asterwise.models.panchanga_calendar_post_body import PanchangaCalendarPostBody as PanchangaCalendarPostBody
 from asterwise.models.panchanga_calendar_response import PanchangaCalendarResponse as PanchangaCalendarResponse
 from asterwise.models.panchanga_ext_request import PanchangaExtRequest as PanchangaExtRequest
@@ -954,6 +959,7 @@ from asterwise.models.pitru_dosha_request import PitruDoshaRequest as PitruDosha
 from asterwise.models.pitru_dosha_response import PitruDoshaResponse as PitruDoshaResponse
 from asterwise.models.pitru_ninth_lord_analysis import PitruNinthLordAnalysis as PitruNinthLordAnalysis
 from asterwise.models.pitru_sun_analysis import PitruSunAnalysis as PitruSunAnalysis
+from asterwise.models.place_used import PlaceUsed as PlaceUsed
 from asterwise.models.planet_nature_all_response import PlanetNatureAllResponse as PlanetNatureAllResponse
 from asterwise.models.planet_nature_entry import PlanetNatureEntry as PlanetNatureEntry
 from asterwise.models.planet_nature_single_response import PlanetNatureSingleResponse as PlanetNatureSingleResponse

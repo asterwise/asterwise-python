@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**person1** | [**BirthInput**](BirthInput.md) | Groom (boy) birth details. In classical Vedic matchmaking, person1 is always the groom. Tara and Stree Deergha are computed from person2 (bride) nakshatra to person1 (groom). | 
-**person2** | [**BirthInput**](BirthInput.md) | Bride (girl) birth details. In classical Vedic matchmaking, person2 is always the bride. Tara and Stree Deergha are computed from person2 (bride) nakshatra to person1 (groom). | 
+**person1** | [**BirthInput**](BirthInput.md) or [**NakshatraPersonInput**](NakshatraPersonInput.md) | Groom (boy) birth details. In classical Vedic matchmaking, person1 is always the groom. Tara and Stree Deergha are computed from person2 (bride) nakshatra to person1 (groom). Send birth details, or &#x60;nakshatra&#x60; and &#x60;nakshatra_pada&#x60; when the birth time is not known. The two people can be sent in different ways; birth details are used when both are given. | 
+**person2** | [**BirthInput**](BirthInput.md) or [**NakshatraPersonInput**](NakshatraPersonInput.md) | Bride (girl) birth details. In classical Vedic matchmaking, person2 is always the bride. Tara and Stree Deergha are computed from person2 (bride) nakshatra to person1 (groom). Send birth details, or &#x60;nakshatra&#x60; and &#x60;nakshatra_pada&#x60; when the birth time is not known. The two people can be sent in different ways; birth details are used when both are given. | 
 
 ## Example
 

@@ -1323,7 +1323,7 @@ class AstrologyApi:
     ) -> ApiResponseDashaEndpointResponse:
         """Vimshottari Dasha
 
-        Calculate the complete Vimshottari Dasha timeline for a birth chart. Returns Mahadasha, Antardasha, Pratyantar, Sookshma, and Prana periods up to 5 levels deep, with start and end dates for each. The starting planet is determined by the Moon's nakshatra at birth (Janma Nakshatra). The first Mahadasha row starts at birth and lasts the balance; its sub-periods are the remaining tail of the full Mahadasha, which began before birth, so the period running at birth is usually not the Mahadasha lord's own. That row also gives dasha_start_date and balance_years. Dates are DD/MM/YYYY. Send from_date and/or to_date (YYYY-MM-DD, UTC) to get only the periods running in that range, at every level: a five-level timeline is over 20 MB, one year of it is about 100 KB. Levels 4 and 5 count as 3 and 10 calls toward the per-minute limit; with both dates set no more than 10 years apart they count as 1. Interpretation text accompanies the currently active Mahadasha and Antardasha.
+        Calculate the Vimshottari Dasha timeline for a birth chart, up to five levels deep (Mahadasha to Prana; two by default), with start and end dates. Returns Mahadasha, Antardasha, Pratyantar, Sookshma, and Prana periods up to 5 levels deep, with start and end dates for each. The starting planet is determined by the Moon's nakshatra at birth (Janma Nakshatra). The first Mahadasha row starts at birth and lasts the balance; its sub-periods are the remaining tail of the full Mahadasha, which began before birth, so the period running at birth is usually not the Mahadasha lord's own. That row also gives dasha_start_date and balance_years. Dates are DD/MM/YYYY. Send from_date and/or to_date (YYYY-MM-DD, UTC) to get only the periods running in that range, at every level: a five-level timeline is over 20 MB, one year of it about 60 to 200 KB. Levels 4 and 5 count as 3 and 10 calls toward the per-minute limit; with both dates set no more than 10 years apart they count as 1. Every Mahadasha and Antardasha has a short text and an outlook (good, mixed or slow) read from this birth chart. The interpretation adds, for today's Mahadasha and Antardasha, the facts of the chart behind the outlook, advice and which part of the period is the easier one. Without a birth time there is no outlook.
 
         :param dasha_request: (required)
         :type dasha_request: DashaRequest
@@ -1399,7 +1399,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponseDashaEndpointResponse]:
         """Vimshottari Dasha
 
-        Calculate the complete Vimshottari Dasha timeline for a birth chart. Returns Mahadasha, Antardasha, Pratyantar, Sookshma, and Prana periods up to 5 levels deep, with start and end dates for each. The starting planet is determined by the Moon's nakshatra at birth (Janma Nakshatra). The first Mahadasha row starts at birth and lasts the balance; its sub-periods are the remaining tail of the full Mahadasha, which began before birth, so the period running at birth is usually not the Mahadasha lord's own. That row also gives dasha_start_date and balance_years. Dates are DD/MM/YYYY. Send from_date and/or to_date (YYYY-MM-DD, UTC) to get only the periods running in that range, at every level: a five-level timeline is over 20 MB, one year of it is about 100 KB. Levels 4 and 5 count as 3 and 10 calls toward the per-minute limit; with both dates set no more than 10 years apart they count as 1. Interpretation text accompanies the currently active Mahadasha and Antardasha.
+        Calculate the Vimshottari Dasha timeline for a birth chart, up to five levels deep (Mahadasha to Prana; two by default), with start and end dates. Returns Mahadasha, Antardasha, Pratyantar, Sookshma, and Prana periods up to 5 levels deep, with start and end dates for each. The starting planet is determined by the Moon's nakshatra at birth (Janma Nakshatra). The first Mahadasha row starts at birth and lasts the balance; its sub-periods are the remaining tail of the full Mahadasha, which began before birth, so the period running at birth is usually not the Mahadasha lord's own. That row also gives dasha_start_date and balance_years. Dates are DD/MM/YYYY. Send from_date and/or to_date (YYYY-MM-DD, UTC) to get only the periods running in that range, at every level: a five-level timeline is over 20 MB, one year of it about 60 to 200 KB. Levels 4 and 5 count as 3 and 10 calls toward the per-minute limit; with both dates set no more than 10 years apart they count as 1. Every Mahadasha and Antardasha has a short text and an outlook (good, mixed or slow) read from this birth chart. The interpretation adds, for today's Mahadasha and Antardasha, the facts of the chart behind the outlook, advice and which part of the period is the easier one. Without a birth time there is no outlook.
 
         :param dasha_request: (required)
         :type dasha_request: DashaRequest
@@ -1475,7 +1475,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Vimshottari Dasha
 
-        Calculate the complete Vimshottari Dasha timeline for a birth chart. Returns Mahadasha, Antardasha, Pratyantar, Sookshma, and Prana periods up to 5 levels deep, with start and end dates for each. The starting planet is determined by the Moon's nakshatra at birth (Janma Nakshatra). The first Mahadasha row starts at birth and lasts the balance; its sub-periods are the remaining tail of the full Mahadasha, which began before birth, so the period running at birth is usually not the Mahadasha lord's own. That row also gives dasha_start_date and balance_years. Dates are DD/MM/YYYY. Send from_date and/or to_date (YYYY-MM-DD, UTC) to get only the periods running in that range, at every level: a five-level timeline is over 20 MB, one year of it is about 100 KB. Levels 4 and 5 count as 3 and 10 calls toward the per-minute limit; with both dates set no more than 10 years apart they count as 1. Interpretation text accompanies the currently active Mahadasha and Antardasha.
+        Calculate the Vimshottari Dasha timeline for a birth chart, up to five levels deep (Mahadasha to Prana; two by default), with start and end dates. Returns Mahadasha, Antardasha, Pratyantar, Sookshma, and Prana periods up to 5 levels deep, with start and end dates for each. The starting planet is determined by the Moon's nakshatra at birth (Janma Nakshatra). The first Mahadasha row starts at birth and lasts the balance; its sub-periods are the remaining tail of the full Mahadasha, which began before birth, so the period running at birth is usually not the Mahadasha lord's own. That row also gives dasha_start_date and balance_years. Dates are DD/MM/YYYY. Send from_date and/or to_date (YYYY-MM-DD, UTC) to get only the periods running in that range, at every level: a five-level timeline is over 20 MB, one year of it about 60 to 200 KB. Levels 4 and 5 count as 3 and 10 calls toward the per-minute limit; with both dates set no more than 10 years apart they count as 1. Every Mahadasha and Antardasha has a short text and an outlook (good, mixed or slow) read from this birth chart. The interpretation adds, for today's Mahadasha and Antardasha, the facts of the chart behind the outlook, advice and which part of the period is the easier one. Without a birth time there is no outlook.
 
         :param dasha_request: (required)
         :type dasha_request: DashaRequest
@@ -2828,7 +2828,7 @@ class AstrologyApi:
     ) -> ApiResponseGocharResponse:
         """Gochar — Transit Analysis
 
-        Computes planetary transits against a natal chart using classical Vedic rules. Returns house positions from Moon and Lagna, Vedha obstruction checks, raw Bhinna Ashtakavarga bindus for each transit sign (5+ makes a transit favourable, 3 or fewer unfavourable, whatever the house), Sade Sati and Chandra Ashtama flags, and classical transit interpretations for all 9 planets. Request JSON follows BirthInput plus optional transit fields `target_date`, `target_time`, `target_timezone`: `name`, `date`, `time`, `location` or `latitude`/`longitude`/`timezone`, `ayanamsa`.
+        Computes planetary transits against a natal chart using classical Vedic rules. Returns house positions from Moon and Lagna, Vedha obstruction checks, raw Bhinna Ashtakavarga bindus for each transit sign (5+ makes a transit favorable, 3 or fewer unfavorable, whatever the house), Sade Sati and Chandra Ashtama flags, and a reading for each of the 9 planets that fits this chart on this day: an outlook, the facts behind it, the day the planet leaves the sign, and one step to take. Request JSON follows BirthInput plus optional transit fields `target_date`, `target_time`, `target_timezone`: `name`, `date`, `time`, `location` or `latitude`/`longitude`/`timezone`, `ayanamsa`.
 
         :param gochar_request: (required)
         :type gochar_request: GocharRequest
@@ -2904,7 +2904,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponseGocharResponse]:
         """Gochar — Transit Analysis
 
-        Computes planetary transits against a natal chart using classical Vedic rules. Returns house positions from Moon and Lagna, Vedha obstruction checks, raw Bhinna Ashtakavarga bindus for each transit sign (5+ makes a transit favourable, 3 or fewer unfavourable, whatever the house), Sade Sati and Chandra Ashtama flags, and classical transit interpretations for all 9 planets. Request JSON follows BirthInput plus optional transit fields `target_date`, `target_time`, `target_timezone`: `name`, `date`, `time`, `location` or `latitude`/`longitude`/`timezone`, `ayanamsa`.
+        Computes planetary transits against a natal chart using classical Vedic rules. Returns house positions from Moon and Lagna, Vedha obstruction checks, raw Bhinna Ashtakavarga bindus for each transit sign (5+ makes a transit favorable, 3 or fewer unfavorable, whatever the house), Sade Sati and Chandra Ashtama flags, and a reading for each of the 9 planets that fits this chart on this day: an outlook, the facts behind it, the day the planet leaves the sign, and one step to take. Request JSON follows BirthInput plus optional transit fields `target_date`, `target_time`, `target_timezone`: `name`, `date`, `time`, `location` or `latitude`/`longitude`/`timezone`, `ayanamsa`.
 
         :param gochar_request: (required)
         :type gochar_request: GocharRequest
@@ -2980,7 +2980,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Gochar — Transit Analysis
 
-        Computes planetary transits against a natal chart using classical Vedic rules. Returns house positions from Moon and Lagna, Vedha obstruction checks, raw Bhinna Ashtakavarga bindus for each transit sign (5+ makes a transit favourable, 3 or fewer unfavourable, whatever the house), Sade Sati and Chandra Ashtama flags, and classical transit interpretations for all 9 planets. Request JSON follows BirthInput plus optional transit fields `target_date`, `target_time`, `target_timezone`: `name`, `date`, `time`, `location` or `latitude`/`longitude`/`timezone`, `ayanamsa`.
+        Computes planetary transits against a natal chart using classical Vedic rules. Returns house positions from Moon and Lagna, Vedha obstruction checks, raw Bhinna Ashtakavarga bindus for each transit sign (5+ makes a transit favorable, 3 or fewer unfavorable, whatever the house), Sade Sati and Chandra Ashtama flags, and a reading for each of the 9 planets that fits this chart on this day: an outlook, the facts behind it, the day the planet leaves the sign, and one step to take. Request JSON follows BirthInput plus optional transit fields `target_date`, `target_time`, `target_timezone`: `name`, `date`, `time`, `location` or `latitude`/`longitude`/`timezone`, `ayanamsa`.
 
         :param gochar_request: (required)
         :type gochar_request: GocharRequest
@@ -3430,7 +3430,7 @@ class AstrologyApi:
     ) -> ApiResponseMatchmakingResponse:
         """Kundali Milan — Matchmaking
 
-        Complete Vedic compatibility analysis using Ashtakoot Guna Milan (36-point system). Returns all 8 koota scores, Mangal Dosha compatibility with Dosha Samya analysis, classical veto checks (Vedha and Rajju Dosha), supplementary checks (Mahendra, Stree Deergha), and compatibility narrative with strengths, concerns, and recommendation. Also known as Kundali Milan, Gun Milan, or Ashtakoot Milan. Calculates 36-point compatibility score with Rajju, Vedha, and Dosha Samya classical rules.
+        Complete Vedic compatibility analysis (Kundali Milan) using Ashtakoot Guna Milan, the 36-point system, with Mangal Dosha checks. Returns all 8 koota scores, Mangal Dosha compatibility with Dosha Samya analysis, the South Indian Rajju and Vedha checks beside the score (classical_vetoes: Kalaprakasika rules, sign-lord exception applied), supplementary checks (Mahendra, Stree Deergha), and compatibility narrative with strengths, concerns, and recommendation. Also known as Kundali Milan, Gun Milan, or Ashtakoot Milan. Calculates 36-point compatibility score; Rajju and Vedha are not among the eight kootas, so they never change the score. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the 36 points are then scored without Mangal Dosha.
 
         :param matchmaking_request: (required)
         :type matchmaking_request: MatchmakingRequest
@@ -3506,7 +3506,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponseMatchmakingResponse]:
         """Kundali Milan — Matchmaking
 
-        Complete Vedic compatibility analysis using Ashtakoot Guna Milan (36-point system). Returns all 8 koota scores, Mangal Dosha compatibility with Dosha Samya analysis, classical veto checks (Vedha and Rajju Dosha), supplementary checks (Mahendra, Stree Deergha), and compatibility narrative with strengths, concerns, and recommendation. Also known as Kundali Milan, Gun Milan, or Ashtakoot Milan. Calculates 36-point compatibility score with Rajju, Vedha, and Dosha Samya classical rules.
+        Complete Vedic compatibility analysis (Kundali Milan) using Ashtakoot Guna Milan, the 36-point system, with Mangal Dosha checks. Returns all 8 koota scores, Mangal Dosha compatibility with Dosha Samya analysis, the South Indian Rajju and Vedha checks beside the score (classical_vetoes: Kalaprakasika rules, sign-lord exception applied), supplementary checks (Mahendra, Stree Deergha), and compatibility narrative with strengths, concerns, and recommendation. Also known as Kundali Milan, Gun Milan, or Ashtakoot Milan. Calculates 36-point compatibility score; Rajju and Vedha are not among the eight kootas, so they never change the score. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the 36 points are then scored without Mangal Dosha.
 
         :param matchmaking_request: (required)
         :type matchmaking_request: MatchmakingRequest
@@ -3582,7 +3582,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Kundali Milan — Matchmaking
 
-        Complete Vedic compatibility analysis using Ashtakoot Guna Milan (36-point system). Returns all 8 koota scores, Mangal Dosha compatibility with Dosha Samya analysis, classical veto checks (Vedha and Rajju Dosha), supplementary checks (Mahendra, Stree Deergha), and compatibility narrative with strengths, concerns, and recommendation. Also known as Kundali Milan, Gun Milan, or Ashtakoot Milan. Calculates 36-point compatibility score with Rajju, Vedha, and Dosha Samya classical rules.
+        Complete Vedic compatibility analysis (Kundali Milan) using Ashtakoot Guna Milan, the 36-point system, with Mangal Dosha checks. Returns all 8 koota scores, Mangal Dosha compatibility with Dosha Samya analysis, the South Indian Rajju and Vedha checks beside the score (classical_vetoes: Kalaprakasika rules, sign-lord exception applied), supplementary checks (Mahendra, Stree Deergha), and compatibility narrative with strengths, concerns, and recommendation. Also known as Kundali Milan, Gun Milan, or Ashtakoot Milan. Calculates 36-point compatibility score; Rajju and Vedha are not among the eight kootas, so they never change the score. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the 36 points are then scored without Mangal Dosha.
 
         :param matchmaking_request: (required)
         :type matchmaking_request: MatchmakingRequest
@@ -3731,7 +3731,7 @@ class AstrologyApi:
     ) -> ApiResponseDashakootResponse:
         """Dashakoot — 10-Koota Compatibility
 
-        Scores the South Indian Dashakoot match out of 10: ten poruthams, each 1 when it agrees and 0 when it does not. The poruthams are Dina, Gana, Mahendra, Stree Deergha, Yoni, Rasi, Rasi Adhipati, Vashya, Rajju and Vedha. Returns the per-porutham breakdown, the percentage, a compatibility level (Excellent 8+, Good 6+, Average 5+, otherwise Poor), and Nadi, Bhakoot, Rajju and Vedha dosha flags. Nadi and Bhakoot are reported but not scored.
+        Scores the South Indian Dashakoot match out of 10: ten poruthams, each 1 when it agrees and 0 when it does not. The poruthams are Dina, Gana, Mahendra, Stree Deergha, Yoni, Rasi, Rasi Adhipati, Vashya, Rajju and Vedha. Returns the per-porutham breakdown, the percentage, a compatibility level (Excellent 8+, Good 6+, Average 5+, otherwise Poor), and Nadi, Bhakoot, Rajju and Vedha dosha flags. Nadi and Bhakoot are reported but not scored. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
         :param dashakoot_request: (required)
         :type dashakoot_request: DashakootRequest
@@ -3807,7 +3807,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponseDashakootResponse]:
         """Dashakoot — 10-Koota Compatibility
 
-        Scores the South Indian Dashakoot match out of 10: ten poruthams, each 1 when it agrees and 0 when it does not. The poruthams are Dina, Gana, Mahendra, Stree Deergha, Yoni, Rasi, Rasi Adhipati, Vashya, Rajju and Vedha. Returns the per-porutham breakdown, the percentage, a compatibility level (Excellent 8+, Good 6+, Average 5+, otherwise Poor), and Nadi, Bhakoot, Rajju and Vedha dosha flags. Nadi and Bhakoot are reported but not scored.
+        Scores the South Indian Dashakoot match out of 10: ten poruthams, each 1 when it agrees and 0 when it does not. The poruthams are Dina, Gana, Mahendra, Stree Deergha, Yoni, Rasi, Rasi Adhipati, Vashya, Rajju and Vedha. Returns the per-porutham breakdown, the percentage, a compatibility level (Excellent 8+, Good 6+, Average 5+, otherwise Poor), and Nadi, Bhakoot, Rajju and Vedha dosha flags. Nadi and Bhakoot are reported but not scored. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
         :param dashakoot_request: (required)
         :type dashakoot_request: DashakootRequest
@@ -3883,7 +3883,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Dashakoot — 10-Koota Compatibility
 
-        Scores the South Indian Dashakoot match out of 10: ten poruthams, each 1 when it agrees and 0 when it does not. The poruthams are Dina, Gana, Mahendra, Stree Deergha, Yoni, Rasi, Rasi Adhipati, Vashya, Rajju and Vedha. Returns the per-porutham breakdown, the percentage, a compatibility level (Excellent 8+, Good 6+, Average 5+, otherwise Poor), and Nadi, Bhakoot, Rajju and Vedha dosha flags. Nadi and Bhakoot are reported but not scored.
+        Scores the South Indian Dashakoot match out of 10: ten poruthams, each 1 when it agrees and 0 when it does not. The poruthams are Dina, Gana, Mahendra, Stree Deergha, Yoni, Rasi, Rasi Adhipati, Vashya, Rajju and Vedha. Returns the per-porutham breakdown, the percentage, a compatibility level (Excellent 8+, Good 6+, Average 5+, otherwise Poor), and Nadi, Bhakoot, Rajju and Vedha dosha flags. Nadi and Bhakoot are reported but not scored. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
         :param dashakoot_request: (required)
         :type dashakoot_request: DashakootRequest
@@ -4333,7 +4333,7 @@ class AstrologyApi:
     ) -> ApiResponsePoruthamResponse:
         """Kerala Porutham — 10-Porutham Compatibility
 
-        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). Rajju and Vedha are vetoes — if either fails the match is prohibited — unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride.
+        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). A failed Rajju or Vedha makes the verdict Prohibited, as the book advises against such a match, unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
         :param portutham_request: (required)
         :type portutham_request: PortuthamRequest
@@ -4409,7 +4409,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponsePoruthamResponse]:
         """Kerala Porutham — 10-Porutham Compatibility
 
-        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). Rajju and Vedha are vetoes — if either fails the match is prohibited — unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride.
+        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). A failed Rajju or Vedha makes the verdict Prohibited, as the book advises against such a match, unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
         :param portutham_request: (required)
         :type portutham_request: PortuthamRequest
@@ -4485,7 +4485,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Kerala Porutham — 10-Porutham Compatibility
 
-        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). Rajju and Vedha are vetoes — if either fails the match is prohibited — unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride.
+        Computes all 10 Kerala Poruthams: Dinam, Ganam, Mahendra, Stree Deergha, Yoni, Rasi, Rasiyathipaty, Rajju, Vedha, and Vasya. Rules follow Kalaprakasika (tr. N.P. Subramania Iyer, 1917). A failed Rajju or Vedha makes the verdict Prohibited, as the book advises against such a match, unless the two Moon signs have the same lord, lords that are friends, or are opposite each other: then a failed Rajju, Vedha, Ganam or Rasi is not counted and its entry names the reason in `exception`. person1 = groom, person2 = bride. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
         :param portutham_request: (required)
         :type portutham_request: PortuthamRequest
@@ -4634,7 +4634,7 @@ class AstrologyApi:
     ) -> ApiResponseThirumanaPoruthamResponse:
         """Thirumana Porutham (12 Poruthams)
 
-        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). The 10 follow Kalaprakasika (1917). Rajju and Vedha are vetoes unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride.
+        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. For a counted Rajju it adds a group code (rajju_severity: 5=Siro to 1=Pada; the book names one effect per group and does not rank them). The 10 follow Kalaprakasika (1917). A failed Rajju or Vedha counts against the match (hard_veto) unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
         :param thirumana_porutham_request: (required)
         :type thirumana_porutham_request: ThirumanaPoruthamRequest
@@ -4710,7 +4710,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponseThirumanaPoruthamResponse]:
         """Thirumana Porutham (12 Poruthams)
 
-        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). The 10 follow Kalaprakasika (1917). Rajju and Vedha are vetoes unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride.
+        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. For a counted Rajju it adds a group code (rajju_severity: 5=Siro to 1=Pada; the book names one effect per group and does not rank them). The 10 follow Kalaprakasika (1917). A failed Rajju or Vedha counts against the match (hard_veto) unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
         :param thirumana_porutham_request: (required)
         :type thirumana_porutham_request: ThirumanaPoruthamRequest
@@ -4786,7 +4786,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Thirumana Porutham (12 Poruthams)
 
-        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. Includes Rajju severity classification (Siro=most severe to Pada=least severe). The 10 follow Kalaprakasika (1917). Rajju and Vedha are vetoes unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride.
+        Computes the 12 Tamil Thirumana Poruthams: the 10 standard Poruthams plus Nadi and Varna, with Tamil names. For a counted Rajju it adds a group code (rajju_severity: 5=Siro to 1=Pada; the book names one effect per group and does not rank them). The 10 follow Kalaprakasika (1917). A failed Rajju or Vedha counts against the match (hard_veto) unless the book's sign-lord exception holds (same lord, friendly lords or opposite Moon signs). person1 = groom, person2 = bride. Each person can be sent as birth details, or as nakshatra and pada when the birth time is not known: the result is the same.
 
         :param thirumana_porutham_request: (required)
         :type thirumana_porutham_request: ThirumanaPoruthamRequest
@@ -5825,7 +5825,7 @@ class AstrologyApi:
     ) -> ApiResponseNatalResponse:
         """Natal Chart — Janam Kundali
 
-        Calculate a complete Vedic natal chart from a birth date, time and place. Returns planet positions in sidereal zodiac, house placements (whole sign), ascendant, nakshatra data, Avakahada Chakra table, and optional classical Vedic interpretation for each planet placement. Also known as Janam Kundali or Janma Kundali. Returns planets (Grahas), houses (Bhavas), ascendant (Lagna), nakshatra positions, and avakahada table.
+        Calculate a complete Vedic natal chart (Janam Kundali) from a birth date, time and place, with sidereal planet positions, whole sign houses and nakshatras. Returns planet positions in sidereal zodiac, house placements (whole sign), ascendant, nakshatra data, Avakahada Chakra table, and optional classical Vedic interpretation for each planet placement. Also known as Janam Kundali or Janma Kundali. Returns planets (Grahas), houses (Bhavas), ascendant (Lagna), nakshatra positions, and avakahada table.
 
         :param natal_request: (required)
         :type natal_request: NatalRequest
@@ -5901,7 +5901,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponseNatalResponse]:
         """Natal Chart — Janam Kundali
 
-        Calculate a complete Vedic natal chart from a birth date, time and place. Returns planet positions in sidereal zodiac, house placements (whole sign), ascendant, nakshatra data, Avakahada Chakra table, and optional classical Vedic interpretation for each planet placement. Also known as Janam Kundali or Janma Kundali. Returns planets (Grahas), houses (Bhavas), ascendant (Lagna), nakshatra positions, and avakahada table.
+        Calculate a complete Vedic natal chart (Janam Kundali) from a birth date, time and place, with sidereal planet positions, whole sign houses and nakshatras. Returns planet positions in sidereal zodiac, house placements (whole sign), ascendant, nakshatra data, Avakahada Chakra table, and optional classical Vedic interpretation for each planet placement. Also known as Janam Kundali or Janma Kundali. Returns planets (Grahas), houses (Bhavas), ascendant (Lagna), nakshatra positions, and avakahada table.
 
         :param natal_request: (required)
         :type natal_request: NatalRequest
@@ -5977,7 +5977,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Natal Chart — Janam Kundali
 
-        Calculate a complete Vedic natal chart from a birth date, time and place. Returns planet positions in sidereal zodiac, house placements (whole sign), ascendant, nakshatra data, Avakahada Chakra table, and optional classical Vedic interpretation for each planet placement. Also known as Janam Kundali or Janma Kundali. Returns planets (Grahas), houses (Bhavas), ascendant (Lagna), nakshatra positions, and avakahada table.
+        Calculate a complete Vedic natal chart (Janam Kundali) from a birth date, time and place, with sidereal planet positions, whole sign houses and nakshatras. Returns planet positions in sidereal zodiac, house placements (whole sign), ascendant, nakshatra data, Avakahada Chakra table, and optional classical Vedic interpretation for each planet placement. Also known as Janam Kundali or Janma Kundali. Returns planets (Grahas), houses (Bhavas), ascendant (Lagna), nakshatra positions, and avakahada table.
 
         :param natal_request: (required)
         :type natal_request: NatalRequest
@@ -7120,7 +7120,7 @@ class AstrologyApi:
     ) -> ApiResponseChoghadiyaResponse:
         """Choghadiya periods
 
-        Calculate all 16 Choghadiya periods (8 day + 8 night) for a given date and location. Each period is classified (e.g. highly auspicious for Amrit, good, beneficial, neutral, or inauspicious) with the ruling planet.
+        Calculate all 16 Choghadiya periods (8 day and 8 night) for a date and location, each with its start and end time and ruling planet. Each period is classified (e.g. highly auspicious for Amrit, good, beneficial, neutral, or inauspicious) with the ruling planet.
 
         :param panchanga_ext_request: (required)
         :type panchanga_ext_request: PanchangaExtRequest
@@ -7196,7 +7196,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponseChoghadiyaResponse]:
         """Choghadiya periods
 
-        Calculate all 16 Choghadiya periods (8 day + 8 night) for a given date and location. Each period is classified (e.g. highly auspicious for Amrit, good, beneficial, neutral, or inauspicious) with the ruling planet.
+        Calculate all 16 Choghadiya periods (8 day and 8 night) for a date and location, each with its start and end time and ruling planet. Each period is classified (e.g. highly auspicious for Amrit, good, beneficial, neutral, or inauspicious) with the ruling planet.
 
         :param panchanga_ext_request: (required)
         :type panchanga_ext_request: PanchangaExtRequest
@@ -7272,7 +7272,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Choghadiya periods
 
-        Calculate all 16 Choghadiya periods (8 day + 8 night) for a given date and location. Each period is classified (e.g. highly auspicious for Amrit, good, beneficial, neutral, or inauspicious) with the ruling planet.
+        Calculate all 16 Choghadiya periods (8 day and 8 night) for a date and location, each with its start and end time and ruling planet. Each period is classified (e.g. highly auspicious for Amrit, good, beneficial, neutral, or inauspicious) with the ruling planet.
 
         :param panchanga_ext_request: (required)
         :type panchanga_ext_request: PanchangaExtRequest
@@ -7426,7 +7426,7 @@ class AstrologyApi:
     ) -> ApiResponseFestivalCalendarResponse:
         """Hindu festival and vrat calendar
 
-        Hindu festivals, vrats, sankrantis, eclipses and periods for a year at a location. Each lunar festival is fixed by its lunar month (amanta, with Adhik months detected from new moons and sankrantis), its tithi, and the part of the day in which the tithi must prevail (sunrise, forenoon, Madhyahna, Aparahna, Pradosh, Nishita, moonrise), with the classical tie-breaks when a tithi spans two days, Bhadra rules for Holika Dahan and Raksha Bandhan, and the Smarta Ekadashi rule. Categories: festival (about 50 named festivals), vrat (every Ekadashi, Pradosh, Sankashti Chaturthi, Masik Shivaratri, Purnima, the Purnima vrat (fast) day and Amavasya), sankranti (12 solar ingresses), eclipse (with local visibility and contact times), period (Adhik Maas, Chaturmas, Pitru Paksha, Navratri, Holashtak, Kharmas). By default only the named festivals are returned; pass `categories` for the rest. Lahiri ayanamsa.
+        Hindu festival and vrat calendar for a year at a location: festivals, vrats, sankrantis, eclipses and periods, with lunar dates set by tithi rules. Each lunar festival is fixed by its lunar month (amanta, with Adhik months detected from new moons and sankrantis), its tithi, and the part of the day in which the tithi must prevail (sunrise, forenoon, Madhyahna, Aparahna, Pradosh, Nishita, moonrise), with the classical tie-breaks when a tithi spans two days, Bhadra rules for Holika Dahan and Raksha Bandhan, and the Smarta Ekadashi rule. Categories: festival (about 50 named festivals), vrat (every Ekadashi, Pradosh, Sankashti Chaturthi, Masik Shivaratri, Purnima, the Purnima vrat (fast) day and Amavasya), sankranti (12 solar ingresses), eclipse (with local visibility and contact times), period (Adhik Maas, Chaturmas, Pitru Paksha, Navratri, Holashtak, Kharmas). By default only the named festivals are returned; pass `categories` for the rest. Lahiri ayanamsa.
 
         :param year: Calendar year (required)
         :type year: int
@@ -7522,7 +7522,7 @@ class AstrologyApi:
     ) -> ApiResponse[ApiResponseFestivalCalendarResponse]:
         """Hindu festival and vrat calendar
 
-        Hindu festivals, vrats, sankrantis, eclipses and periods for a year at a location. Each lunar festival is fixed by its lunar month (amanta, with Adhik months detected from new moons and sankrantis), its tithi, and the part of the day in which the tithi must prevail (sunrise, forenoon, Madhyahna, Aparahna, Pradosh, Nishita, moonrise), with the classical tie-breaks when a tithi spans two days, Bhadra rules for Holika Dahan and Raksha Bandhan, and the Smarta Ekadashi rule. Categories: festival (about 50 named festivals), vrat (every Ekadashi, Pradosh, Sankashti Chaturthi, Masik Shivaratri, Purnima, the Purnima vrat (fast) day and Amavasya), sankranti (12 solar ingresses), eclipse (with local visibility and contact times), period (Adhik Maas, Chaturmas, Pitru Paksha, Navratri, Holashtak, Kharmas). By default only the named festivals are returned; pass `categories` for the rest. Lahiri ayanamsa.
+        Hindu festival and vrat calendar for a year at a location: festivals, vrats, sankrantis, eclipses and periods, with lunar dates set by tithi rules. Each lunar festival is fixed by its lunar month (amanta, with Adhik months detected from new moons and sankrantis), its tithi, and the part of the day in which the tithi must prevail (sunrise, forenoon, Madhyahna, Aparahna, Pradosh, Nishita, moonrise), with the classical tie-breaks when a tithi spans two days, Bhadra rules for Holika Dahan and Raksha Bandhan, and the Smarta Ekadashi rule. Categories: festival (about 50 named festivals), vrat (every Ekadashi, Pradosh, Sankashti Chaturthi, Masik Shivaratri, Purnima, the Purnima vrat (fast) day and Amavasya), sankranti (12 solar ingresses), eclipse (with local visibility and contact times), period (Adhik Maas, Chaturmas, Pitru Paksha, Navratri, Holashtak, Kharmas). By default only the named festivals are returned; pass `categories` for the rest. Lahiri ayanamsa.
 
         :param year: Calendar year (required)
         :type year: int
@@ -7618,7 +7618,7 @@ class AstrologyApi:
     ) -> RESTResponseType:
         """Hindu festival and vrat calendar
 
-        Hindu festivals, vrats, sankrantis, eclipses and periods for a year at a location. Each lunar festival is fixed by its lunar month (amanta, with Adhik months detected from new moons and sankrantis), its tithi, and the part of the day in which the tithi must prevail (sunrise, forenoon, Madhyahna, Aparahna, Pradosh, Nishita, moonrise), with the classical tie-breaks when a tithi spans two days, Bhadra rules for Holika Dahan and Raksha Bandhan, and the Smarta Ekadashi rule. Categories: festival (about 50 named festivals), vrat (every Ekadashi, Pradosh, Sankashti Chaturthi, Masik Shivaratri, Purnima, the Purnima vrat (fast) day and Amavasya), sankranti (12 solar ingresses), eclipse (with local visibility and contact times), period (Adhik Maas, Chaturmas, Pitru Paksha, Navratri, Holashtak, Kharmas). By default only the named festivals are returned; pass `categories` for the rest. Lahiri ayanamsa.
+        Hindu festival and vrat calendar for a year at a location: festivals, vrats, sankrantis, eclipses and periods, with lunar dates set by tithi rules. Each lunar festival is fixed by its lunar month (amanta, with Adhik months detected from new moons and sankrantis), its tithi, and the part of the day in which the tithi must prevail (sunrise, forenoon, Madhyahna, Aparahna, Pradosh, Nishita, moonrise), with the classical tie-breaks when a tithi spans two days, Bhadra rules for Holika Dahan and Raksha Bandhan, and the Smarta Ekadashi rule. Categories: festival (about 50 named festivals), vrat (every Ekadashi, Pradosh, Sankashti Chaturthi, Masik Shivaratri, Purnima, the Purnima vrat (fast) day and Amavasya), sankranti (12 solar ingresses), eclipse (with local visibility and contact times), period (Adhik Maas, Chaturmas, Pitru Paksha, Navratri, Holashtak, Kharmas). By default only the named festivals are returned; pass `categories` for the rest. Lahiri ayanamsa.
 
         :param year: Calendar year (required)
         :type year: int

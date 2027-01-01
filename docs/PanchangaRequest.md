@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **location** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
-**var_date** | **str** | Birth date in YYYY-MM-DD format | 
+**var_date** | **str** | Date of the panchanga, YYYY-MM-DD (local civil date at the place). | 
 **time** | **str** |  | [optional] 
 **latitude** | **float** |  | [optional] 
 **longitude** | **float** |  | [optional] 

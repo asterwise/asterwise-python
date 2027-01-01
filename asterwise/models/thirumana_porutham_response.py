@@ -36,9 +36,9 @@ class ThirumanaPoruthamResponse(BaseModel):
     compatibility_level: StrictStr
     compatibility_level_id: Optional[StrictStr] = None
     compatibility_level_label: Optional[StrictStr] = None
-    rajju_veto: StrictBool
-    vedha_veto: StrictBool
-    hard_veto: StrictBool
+    rajju_veto: StrictBool = Field(description="True when the two Moon nakshatras share a Rajju group and the book's sign-lord exception does not set it aside (Kalaprakasika pp. 75–76).")
+    vedha_veto: StrictBool = Field(description="True when the two Moon nakshatras are a Vedha pair and the book's sign-lord exception does not set it aside (Kalaprakasika p. 76).")
+    hard_veto: StrictBool = Field(description="True when rajju_veto or vedha_veto is true. The verdict is then Prohibited, as Kalaprakasika advises against such a match; other books allow more exceptions. The name is kept so existing code keeps working.")
     rajju_severity: StrictInt
     rajju_severity_label: Optional[StrictStr]
     rajju_severity_label_id: Optional[StrictStr] = None

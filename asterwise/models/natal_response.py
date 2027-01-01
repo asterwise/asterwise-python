@@ -42,11 +42,23 @@ class NatalResponse(BaseModel):
     ascendant_sign: StrictStr = Field(description="Ascendant sign name")
     ascendant_sign_id: Optional[StrictStr] = None
     ascendant_sign_label: Optional[StrictStr] = None
+    ascendant_degree_in_sign: Optional[Union[Annotated[float, Field(lt=30.0, strict=True, ge=0.0)], Annotated[int, Field(lt=30, strict=True, ge=0)]]] = None
+    ascendant_sign_lord: Optional[StrictStr] = None
+    ascendant_sign_lord_id: Optional[StrictStr] = None
+    ascendant_sign_lord_label: Optional[StrictStr] = None
+    ascendant_nakshatra: Optional[StrictStr] = None
+    ascendant_nakshatra_id: Optional[StrictStr] = None
+    ascendant_nakshatra_label: Optional[StrictStr] = None
+    ascendant_nakshatra_pada: Optional[Annotated[int, Field(le=4, strict=True, ge=1)]] = None
+    ascendant_nakshatra_lord: Optional[StrictStr] = None
+    ascendant_nakshatra_lord_id: Optional[StrictStr] = None
+    ascendant_nakshatra_lord_label: Optional[StrictStr] = None
     ayanamsa_value: Union[StrictFloat, StrictInt] = Field(description="Numerical ayanamsa value used in calculations")
     ayanamsa_used: StrictStr = Field(description="Ayanamsa mode used for the chart")
     birth_moment: Optional[BirthMoment] = None
     birth_time_provided: Optional[StrictBool] = Field(default=True, description="Whether a precise birth time was provided. False when birth time was not supplied or treated as unknown — calculations using this field will have lagna-dependent accuracy limits.")
     interpretation: Optional[List[Dict[str, Any]]] = None
+    interpretation_note: Optional[StrictStr] = None
     ascendant_sign_interpretation: Optional[Dict[str, Any]] = None
     moon_sign: Optional[StrictStr] = None
     moon_sign_id: Optional[StrictStr] = None
@@ -71,7 +83,7 @@ class NatalResponse(BaseModel):
     moon_tropical_sign: Optional[StrictStr] = None
     moon_tropical_sign_id: Optional[StrictStr] = None
     moon_tropical_sign_label: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["node_type", "planets", "houses", "ascendant", "ascendant_sign", "ascendant_sign_id", "ascendant_sign_label", "ayanamsa_value", "ayanamsa_used", "birth_moment", "birth_time_provided", "interpretation", "ascendant_sign_interpretation", "moon_sign", "moon_sign_id", "moon_sign_label", "moon_nakshatra", "moon_nakshatra_id", "moon_nakshatra_label", "moon_sign_interpretation", "moon_nakshatra_interpretation", "avakahada", "bhava_madhya", "bhava_sandhi", "graha_drishti", "rashi_drishti", "arudha_padas", "upapada_lagna", "ascendant_tropical_longitude", "ascendant_tropical_sign", "ascendant_tropical_sign_id", "ascendant_tropical_sign_label", "ascendant_tropical_sign_index", "moon_tropical_sign", "moon_tropical_sign_id", "moon_tropical_sign_label"]
+    __properties: ClassVar[List[str]] = ["node_type", "planets", "houses", "ascendant", "ascendant_sign", "ascendant_sign_id", "ascendant_sign_label", "ascendant_degree_in_sign", "ascendant_sign_lord", "ascendant_sign_lord_id", "ascendant_sign_lord_label", "ascendant_nakshatra", "ascendant_nakshatra_id", "ascendant_nakshatra_label", "ascendant_nakshatra_pada", "ascendant_nakshatra_lord", "ascendant_nakshatra_lord_id", "ascendant_nakshatra_lord_label", "ayanamsa_value", "ayanamsa_used", "birth_moment", "birth_time_provided", "interpretation", "interpretation_note", "ascendant_sign_interpretation", "moon_sign", "moon_sign_id", "moon_sign_label", "moon_nakshatra", "moon_nakshatra_id", "moon_nakshatra_label", "moon_sign_interpretation", "moon_nakshatra_interpretation", "avakahada", "bhava_madhya", "bhava_sandhi", "graha_drishti", "rashi_drishti", "arudha_padas", "upapada_lagna", "ascendant_tropical_longitude", "ascendant_tropical_sign", "ascendant_tropical_sign_id", "ascendant_tropical_sign_label", "ascendant_tropical_sign_index", "moon_tropical_sign", "moon_tropical_sign_id", "moon_tropical_sign_label"]
 
     @field_validator('node_type')
     def node_type_validate_enum(cls, value):
@@ -173,6 +185,61 @@ class NatalResponse(BaseModel):
         if self.ascendant_sign_label is None and "ascendant_sign_label" in self.model_fields_set:
             _dict['ascendant_sign_label'] = None
 
+        # set to None if ascendant_degree_in_sign (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_degree_in_sign is None and "ascendant_degree_in_sign" in self.model_fields_set:
+            _dict['ascendant_degree_in_sign'] = None
+
+        # set to None if ascendant_sign_lord (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_sign_lord is None and "ascendant_sign_lord" in self.model_fields_set:
+            _dict['ascendant_sign_lord'] = None
+
+        # set to None if ascendant_sign_lord_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_sign_lord_id is None and "ascendant_sign_lord_id" in self.model_fields_set:
+            _dict['ascendant_sign_lord_id'] = None
+
+        # set to None if ascendant_sign_lord_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_sign_lord_label is None and "ascendant_sign_lord_label" in self.model_fields_set:
+            _dict['ascendant_sign_lord_label'] = None
+
+        # set to None if ascendant_nakshatra (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_nakshatra is None and "ascendant_nakshatra" in self.model_fields_set:
+            _dict['ascendant_nakshatra'] = None
+
+        # set to None if ascendant_nakshatra_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_nakshatra_id is None and "ascendant_nakshatra_id" in self.model_fields_set:
+            _dict['ascendant_nakshatra_id'] = None
+
+        # set to None if ascendant_nakshatra_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_nakshatra_label is None and "ascendant_nakshatra_label" in self.model_fields_set:
+            _dict['ascendant_nakshatra_label'] = None
+
+        # set to None if ascendant_nakshatra_pada (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_nakshatra_pada is None and "ascendant_nakshatra_pada" in self.model_fields_set:
+            _dict['ascendant_nakshatra_pada'] = None
+
+        # set to None if ascendant_nakshatra_lord (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_nakshatra_lord is None and "ascendant_nakshatra_lord" in self.model_fields_set:
+            _dict['ascendant_nakshatra_lord'] = None
+
+        # set to None if ascendant_nakshatra_lord_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_nakshatra_lord_id is None and "ascendant_nakshatra_lord_id" in self.model_fields_set:
+            _dict['ascendant_nakshatra_lord_id'] = None
+
+        # set to None if ascendant_nakshatra_lord_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.ascendant_nakshatra_lord_label is None and "ascendant_nakshatra_lord_label" in self.model_fields_set:
+            _dict['ascendant_nakshatra_lord_label'] = None
+
         # set to None if birth_moment (nullable) is None
         # and model_fields_set contains the field
         if self.birth_moment is None and "birth_moment" in self.model_fields_set:
@@ -182,6 +249,11 @@ class NatalResponse(BaseModel):
         # and model_fields_set contains the field
         if self.interpretation is None and "interpretation" in self.model_fields_set:
             _dict['interpretation'] = None
+
+        # set to None if interpretation_note (nullable) is None
+        # and model_fields_set contains the field
+        if self.interpretation_note is None and "interpretation_note" in self.model_fields_set:
+            _dict['interpretation_note'] = None
 
         # set to None if ascendant_sign_interpretation (nullable) is None
         # and model_fields_set contains the field
@@ -322,11 +394,23 @@ class NatalResponse(BaseModel):
             "ascendant_sign": obj.get("ascendant_sign"),
             "ascendant_sign_id": obj.get("ascendant_sign_id"),
             "ascendant_sign_label": obj.get("ascendant_sign_label"),
+            "ascendant_degree_in_sign": obj.get("ascendant_degree_in_sign"),
+            "ascendant_sign_lord": obj.get("ascendant_sign_lord"),
+            "ascendant_sign_lord_id": obj.get("ascendant_sign_lord_id"),
+            "ascendant_sign_lord_label": obj.get("ascendant_sign_lord_label"),
+            "ascendant_nakshatra": obj.get("ascendant_nakshatra"),
+            "ascendant_nakshatra_id": obj.get("ascendant_nakshatra_id"),
+            "ascendant_nakshatra_label": obj.get("ascendant_nakshatra_label"),
+            "ascendant_nakshatra_pada": obj.get("ascendant_nakshatra_pada"),
+            "ascendant_nakshatra_lord": obj.get("ascendant_nakshatra_lord"),
+            "ascendant_nakshatra_lord_id": obj.get("ascendant_nakshatra_lord_id"),
+            "ascendant_nakshatra_lord_label": obj.get("ascendant_nakshatra_lord_label"),
             "ayanamsa_value": obj.get("ayanamsa_value"),
             "ayanamsa_used": obj.get("ayanamsa_used"),
             "birth_moment": BirthMoment.from_dict(obj["birth_moment"]) if obj.get("birth_moment") is not None else None,
             "birth_time_provided": obj.get("birth_time_provided") if obj.get("birth_time_provided") is not None else True,
             "interpretation": obj.get("interpretation"),
+            "interpretation_note": obj.get("interpretation_note"),
             "ascendant_sign_interpretation": obj.get("ascendant_sign_interpretation"),
             "moon_sign": obj.get("moon_sign"),
             "moon_sign_id": obj.get("moon_sign_id"),

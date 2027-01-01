@@ -346,6 +346,7 @@ asterwise/models/my_usage_response.py
 asterwise/models/nakshatra.py
 asterwise/models/nakshatra_activities.py
 asterwise/models/nakshatra_data.py
+asterwise/models/nakshatra_person_input.py
 asterwise/models/nakshatra_prediction_request.py
 asterwise/models/nakshatra_prediction_response.py
 asterwise/models/nakshatra_profile_response.py
@@ -366,6 +367,7 @@ asterwise/models/number.py
 asterwise/models/number_meaning_response.py
 asterwise/models/numerology_profile_response.py
 asterwise/models/numerology_request.py
+asterwise/models/other_place.py
 asterwise/models/panchanga_calendar_post_body.py
 asterwise/models/panchanga_calendar_response.py
 asterwise/models/panchanga_ext_request.py
@@ -386,6 +388,7 @@ asterwise/models/pitru_dosha_request.py
 asterwise/models/pitru_dosha_response.py
 asterwise/models/pitru_ninth_lord_analysis.py
 asterwise/models/pitru_sun_analysis.py
+asterwise/models/place_used.py
 asterwise/models/planet_nature_all_response.py
 asterwise/models/planet_nature_entry.py
 asterwise/models/planet_nature_single_response.py
@@ -869,6 +872,7 @@ docs/MyUsageResponse.md
 docs/Nakshatra.md
 docs/NakshatraActivities.md
 docs/NakshatraData.md
+docs/NakshatraPersonInput.md
 docs/NakshatraPredictionRequest.md
 docs/NakshatraPredictionResponse.md
 docs/NakshatraProfileResponse.md
@@ -890,6 +894,7 @@ docs/NumberMeaningResponse.md
 docs/NumerologyApi.md
 docs/NumerologyProfileResponse.md
 docs/NumerologyRequest.md
+docs/OtherPlace.md
 docs/PanchangaCalendarPostBody.md
 docs/PanchangaCalendarResponse.md
 docs/PanchangaExtRequest.md
@@ -910,6 +915,7 @@ docs/PitruDoshaRequest.md
 docs/PitruDoshaResponse.md
 docs/PitruNinthLordAnalysis.md
 docs/PitruSunAnalysis.md
+docs/PlaceUsed.md
 docs/PlanetNatureAllResponse.md
 docs/PlanetNatureEntry.md
 docs/PlanetNatureSingleResponse.md
@@ -1065,7 +1071,3 @@ docs/YoginiResponse.md
 docs/ZodiacCompatibilityResponse.md
 git_push.sh
 test/__init__.py
-test/test_civil_day_karana.py
-test/test_civil_day_nakshatra.py
-test/test_civil_day_tithi.py
-test/test_civil_day_yoga.py

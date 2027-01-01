@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -39,7 +39,19 @@ class DashaPeriod(BaseModel):
     dasha_start_date: Optional[StrictStr] = None
     balance_years: Optional[Union[StrictFloat, StrictInt]] = None
     modern_summary: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "start_jd", "end_jd", "start_date", "end_date", "sub", "dasha_start_date", "balance_years", "modern_summary"]
+    outlook: Optional[StrictStr] = None
+    outlook_label: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["planet", "planet_id", "planet_label", "start_jd", "end_jd", "start_date", "end_date", "sub", "dasha_start_date", "balance_years", "modern_summary", "outlook", "outlook_label"]
+
+    @field_validator('outlook')
+    def outlook_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['good', 'mixed', 'slow']):
+            raise ValueError("must be one of enum values ('good', 'mixed', 'slow')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -117,6 +129,16 @@ class DashaPeriod(BaseModel):
         if self.modern_summary is None and "modern_summary" in self.model_fields_set:
             _dict['modern_summary'] = None
 
+        # set to None if outlook (nullable) is None
+        # and model_fields_set contains the field
+        if self.outlook is None and "outlook" in self.model_fields_set:
+            _dict['outlook'] = None
+
+        # set to None if outlook_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.outlook_label is None and "outlook_label" in self.model_fields_set:
+            _dict['outlook_label'] = None
+
         return _dict
 
     @classmethod
@@ -139,7 +161,9 @@ class DashaPeriod(BaseModel):
             "sub": [DashaPeriod.from_dict(_item) for _item in obj["sub"]] if obj.get("sub") is not None else None,
             "dasha_start_date": obj.get("dasha_start_date"),
             "balance_years": obj.get("balance_years"),
-            "modern_summary": obj.get("modern_summary")
+            "modern_summary": obj.get("modern_summary"),
+            "outlook": obj.get("outlook"),
+            "outlook_label": obj.get("outlook_label")
         })
         return _obj
 
