@@ -19,6 +19,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr
 from typing import Optional, Union
 from typing_extensions import Annotated
+from pydantic import InstanceOf
 from asterwise.compact import answer_model
 from asterwise.models.api_response_composite_response import ApiResponseCompositeResponse
 from asterwise.models.api_response_daily_transit_response import ApiResponseDailyTransitResponse
@@ -1294,7 +1295,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_composite(
         self,
-        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
+        two_person_request: Union[TwoChartsRequest, InstanceOf[TwoPersonRequest]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1371,7 +1372,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_composite_with_http_info(
         self,
-        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
+        two_person_request: Union[TwoChartsRequest, InstanceOf[TwoPersonRequest]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1448,7 +1449,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_composite_without_preload_content(
         self,
-        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
+        two_person_request: Union[TwoChartsRequest, InstanceOf[TwoPersonRequest]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6763,7 +6764,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_synastry(
         self,
-        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
+        two_person_request: Union[TwoChartsRequest, InstanceOf[TwoPersonRequest]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6840,7 +6841,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_synastry_with_http_info(
         self,
-        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
+        two_person_request: Union[TwoChartsRequest, InstanceOf[TwoPersonRequest]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6917,7 +6918,7 @@ class WesternAstrologyApi:
     @validate_call
     def western_synastry_without_preload_content(
         self,
-        two_person_request: Union[TwoChartsRequest, TwoPersonRequest],
+        two_person_request: Union[TwoChartsRequest, InstanceOf[TwoPersonRequest]],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],

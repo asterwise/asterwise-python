@@ -12,6 +12,7 @@ import warnings
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
+from pydantic import ValidationError
 
 import asterwise
 from asterwise import (
@@ -86,7 +87,7 @@ def server():
             pass
 
     httpd = HTTPServer(("127.0.0.1", 0), Handler)
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    threading.Thread(target=httpd.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
     seen["api"] = WesternAstrologyApi(ApiClient(Configuration(host=f"http://127.0.0.1:{httpd.server_port}", access_token="key")))
     yield seen
     httpd.shutdown()
@@ -143,6 +144,18 @@ def test_an_error_is_still_an_error(server):
         server["api"].western_events({**CALLS["western_events"], "compact": True})
     assert error.value.status == 422
     assert error.value.data.error.value == "validation_error"
+
+
+NO_MAX_ORB = {"western_progressions_secondary", "western_progressions_solar_arc", "western_events"}
+WRONG = [(name, {"compact": value}) for name in CALLS for value in ("true", 1)]
+WRONG += [(name, {"max_orb": value}) for name in CALLS if name not in NO_MAX_ORB for value in (99, -1, "2")]
+
+
+@pytest.mark.parametrize(("name", "wrong"), WRONG)
+def test_a_wrong_value_is_refused_and_not_dropped(server, name, wrong):
+    with pytest.raises(ValidationError):
+        getattr(server["api"], name)({**CALLS[name], **wrong})
+    assert "body" not in server
 
 
 def test_filters_are_sent(server):

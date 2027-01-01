@@ -289,7 +289,8 @@ PY3
 # Calls that can give a short answer (see prepare_sdk_spec): every method whose
 # request has a `compact` field picks the model of its answer with
 # asterwise/compact.py. Synastry and composite also take the TwoPersonRequest
-# of earlier versions.
+# objects of earlier versions. Only objects (InstanceOf): a dict is always read
+# as TwoChartsRequest, so a wrong max_orb in it is refused and never dropped.
 answer_in_two_sizes() {
     python3 - "${REPO_ROOT}/asterwise" <<'PY4'
 import re
@@ -299,7 +300,7 @@ from pathlib import Path
 package = Path(sys.argv[1])
 short = {
     re.search(r"(?m)^class (\w+)\(", text)[1]
-    for text in (path.read_text(encoding="utf-8") for path in (package / "models").glob("*_request.py"))
+    for text in (path.read_text(encoding="utf-8") for path in (package / "models").glob("*.py"))
     if re.search(r"(?m)^    compact: ", text)
 }
 if not short:
@@ -323,14 +324,17 @@ for path in (package / "api").glob("*_api.py"):
         if (answers, returns) != (1, 1):
             raise SystemExit(f"ERR: {path.name}, {name}: {answers} answer models and {returns} return lines, expected 1 and 1")
         if model == "TwoChartsRequest":
-            part = part.replace(f"{name}: {model},", f"{name}: Union[{model}, TwoPersonRequest],", 1)
+            part = part.replace(f"{name}: {model},", f"{name}: Union[{model}, InstanceOf[TwoPersonRequest]],", 1)
             part = part.replace(f":type {name}: {model}", f":type {name}: {model} or TwoPersonRequest", 1)
         parts[i] = part
         changed += 1
     text = "".join(parts)
     if "answer_model(" in text:
         first = re.search(r"(?m)^from asterwise\.models\.", text).start()
-        text = text[:first] + "from asterwise.compact import answer_model\n" + text[first:]
+        needed = "from asterwise.compact import answer_model\n"
+        if "InstanceOf[" in text:
+            needed = "from pydantic import InstanceOf\n" + needed
+        text = text[:first] + needed + text[first:]
         path.write_text(text, encoding="utf-8")
 if changed % 3:
     raise SystemExit(f"ERR: {changed} methods changed, expected three forms of each call")

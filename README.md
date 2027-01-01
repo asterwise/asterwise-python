@@ -68,7 +68,7 @@ Get a free API key at [asterwise.com](https://asterwise.com).
 - **Rajju and Vedha beside the score** in matchmaking, with the classical sign-lord exception applied, never folded into the points
 - **HMAC-signed responses** for auditability
 - **Panchanga as printed panchangs show it**: every tithi, nakshatra, yoga and karana of the day with start and end times, the festival and vrat calendar, and muhurta search with exact ISO times
-- **Typed responses**: every method returns a model generated from the OpenAPI document (`.to_dict()` gives a plain dict); [short answers](#short-answers-for-ai-and-voice-apps) come as a dict
+- **Typed responses**: every method returns a model generated from the OpenAPI document (`.to_dict()` gives a plain dict); the `.data` of a [short answer](#short-answers-for-ai-and-voice-apps) is already one
 - **MCP server** with **120 tools** for Claude and Cursor integration
 
 ## Examples
