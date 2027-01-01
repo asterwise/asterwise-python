@@ -1488,8 +1488,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_composite_serialize(
@@ -2752,8 +2751,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_eclipses_serialize(
@@ -3056,8 +3054,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_events_serialize(
@@ -3661,8 +3658,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_lunar_return_serialize(
@@ -4562,8 +4558,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_natal_chart_serialize(
@@ -5167,8 +5162,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_planetary_return_serialize(
@@ -5772,8 +5766,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_progressions_secondary_serialize(
@@ -6076,8 +6069,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_progressions_solar_arc_serialize(
@@ -6653,8 +6645,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_solar_return_serialize(
@@ -6957,8 +6948,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_synastry_serialize(
@@ -7261,8 +7251,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_transits_daily_serialize(
@@ -7565,8 +7554,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_transits_monthly_serialize(
@@ -7869,8 +7857,7 @@ class WesternAstrologyApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object. With compact=True it is a
-                 CompactAnswer, and its data is a plain dict.
+        :return: Returns the result object.
         """ # noqa: E501
 
         _param = self._western_transits_weekly_serialize(

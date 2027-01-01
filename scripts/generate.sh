@@ -330,9 +330,11 @@ for path in (package / "api").glob("*_api.py"):
             continue
         name, model = argument.groups()
         part, answers = re.subn(r"(?m)^(            '200': )(\"ApiResponse\w+\"),$", rf"\1answer_model({name}, \2),", part)
+        # The raw form (_without_preload_content) never reads the answer.
+        raw = "_without_preload_content(" in part.split("\n", 1)[0]
         part, returns = re.subn(
             r"(?m)^        :return: Returns the result object\.$",
-            "        :return: Returns the result object. With compact=True it is a\n"
+            "        :return: Returns the result object." if raw else "        :return: Returns the result object. With compact=True it is a\n"
             "                 CompactAnswer, and its data is a plain dict.",
             part,
         )
