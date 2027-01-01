@@ -187,6 +187,24 @@ run_generator() {
     spec_file="$(mktemp "${TMPDIR:-/tmp}/asterwise-openapi-sdk.XXXXXX.json")"
     trap 'rm -f "${spec_file}" "${spec_file}.raw" 2>/dev/null' RETURN
     prepare_sdk_spec "${spec_file}"
+    # How many calls have `compact`, in the body or in the address: answer_in_two_sizes must change them all.
+    COMPACT_CALLS="$(python3 - "${spec_file}" <<'PY5'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as f:
+    spec = json.load(f)
+calls = 0
+for methods in spec["paths"].values():
+    for op in methods.values():
+        body = op.get("requestBody", {}).get("content", {}).get("application/json", {}).get("schema", {})
+        refs = [option["$ref"] for option in [body, *body.get("anyOf", []), *body.get("allOf", [])] if "$ref" in option]
+        fields = {field for ref in refs for field in spec["components"]["schemas"][ref.split("/")[-1]].get("properties", {})}
+        fields |= set(body.get("properties", {})) | {parameter.get("name") for parameter in op.get("parameters", [])}
+        calls += "compact" in fields
+print(calls)
+PY5
+)"
     npx -y -p "@openapitools/openapi-generator-cli@${ASTERWISE_GENERATOR_VERSION}" \
         openapi-generator-cli generate \
         -i "${spec_file}" \
@@ -292,7 +310,7 @@ PY3
 # objects of earlier versions. Only objects (InstanceOf): a dict is always read
 # as TwoChartsRequest, so a wrong max_orb in it is refused and never dropped.
 answer_in_two_sizes() {
-    python3 - "${REPO_ROOT}/asterwise" <<'PY4'
+    python3 - "${REPO_ROOT}/asterwise" "${COMPACT_CALLS}" <<'PY4'
 import re
 import sys
 from pathlib import Path
@@ -303,9 +321,6 @@ short = {
     for text in (path.read_text(encoding="utf-8") for path in (package / "models").glob("*.py"))
     if re.search(r"(?m)^    compact: ", text)
 }
-if not short:
-    raise SystemExit("ERR: no request has a compact field")
-
 changed = 0
 for path in (package / "api").glob("*_api.py"):
     parts = re.split(r"(?m)^(?=    def )", path.read_text(encoding="utf-8"))
@@ -336,8 +351,9 @@ for path in (package / "api").glob("*_api.py"):
             needed = "from pydantic import InstanceOf\n" + needed
         text = text[:first] + needed + text[first:]
         path.write_text(text, encoding="utf-8")
-if changed % 3:
-    raise SystemExit(f"ERR: {changed} methods changed, expected three forms of each call")
+expected = int(sys.argv[2])
+if not expected or changed != 3 * expected:
+    raise SystemExit(f"ERR: {expected} calls have compact, {changed} methods changed, expected three forms of each call")
 print(f"==> {changed // 3} calls read a short answer into CompactAnswer")
 PY4
 }
